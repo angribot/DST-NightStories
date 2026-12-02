@@ -4,7 +4,7 @@ local UpvalueUtil = GlassicAPI.UpvalueUtil
 GLOBAL.setfenv(1, GLOBAL)
 
 local function get_reward(giver, item)
-	if giver.prefab == "miotan" then
+	if giver ~= nil and giver.prefab == "miotan" then
 		return "nightmarefuel", 2
 		--[[ Removed due to new feature.
 	elseif TheWorld.state.isalterawake then
