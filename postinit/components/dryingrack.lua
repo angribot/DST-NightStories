@@ -26,8 +26,52 @@ local function OnDoneDrying(inst, self, item)
 	return product
 end
 
+-- Vanilla components/stackable.lua:Stackable:Put (765779): merges into the slot's item without an itemget, so the item keeps its drying time
+local function DiluteDryTime(self, item, data)
+	local info = self.dryinginfo[item]
+	local added = data.stacksize - (data.oldstacksize or data.stacksize)
+	if info == nil or added <= 0 or item.components.dryable == nil then
+		return
+	end
+	local remaining = info.task ~= nil and GetTaskRemaining(info.task) or info.drytime
+	if remaining == nil then
+		return
+	end
+	remaining = (remaining * data.oldstacksize + item.components.dryable:GetDryTime() * added) / data.stacksize
+	if info.task ~= nil then
+		info.task:Cancel()
+		info.task = self.inst:DoTaskInTime(remaining, OnDoneDrying, self, item)
+	else
+		info.drytime = remaining
+	end
+end
+
+local on_get_item = DryingRack.OnGetItem
+local on_lose_item = DryingRack.OnLoseItem
+
+local function OnGetItem(self, item, ...)
+	on_get_item(self, item, ...)
+	if self.dryinginfo[item] ~= nil and item.components.stackable ~= nil then
+		if self._onstacksizechange == nil then
+			self._onstacksizechange = function(_item, data)
+				DiluteDryTime(self, _item, data)
+			end
+		end
+		self.inst:ListenForEvent("stacksizechange", self._onstacksizechange, item)
+	end
+end
+
+local function OnLoseItem(self, item, ...)
+	if self._onstacksizechange ~= nil then
+		self.inst:RemoveEventCallback("stacksizechange", self._onstacksizechange, item)
+	end
+	return on_lose_item(self, item, ...)
+end
+
 if devassert(on_done_drying, "Could not find OnDoneDrying") then
 	debug.setupvalue(scope_fn, fn_i, OnDoneDrying)
+	DryingRack.OnGetItem = OnGetItem
+	DryingRack.OnLoseItem = OnLoseItem
 end
 
 local function InstantDry(item, container)
