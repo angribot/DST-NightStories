@@ -32,7 +32,8 @@ end
 
 local function CalcLoot(num)
 	if type(num) == "number" and num > 0 then
-		return math.floor(num / 3), num % 3
+		local count = TUNING.RIFT_BIRD_EAT_COUNT_FOR_BRILLIANCE
+		return math.floor(num / count), num % count
 	end
 	return 0, 0
 end
