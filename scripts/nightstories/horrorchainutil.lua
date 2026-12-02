@@ -65,18 +65,15 @@ end
 
 local state = {}
 
-local function restore_state(key, previous, ok, ...)
+local function restore_state(key, previous, ...)
 	state[key] = previous
-	if not ok then
-		error((...), 0)
-	end
 	return ...
 end
 
 local function with_state(key, value, fn, ...)
 	local previous = state[key]
 	state[key] = value
-	return restore_state(key, previous, pcall(fn, ...))
+	return restore_state(key, previous, fn(...))
 end
 
 local NO_WEAPON = {}
@@ -144,11 +141,8 @@ local function push_frame(frame)
 	frames[#frames + 1] = frame
 end
 
-local function pop_frame(ok, ...)
+local function pop_frame(...)
 	frames[#frames] = nil
-	if not ok then
-		error((...), 0)
-	end
 	return ...
 end
 
@@ -225,7 +219,7 @@ local function adapt_to_member(anchor, member)
 	return restores
 end
 
-local function restore_attack(combat, ignorehitrange, finiteuses, ignoreloss, restores, ok, ...)
+local function restore_attack(combat, ignorehitrange, finiteuses, ignoreloss, restores)
 	for i = #restores, 1, -1 do
 		restores[i]()
 	end
@@ -233,9 +227,6 @@ local function restore_attack(combat, ignorehitrange, finiteuses, ignoreloss, re
 		finiteuses.ignorecombatdurabilityloss = ignoreloss
 	end
 	combat.ignorehitrange = ignorehitrange
-	if not ok then
-		error((...), 0)
-	end
 end
 
 function AttackAnchor:Hit(member)
@@ -251,7 +242,8 @@ function AttackAnchor:Hit(member)
 		finiteuses.ignorecombatdurabilityloss = true
 	end
 	local restores = adapt_to_member(self, member)
-	restore_attack(combat, ignorehitrange, finiteuses, ignoreloss, restores, pcall(combat.DoAttack, combat, member, self.weapon, self.projectile, self.stimuli, self.instancemult))
+	combat:DoAttack(member, self.weapon, self.projectile, self.stimuli, self.instancemult)
+	restore_attack(combat, ignorehitrange, finiteuses, ignoreloss, restores)
 end
 
 local AreaAnchor = {}
@@ -401,7 +393,7 @@ end
 local function run_call(frame, fn, ...)
 	frame.anchors = {}
 	push_frame(frame)
-	return finish_call(frame, pop_frame(pcall(fn, ...)))
+	return finish_call(frame, pop_frame(fn(...)))
 end
 
 local function was_spread_to(attack, target)
@@ -468,7 +460,7 @@ local function get_attacked_internal(combat, attacker, damage, weapon, stimuli, 
 	-- Suppressed hits are not part of any attack, so they cannot block one.
 	if state.suppressed then
 		push_frame(hit_frame)
-		return pop_frame(pcall(fn, ...))
+		return pop_frame(fn(...))
 	end
 	local attack = get_attack(attacker, weapon)
 
@@ -482,7 +474,7 @@ local function get_attacked_internal(combat, attacker, damage, weapon, stimuli, 
 		end
 		attack.hits[target] = true
 		push_frame(hit_frame)
-		return pop_frame(pcall(fn, ...))
+		return pop_frame(fn(...))
 	end
 
 	if was_spread_to(attack, target) then
@@ -499,7 +491,7 @@ local function get_attacked_internal(combat, attacker, damage, weapon, stimuli, 
 	end
 
 	push_frame(hit_frame)
-	return finish_hit(frame, anchor, pop_frame(pcall(fn, ...)))
+	return finish_hit(frame, anchor, pop_frame(fn(...)))
 end
 
 local function suppress(fn, ...)
