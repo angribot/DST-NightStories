@@ -13,18 +13,15 @@ end
 
 local attack_source
 
-local function restore_attack_source(previous, ok, ...)
+local function restore_attack_source(previous, ...)
 	attack_source = previous
-	if not ok then
-		error((...), 0)
-	end
 	return ...
 end
 
 local function with_attack_source(source, fn, ...)
 	local previous = attack_source
 	attack_source = source
-	return restore_attack_source(previous, pcall(fn, ...))
+	return restore_attack_source(previous, fn(...))
 end
 
 local function is_attack_source(attacker)

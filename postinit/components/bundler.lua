@@ -17,6 +17,7 @@ local function handle_cook_gift(self)
 	end
 
 	local recipe = cooking.GetRecipe(emulating_cookware_prefab, product_prefab)
+	-- Vanilla components/stewer.lua:Stewer:StartCooking (765779): copy of its product freshness from the ingredients' average
 	local product_spoilage
 	local productperishtime = recipe.perishtime or 0
 	if productperishtime > 0 then

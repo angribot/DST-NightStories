@@ -27,14 +27,6 @@ lantern_clear_fn = function(inst, ...)
 	return unpack(ret)
 end
 
--- Dummy
--- Raincoat
-if not rawget(_G, "raincoat_clear_fn") then
-	raincoat_clear_fn = function(inst)
-		basic_clear_fn(inst, "torso_rain")
-	end
-end
-
 -- Meat Rack --
 local _meatrack_clear_fn = meatrack_clear_fn
 meatrack_clear_fn = function(inst)

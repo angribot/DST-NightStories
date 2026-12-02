@@ -4,7 +4,7 @@ local UpvalueUtil = GlassicAPI.UpvalueUtil
 GLOBAL.setfenv(1, GLOBAL)
 
 local function get_reward(giver, item)
-	if giver.prefab == "miotan" then
+	if giver ~= nil and giver.prefab == "miotan" then
 		return "nightmarefuel", 2
 		--[[ Removed due to new feature.
 	elseif TheWorld.state.isalterawake then
@@ -14,8 +14,8 @@ local function get_reward(giver, item)
 	return "goldnugget"
 end
 
+-- Vanilla prefabs/pigking.lua:launchitem (765779): copy for the copied ontradeforgold, which calls it
 local function launchitem(item, angle)
-	-- copied from pigking.lua --
 	local speed = math.random() * 4 + 2
 	angle = (angle + math.random() * 60 - 30) * DEGREES
 	item.Physics:SetVel(speed * math.cos(angle), math.random() * 2 + 8, speed * math.sin(angle))

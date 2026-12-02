@@ -7,11 +7,17 @@ AddPrefabPostInit("antlion", function(inst)
 	end
 
 	local on_given_item = inst.components.trader.onaccept
-	inst.components.trader.onaccept = function(inst, giver, item)
-		if item and (item.prefab == "antliontrinket" or item.prefab == "cotl_trinket" or item.components.tradable.goldvalue > 0) then
-			inst.itemstacksize = item and item.components.stackable and item.components.stackable.stacksize or 1
+	inst.components.trader.onaccept = function(inst, giver, item, ...)
+		local stacksize = item.components.stackable and item.components.stackable.stacksize or 1
+		local tradable = item.components.tradable
+		if item.prefab == "antliontrinket" or item.prefab == "cotl_trinket" or tradable.goldvalue > 0 then
+			inst.itemstacksize = stacksize
 		end
-		on_given_item(inst, giver, item)
+		-- Vanilla prefabs/antlion.lua:OnGivenItem (765779): calms the rage by one item's rocktribute
+		local rocktribute = tradable.rocktribute
+		tradable.rocktribute = rocktribute * stacksize
+		on_given_item(inst, giver, item, ...)
+		tradable.rocktribute = rocktribute
 	end
 
 	local give_reward = inst.GiveReward

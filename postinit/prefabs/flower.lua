@@ -1,11 +1,12 @@
 local AddPrefabPostInit = AddPrefabPostInit
 GLOBAL.setfenv(1, GLOBAL)
 
+-- Vanilla prefabs/flower.lua:onpickedfn (765779): copy that gives Dummy no sanity for picking
 local function onpickedfn_flower(inst, picker)
 	local pos = inst:GetPosition()
 
 	if picker then
-		if picker.components.sanity and not picker:HasTag("plantkin") and not picker:HasTag("ns_builder_dummy") then -- changed part from original fn
+		if picker.components.sanity and not picker:HasTag("plantkin") and not picker:HasTag("ns_builder_dummy") then
 			picker.components.sanity:DoDelta(TUNING.SANITY_TINY)
 		end
 

@@ -12,7 +12,6 @@ function StatusDisplays:HideDummyBrain()
 		end
 	end
 end
-StatusDisplays:HideDummyBrain()
 local set_ghost_mode = StatusDisplays.SetGhostMode
 function StatusDisplays:SetGhostMode(...)
 	set_ghost_mode(self, ...)

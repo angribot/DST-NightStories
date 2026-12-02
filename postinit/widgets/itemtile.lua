@@ -1,3 +1,6 @@
+local AddClassPostConstruct = AddClassPostConstruct
+GLOBAL.setfenv(1, GLOBAL)
+
 local UIAnim = require("widgets/uianim")
 local ItemTile = require("widgets/itemtile")
 local FX = {

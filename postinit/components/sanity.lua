@@ -57,20 +57,14 @@ local function sanity_aura_post_init(inst)
 		return
 	end
 
-	if not inst.components.sanityaura then
-		inst:AddComponent("sanityaura")
-		inst.components.sanityaura.aura = TUNING.DUMMY_SANITY_AURA
-	end
-
-	local aurafn = inst.components.sanityaura.aurafn
-	inst.components.sanityaura.aurafn = function(inst, observer, ...)
-		if observer.prefab == "dummy" then
-			return inst.components.sanityaura.aura
-		elseif aurafn then
-			return aurafn(inst, observer, ...)
-		else
-			return 0
+	local sanityaura = inst.components.sanityaura or inst:AddComponent("sanityaura")
+	local aurafn = sanityaura.aurafn
+	sanityaura.aurafn = function(inst, observer, ...)
+		local aura = aurafn ~= nil and aurafn(inst, observer, ...) or sanityaura.aura
+		if observer.prefab == "dummy" and not inst:HasTag("playerghost") then
+			return aura + TUNING.DUMMY_SANITY_AURA
 		end
+		return aura
 	end
 end
 
