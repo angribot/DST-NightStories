@@ -59,7 +59,7 @@ local postinit = {
 	"prefabs/flower",
 	"prefabs/foodbuffs",
 	"prefabs/gems",
-	"prefabs/gestalt",
+	"prefabs/gestalt_guard_evolved",
 	"prefabs/king_cane",
 	"prefabs/meatrack2",
 	"prefabs/multiplayer_portal_moonrock",
@@ -83,6 +83,7 @@ local postinit = {
 	"widgets/statusdisplays",
 	"widgets/templates",
 	-- root
+	"componentutil",
 	"horrorchain",
 	"only_dazui",
 	"tools_mutable",
