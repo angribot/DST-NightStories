@@ -21,6 +21,7 @@ local TARGET_STATE_TAGS = { "flight", "invisible", "nospellcasting" }
 local SpellCaster = require("components/spellcaster")
 local can_cast = SpellCaster.CanCast
 function SpellCaster:CanCast(doer, target, pos, ...)
+	-- Vanilla components/spellcaster.lua:SpellCaster:CanCast (765779): copy that lets the Blackhole Staff target items and its caster
 	if self.inst.prefab == "blackholestaff" then
 		if target == nil then
 			if pos == nil then
