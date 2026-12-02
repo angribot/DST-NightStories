@@ -9,6 +9,7 @@ local MUTABLE_TARGETS = {
 }
 
 local function onmutatefn(inst, target)
+	target.components.finiteuses:SetPercent(inst.components.finiteuses:GetPercent())
 	if inst.skinname then
 		local target_skins = PREFAB_SKINS[target.prefab]
 		if target_skins then
