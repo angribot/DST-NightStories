@@ -61,8 +61,18 @@ end
 
 local change_tackle_strfn = ACTIONS.CHANGE_TACKLE.strfn
 ACTIONS.CHANGE_TACKLE.strfn = function(act)
-	local item = (act.invobject and act.invobject:IsValid()) and act.invobject
-	return change_tackle_strfn(act) or ((item and item:HasTag("reloaditem_lunarshadow")) and "BATTERY") or nil
+	local item = act.invobject ~= nil and act.invobject:IsValid() and act.invobject or nil
+	if item == nil then
+		return change_tackle_strfn(act)
+	end
+	local inventory = act.doer.replica.inventory
+	local equipped = inventory ~= nil and inventory:GetEquippedItem(EQUIPSLOTS.HANDS) or nil
+	local container = equipped ~= nil and equipped.replica.container or nil
+	-- Vanilla actions.lua:ACTIONS.CHANGE_TACKLE.strfn (765779): labels any reloaditem_ammo item as ammo, whatever the hands hold
+	if equipped ~= nil and equipped.prefab == "lunarshadow" and item:HasTag("reloaditem_lunarshadow") and not (container ~= nil and container:IsHolding(item)) then
+		return "BATTERY"
+	end
+	return change_tackle_strfn(act) or (item:HasTag("reloaditem_lunarshadow") and "BATTERY") or (item:HasTag("civicrystal") and "CRYSTAL") or nil
 end
 
 NS_ACTIONS.TOGGLETOTEM.strfn = function(act)
@@ -439,12 +449,6 @@ AddComponentAction("USEITEM", "nightcrystal", function(inst, doer, target, actio
 	end
 	-- 这里写新的那部分
 end)
-
-local change_tackle_strfn = ACTIONS.CHANGE_TACKLE.strfn
-ACTIONS.CHANGE_TACKLE.strfn = function(act)
-	local item = (act.invobject and act.invobject:IsValid()) and act.invobject
-	return change_tackle_strfn(act) or ((item and item:HasTag("civicrystal")) and "CRYSTAL")
-end
 
 AddComponentAction("INVENTORY", "nightcrystal", function(inst, doer, actions, right)
 	if doer.replica.inventory and not doer.replica.inventory:IsHeavyLifting() then
