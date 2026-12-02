@@ -5,24 +5,61 @@ local UpvalueUtil = GlassicAPI.UpvalueUtil
 local DryingRack = require("components/dryingrack")
 local on_done_drying, fn_i, scope_fn = UpvalueUtil.GetUpvalue(DryingRack.LongUpdate, "OnDoneDrying")
 
+local function TakeStack(product, count)
+	local stackable = product.components.stackable
+	if stackable == nil then
+		return 1
+	end
+	local size = math.min(count, stackable.maxsize)
+	stackable:SetStackSize(size)
+	return size
+end
+
+local function GiveStacks(prefab, count, give)
+	while count > 0 do
+		local product = SpawnPrefab(prefab)
+		if product == nil then
+			return
+		end
+		count = count - TakeStack(product, count)
+		give(product)
+	end
+end
+
 local function OnDoneDrying(inst, self, item)
 	local stacksize = item and item.components.stackable and item.components.stackable.stacksize or 1
 	if stacksize <= 1 then
 		return on_done_drying(inst, self, item)
 	end
 
-	-- Vanilla components/dryingrack.lua:OnDoneDrying (762172): gives one product per dried item, whatever its stack size
+	-- Vanilla components/dryingrack.lua:OnDoneDrying (765779): gives one product per dried item, whatever its stack size
 	local container = self.container
 	local give_item = rawget(container, "GiveItem")
+	local given = 0
 	container.GiveItem = function(_, product, ...)
 		container.GiveItem = give_item
-		if product.components.stackable then
-			product.components.stackable:SetStackSize(stacksize)
-		end
+		given = TakeStack(product, stacksize)
 		return container:GiveItem(product, ...)
 	end
+	local build = item.components.dryable ~= nil and item.components.dryable:GetDriedBuildFile() or nil
 	local product = on_done_drying(inst, self, item)
 	container.GiveItem = give_item
+	if product ~= nil then
+		local inventoryitem = product.components.inventoryitem
+		GiveStacks(product.prefab, stacksize - given, function(rest)
+			if inventoryitem ~= nil and rest.components.inventoryitem ~= nil then
+				rest.components.inventoryitem:InheritMoisture(inventoryitem:GetMoisture(), inventoryitem:IsWet())
+			end
+			container:GiveItem(rest)
+			local slot = container:GetItemSlot(rest)
+			if slot ~= nil and build ~= nil and self.dryinginfo[rest] == nil then
+				self.dryinginfo[rest] = { build = build }
+				if self.showitemfn ~= nil then
+					self.showitemfn(self.inst, slot, rest.prefab, build)
+				end
+			end
+		end)
+	end
 	return product
 end
 
@@ -74,18 +111,15 @@ if devassert(on_done_drying, "Could not find OnDoneDrying") then
 	DryingRack.OnLoseItem = OnLoseItem
 end
 
+-- Vanilla components/dryingrack.lua:InstantDry (765779): copy that dries every item in the stack
 local function InstantDry(item, container)
 	local slot = container:GetItemSlot(item)
 	local product = item.components.dryable and item.components.dryable:GetProduct() or nil
 	local stacksize = item and item.components.stackable and item.components.stackable.stacksize or 1
 	if slot and product then
-		product = SpawnPrefab(product)
-		if product then
-			if product.components.stackable then
-				product.components.stackable:SetStackSize(stacksize)
-			end
-			LaunchAt(product, container.inst, nil, 0.25, 1)
-		end
+		GiveStacks(product, stacksize, function(dried)
+			LaunchAt(dried, container.inst, nil, 0.25, 1)
+		end)
 		item:Remove()
 	end
 end
