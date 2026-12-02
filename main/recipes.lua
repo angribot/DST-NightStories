@@ -305,9 +305,10 @@ local function clear_nounlock_recipes(inst)
 	if inst.components.builder then
 		local recipes = inst.components.builder.recipes
 		if recipes then
-			for i, recipe in ipairs(recipes) do
-				if AllRecipes[recipe] and AllRecipes[recipe].nounlock then
-					recipes[i] = nil
+			for i = #recipes, 1, -1 do
+				local recipe = AllRecipes[recipes[i]]
+				if recipe and recipe.nounlock then
+					table.remove(recipes, i)
 				end
 			end
 		end
