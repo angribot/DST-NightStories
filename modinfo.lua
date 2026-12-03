@@ -6,12 +6,15 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.68.4"
+version = "1.68.5"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- 暗夜剑不再能镶嵌水晶
+
+最近更新：
 - 修复装备月影时游戏崩溃的问题
 - 修复猪王交易时偶发服务器崩溃的问题
 - 修复给鸟笼喂整组食物掉落过多鸟粪的问题
@@ -26,8 +29,6 @@ changelog = zheng(
 - 修复部分已学配方在读档后丢失的问题
 - 修复用月亮碎片给月影充能时显示为装填弹药的问题
 - 月亮精华液变异的工具保留耐久
-
-最近更新：
 - 修复女王火炬的攻击有时不造成伤害的问题
 - 修复包锅与厨师礼物包锅做出的彩虹糖豆偏少的问题
 - 修复收获的季节消耗次数却没收到晾肉架物品的问题
@@ -39,6 +40,9 @@ changelog = zheng(
 - Civi 2 级的喜爱食物改为蘑菇蛋糕
 ]],
 	[[
+- The Dark Sword no longer takes crystals
+
+Recent Changes:
 - Fix the game crashing when equipping the Lunar Shadow
 - Fix a rare server crash when trading with the Pig King
 - Fix the Birdcage dropping too much Guano for a stack of food
@@ -53,8 +57,6 @@ changelog = zheng(
 - Fix some learned recipes disappearing after loading
 - Fix Moon Shards showing as ammo when charging the Lunar Shadow
 - Tools mutated by Steeped Lunar Essence keep their durability
-
-Recent Changes:
 - Fix the Queen's Torch's attacks sometimes dealing no damage
 - Fix the Cooker's Bundling Wrap and Cooker's Gift Wrap making too few Jellybeans
 - Fix the Season of Harvest spending a use without collecting Drying Rack items
