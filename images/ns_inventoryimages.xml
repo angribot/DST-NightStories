@@ -18,7 +18,6 @@
         <Element name="cookgiftwrap.tex" u1="0.8125" u2="0.875" v1="0.875" v2="1"/>
         <Element name="cookpackagewrap.tex" u1="0.875" u2="0.9375" v1="0.875" v2="1"/>
         <Element name="darkcrystal.tex" u1="0.9375" u2="1" v1="0.875" v2="1"/>
-        <Element name="darkcrystal_over.tex" u1="0" u2="0.0625" v1="0.75" v2="0.875"/>
         <Element name="dragonflychest_gingerbread.tex" u1="0.0625" u2="0.125" v1="0.75" v2="0.875"/>
         <Element name="dreadstonehat_scrap.tex" u1="0.125" u2="0.1875" v1="0.75" v2="0.875"/>
         <Element name="dreadstonehat_trans.tex" u1="0.1875" u2="0.25" v1="0.75" v2="0.875"/>
@@ -41,7 +40,6 @@
         <Element name="lantern_mio.tex" u1="0.25" u2="0.3125" v1="0.625" v2="0.75"/>
         <Element name="lantern_mio_lit.tex" u1="0.3125" u2="0.375" v1="0.625" v2="0.75"/>
         <Element name="lightcrystal.tex" u1="0.375" u2="0.4375" v1="0.625" v2="0.75"/>
-        <Element name="lightcrystal_over.tex" u1="0.4375" u2="0.5" v1="0.625" v2="0.75"/>
         <Element name="lunarplanthat_trans.tex" u1="0.5" u2="0.5625" v1="0.625" v2="0.75"/>
         <Element name="lunarshadow.tex" u1="0.5625" u2="0.625" v1="0.625" v2="0.75"/>
         <Element name="lunarshadow_shadow.tex" u1="0.625" u2="0.6875" v1="0.625" v2="0.75"/>
@@ -64,8 +62,6 @@
         <Element name="nightpack_red.tex" u1="0.6875" u2="0.75" v1="0.5" v2="0.625"/>
         <Element name="nightpack_yellow.tex" u1="0.75" u2="0.8125" v1="0.5" v2="0.625"/>
         <Element name="nightsword_lotus.tex" u1="0.8125" u2="0.875" v1="0.5" v2="0.625"/>
-        <Element name="nightsword_lotus_dark.tex" u1="0.875" u2="0.9375" v1="0.5" v2="0.625"/>
-        <Element name="nightsword_lotus_light.tex" u1="0.9375" u2="1" v1="0.5" v2="0.625"/>
         <Element name="orangestaff_glass.tex" u1="0" u2="0.0625" v1="0.375" v2="0.5"/>
         <Element name="orangestaff_mossling.tex" u1="0.0625" u2="0.125" v1="0.375" v2="0.5"/>
         <Element name="portable_wardrobe_item.tex" u1="0.125" u2="0.1875" v1="0.375" v2="0.5"/>

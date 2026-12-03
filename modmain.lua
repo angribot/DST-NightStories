@@ -64,7 +64,6 @@ local postinit = {
 	"prefabs/multiplayer_portal_moonrock",
 	"prefabs/nightmarecreatures",
 	"prefabs/nightmarefuel",
-	"prefabs/nightsword",
 	"prefabs/pigking",
 	"prefabs/player_classified",
 	"prefabs/pocketwatch_recall",

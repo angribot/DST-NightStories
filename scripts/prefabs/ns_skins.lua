@@ -140,7 +140,7 @@ table.insert(
 			Asset("PKGREF", "anim/dynamic/nightsword_lotus.dyn"),
 		},
 		init_fn = function(inst)
-			ns_nightsword_init_fn(inst, "nightsword_lotus")
+			nightsword_init_fn(inst, "nightsword_lotus")
 		end,
 		skin_tags = { "NIGHTSWORD" },
 	})

@@ -12,13 +12,6 @@ end
 
 params.moonlight_shadow = deepcopy(params.lunarshadow)
 
-params.nightsword = deepcopy(params.slingshot)
-params.nightsword.widget.slotbg = nil
-params.nightsword.acceptsstacks = false
-function params.nightsword.itemtestfn(container, item, slot)
-	return item:HasTag("civicrystal")
-end
-
 params.cookpackage_container = deepcopy(params.cookpot)
 function params.cookpackage_container.itemtestfn(container, item, slot)
 	return cooking.IsCookingIngredient(item.prefab) or container.finishing_bundling

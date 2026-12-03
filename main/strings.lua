@@ -16,7 +16,6 @@ local strings = {
 			FUEL = "Shadowpoof({uses})",
 		},
 		CHANGE_TACKLE = {
-			CRYSTAL = "Boost Sword",
 			BATTERY = "Set Battery",
 		},
 		COOKPACKAGE = "Pacook",

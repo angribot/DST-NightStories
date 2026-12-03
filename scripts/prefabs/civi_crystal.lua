@@ -19,9 +19,6 @@ local function MakeCrystal(colour)
 		-- inst:AddTag("molebait")
 		-- inst:AddTag("quakedebris")
 
-		inst:AddTag("civicrystal")
-		-- inst:AddTag("reloaditem_crystal")
-
 		MakeInventoryFloatable(inst, "small", 0.05)
 
 		inst.entity:SetPristine()

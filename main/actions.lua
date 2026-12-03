@@ -15,7 +15,6 @@ NS_ACTIONS = {
 	MIOFUEL = Action({ priority = 3, mount_valid = true }),
 	MIOEATFUEL = Action({ priority = 4, mount_valid = true }),
 	NIGHTSWITCH = Action({ priority = 1, mount_valid = true }),
-	NIGHTSWORD = Action({ priority = 2, mount_valid = true }),
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
 	TOGGLETOTEM = Action({ mount_valid = true }),
@@ -23,7 +22,6 @@ NS_ACTIONS = {
 
 NS_ACTIONS.GEMTRADE.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.NIGHTSWITCH.str = STRINGS.ACTIONS.USEITEM
-NS_ACTIONS.NIGHTSWORD.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.MIOFUEL.str = STRINGS.ACTIONS.ADDFUEL
 NS_ACTIONS.MIOEATFUEL.str = STRINGS.ACTIONS.EAT
 NS_ACTIONS.MUTATETOTEM.str = STRINGS.ACTIONS.GIVE.SOCKET
@@ -72,7 +70,7 @@ ACTIONS.CHANGE_TACKLE.strfn = function(act)
 	if equipped ~= nil and equipped.prefab == "lunarshadow" and item:HasTag("reloaditem_lunarshadow") and not (container ~= nil and container:IsHolding(item)) then
 		return "BATTERY"
 	end
-	return change_tackle_strfn(act) or (item:HasTag("reloaditem_lunarshadow") and "BATTERY") or (item:HasTag("civicrystal") and "CRYSTAL") or nil
+	return change_tackle_strfn(act) or (item:HasTag("reloaditem_lunarshadow") and "BATTERY") or nil
 end
 
 NS_ACTIONS.TOGGLETOTEM.strfn = function(act)
@@ -225,30 +223,6 @@ NS_ACTIONS.MIOEATFUEL.fn = function(act)
 		if obj.components.nightfuel and act.doer:HasTag("nightfueleater") then
 			return act.doer.components.eater:Eat(obj, act.doer)
 		end
-	end
-end
-
--- [[ Dark Sword: Socket Gems ]] --
-
-NS_ACTIONS.NIGHTSWORD.fn = function(act)
-	local doer = act.doer
-	local target = act.target
-	if doer.components.inventory then
-		local item = doer.components.inventory:RemoveItem(act.invobject)
-
-		target:InitContainer()
-		target.SoundEmitter:PlaySound("dontstarve/common/telebase_gemplace")
-
-		if doer.components.inventory:IsItemEquipped(target) then
-			if target.components.container then
-				target.components.container:Open(doer)
-				target.add_container_event:push()
-			end
-		end
-
-		target.components.container:GiveItem(item)
-
-		return true
 	end
 end
 
@@ -438,30 +412,18 @@ AddComponentAction("USEITEM", "inventoryitem", function(inst, doer, target, acti
 end)
 
 AddComponentAction("USEITEM", "nightcrystal", function(inst, doer, target, actions, right)
-	if right then
-		if target.prefab == "nightsword" then
-			if not target:HasTag("crystal_socketed") then
-				table.insert(actions, NS_ACTIONS.NIGHTSWORD)
-			end
-		elseif target.prefab == "friendshipring" and not (target.replica.equippable and target.replica.equippable:IsEquipped()) then
-			table.insert(actions, NS_ACTIONS.MUTATETOTEM)
-		end
+	if right and target.prefab == "friendshipring" and not (target.replica.equippable and target.replica.equippable:IsEquipped()) then
+		table.insert(actions, NS_ACTIONS.MUTATETOTEM)
 	end
 	-- 这里写新的那部分
 end)
 
 AddComponentAction("INVENTORY", "nightcrystal", function(inst, doer, actions, right)
-	if doer.replica.inventory and not doer.replica.inventory:IsHeavyLifting() then
-		local sword = doer.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
-		if sword and sword.prefab == "nightsword" and sword.replica.container and sword.replica.container:IsOpenedBy(doer) and sword.replica.container:CanTakeItemInSlot(inst) then
-			table.insert(actions, ACTIONS.CHANGE_TACKLE)
-		elseif doer.prefab == "civi" then
-			-- if doer.replica.inventory:GetActiveItem() == inst then return end
-			if inst.prefab == "darkcrystal" and doer:HasTag("civi_canupgrade") then
-				table.insert(actions, NS_ACTIONS.NIGHTSWITCH)
-			elseif inst.prefab == "lightcrystal" and doer:HasTag("civi_candegrade") then
-				table.insert(actions, NS_ACTIONS.NIGHTSWITCH)
-			end
+	if doer.replica.inventory and not doer.replica.inventory:IsHeavyLifting() and doer.prefab == "civi" then
+		if inst.prefab == "darkcrystal" and doer:HasTag("civi_canupgrade") then
+			table.insert(actions, NS_ACTIONS.NIGHTSWITCH)
+		elseif inst.prefab == "lightcrystal" and doer:HasTag("civi_candegrade") then
+			table.insert(actions, NS_ACTIONS.NIGHTSWITCH)
 		end
 	end
 end)
@@ -566,7 +528,6 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOFUEL, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOEATFUEL, "quickeat"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.GEMTRADE, "doshortaction"))
-	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.NIGHTSWORD, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.NIGHTSWITCH, "domediumaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.FUELPOCKETWATCH, "pocketwatch_warpback_pre"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MUTATETOTEM, "doshortaction"))
