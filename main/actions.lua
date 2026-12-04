@@ -7,6 +7,7 @@ local devassert = devassert
 GLOBAL.setfenv(1, GLOBAL)
 
 local UpvalueUtil = GlassicAPI.UpvalueUtil
+local cooking = require("cooking")
 
 NS_ACTIONS = {
 	GEMTRADE = Action({ priority = 3, mount_valid = true }),
@@ -18,6 +19,7 @@ NS_ACTIONS = {
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
 	TOGGLETOTEM = Action({ mount_valid = true }),
+	SPICE = Action({ mount_valid = true }),
 }
 
 NS_ACTIONS.GEMTRADE.str = STRINGS.ACTIONS.GIVE.SOCKET
@@ -29,6 +31,7 @@ NS_ACTIONS.TOGGLETOTEM.str = STRINGS.ACTIONS.TOGGLETOTEM
 NS_ACTIONS.FUELPOCKETWATCH.str = STRINGS.ACTIONS.FUELPOCKETWATCH
 NS_ACTIONS.LUNARSHADOWCHARGE.str = STRINGS.ACTIONS.LUNARSHADOWCHARGE
 NS_ACTIONS.LUNARSHADOWSTATE.str = STRINGS.ACTIONS.LUNARSHADOWSTATE
+NS_ACTIONS.SPICE.str = STRINGS.ACTIONS.SPICE
 
 -- NS_ACTIONS.MIOFUEL.stroverridefn = function(act)
 -- 	if act.invobject then
@@ -272,6 +275,33 @@ NS_ACTIONS.TOGGLETOTEM.fn = function(act, ...)
 	end
 end
 
+local function GetSpicedProduct(spice, dish)
+	if dish.prefab ~= "wetgoop" then
+		local product = dish.prefab .. "_" .. spice.prefab
+		return cooking.recipes.portablespicer[product] ~= nil and product or nil
+	end
+end
+
+NS_ACTIONS.SPICE.fn = function(act)
+	local spice = act.invobject
+	local dish = act.target
+	local doer = act.doer
+	local product = GetSpicedProduct(spice, dish)
+	local count = math.min(spice.components.stackable:StackSize(), dish.components.stackable:StackSize())
+	local freshness = dish.components.perishable and 1 - (1 - dish.components.perishable:GetPercent()) * 0.5 or 1
+
+	spice.components.stackable:Get(count):Remove()
+	dish.components.stackable:Get(count):Remove()
+
+	local spiced = SpawnPrefab(product)
+	spiced.components.stackable:SetStackSize(count)
+	if spiced.components.perishable then
+		spiced.components.perishable:SetPercent(freshness)
+	end
+	doer.components.inventory:GiveItem(spiced)
+	return true
+end
+
 -- [[ portable_wardrobe ]] --
 local changein_fn = ACTIONS.CHANGEIN.fn
 ACTIONS.CHANGEIN.fn = function(act, ...)
@@ -408,6 +438,14 @@ AddComponentAction("USEITEM", "inventoryitem", function(inst, doer, target, acti
 		and not (target:HasTag("nofuelsocket") and (inst.prefab == "nightmarefuel" or inst.prefab == "horrorfuel"))
 	then
 		table.insert(actions, NS_ACTIONS.GEMTRADE)
+	elseif
+		doer:HasTag("masterchef")
+		and inst:HasTag("spice")
+		and target.replica.inventoryitem ~= nil
+		and target.replica.inventoryitem:IsHeld()
+		and GetSpicedProduct(inst, target) ~= nil
+	then
+		table.insert(actions, NS_ACTIONS.SPICE)
 	end
 end)
 
@@ -534,6 +572,7 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.TOGGLETOTEM, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.LUNARSHADOWCHARGE, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.LUNARSHADOWSTATE, "dostatebuild"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.SPICE, "dolongaction"))
 end
 
 --------------------------------------------------------------------------------
