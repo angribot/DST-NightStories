@@ -287,8 +287,11 @@ NS_ACTIONS.SPICE.fn = function(act)
 	local dish = act.target
 	local doer = act.doer
 	local product = GetSpicedProduct(spice, dish)
-	local count = math.min(spice.components.stackable:StackSize(), dish.components.stackable:StackSize())
+	local dish_count = dish.components.stackable:StackSize()
+	local count = math.min(spice.components.stackable:StackSize(), dish_count)
 	local freshness = dish.components.perishable and 1 - (1 - dish.components.perishable:GetPercent()) * 0.5 or 1
+	local container = dish.components.inventoryitem.owner.components.container
+	local slot = count == dish_count and (container or doer.components.inventory):GetItemSlot(dish) or nil
 
 	spice.components.stackable:Get(count):Remove()
 	dish.components.stackable:Get(count):Remove()
@@ -298,7 +301,13 @@ NS_ACTIONS.SPICE.fn = function(act)
 	if spiced.components.perishable then
 		spiced.components.perishable:SetPercent(freshness)
 	end
-	doer.components.inventory:GiveItem(spiced)
+	-- Vanilla components/container.lua:Container:GiveItem (765779): drops what it cannot take at the container, off the map for a container_proxy
+	local pos = doer:GetPosition()
+	if container == nil then
+		doer.components.inventory:GiveItem(spiced, slot, pos)
+	elseif not container:GiveItem(spiced, slot, pos, false) then
+		doer.components.inventory:GiveItem(spiced, nil, pos)
+	end
 	return true
 end
 
