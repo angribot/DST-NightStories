@@ -287,7 +287,6 @@ NS_ACTIONS.SPICE.fn = function(act)
 	local dish = act.target
 	local doer = act.doer
 	local product = GetSpicedProduct(spice, dish)
-	local ingredients = { dish.prefab, spice.prefab }
 	local count = math.min(spice.components.stackable:StackSize(), dish.components.stackable:StackSize())
 	local freshness = dish.components.perishable and 1 - (1 - dish.components.perishable:GetPercent()) * 0.5 or 1
 
@@ -299,7 +298,6 @@ NS_ACTIONS.SPICE.fn = function(act)
 	if spiced.components.perishable then
 		spiced.components.perishable:SetPercent(freshness)
 	end
-	doer:PushEvent("learncookbookrecipe", { product = product, ingredients = ingredients })
 	doer.components.inventory:GiveItem(spiced)
 	return true
 end
