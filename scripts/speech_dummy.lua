@@ -120,6 +120,9 @@ return {
 		FISH_OCEAN = {
 			-- TOODEEP = "I can't catch anything out here with this flimsy rod.",
 		},
+		FUELPOCKETWATCH = {
+			SHARD_UNAVAILABLE = "Where I marked... isn't answering.",
+		},
 		GENERIC = {
 			ITEMMIMIC = "It's not real. Just a shadow playing pretend.",
 		},
