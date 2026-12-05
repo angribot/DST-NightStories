@@ -1556,6 +1556,26 @@ msgctxt "STRINGS.RECIPE_DESC.CHESSPIECE_HEADUCK_BUILDER"
 msgid "I feel headache, but a duck."
 msgstr ""
 
+#. STRINGS.RECIPE_DESC.CIVI_HORRORFUEL
+msgctxt "STRINGS.RECIPE_DESC.CIVI_HORRORFUEL"
+msgid "Transmute Pure Brilliance and Nightmare Fuel into Pure Horror."
+msgstr ""
+
+#. STRINGS.RECIPE_DESC.CIVI_LUNARPLANT_HUSK
+msgctxt "STRINGS.RECIPE_DESC.CIVI_LUNARPLANT_HUSK"
+msgid "Transmute Dark Tatters and Pure Brilliance into Brightshade Husk."
+msgstr ""
+
+#. STRINGS.RECIPE_DESC.CIVI_PUREBRILLIANCE
+msgctxt "STRINGS.RECIPE_DESC.CIVI_PUREBRILLIANCE"
+msgid "Transmute Pure Horror and Moon Shards into Pure Brilliance."
+msgstr ""
+
+#. STRINGS.RECIPE_DESC.CIVI_VOIDCLOTH
+msgctxt "STRINGS.RECIPE_DESC.CIVI_VOIDCLOTH"
+msgid "Transmute Brightshade Husk and Pure Horror into Dark Tatters."
+msgstr ""
+
 #. STRINGS.RECIPE_DESC.COOKGIFTWRAP
 msgctxt "STRINGS.RECIPE_DESC.COOKGIFTWRAP"
 msgid "Wrap things up and cook them!"
@@ -1569,6 +1589,16 @@ msgstr ""
 #. STRINGS.RECIPE_DESC.DARKCRYSTAL
 msgctxt "STRINGS.RECIPE_DESC.DARKCRYSTAL"
 msgid "Into Dark!"
+msgstr ""
+
+#. STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_1
+msgctxt "STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_1"
+msgid "Split off a piece of your life as Nightmare Fuel."
+msgstr ""
+
+#. STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_2
+msgctxt "STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_2"
+msgid "Split off a larger piece of your life as Pure Horror."
 msgstr ""
 
 #. STRINGS.RECIPE_DESC.FRIENDSHIPRING

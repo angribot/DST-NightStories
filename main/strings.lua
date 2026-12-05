@@ -123,6 +123,10 @@ local strings = {
 
 		DARKCRYSTAL = "Into Dark!",
 		LIGHTCRYSTAL = "Into Light!",
+		CIVI_PUREBRILLIANCE = "Transmute Pure Horror and Moon Shards into Pure Brilliance.",
+		CIVI_LUNARPLANT_HUSK = "Transmute Dark Tatters and Pure Brilliance into Brightshade Husk.",
+		CIVI_HORRORFUEL = "Transmute Pure Brilliance and Nightmare Fuel into Pure Horror.",
+		CIVI_VOIDCLOTH = "Transmute Brightshade Husk and Pure Horror into Dark Tatters.",
 
 		BLACKHOLESTAFF = "Absorb everything!",
 		BOOK_HARVEST = "Should help you harvest!",
@@ -130,6 +134,8 @@ local strings = {
 		BOOK_WETNESS = "The mystery of weather.",
 		-- NIGHTMARE_SPEAR = "Disappear in a moment.",
 		SHADOWGLASH_BUILDER = "Disappear in a moment.",
+		DUMMY_SOULSPLIT_1 = "Split off a piece of your life as Nightmare Fuel.",
+		DUMMY_SOULSPLIT_2 = "Split off a larger piece of your life as Pure Horror.",
 
 		BATTLERUINSHAT = "Complete with ancient force field!",
 		SKILLTREE_RESPEC_TOOL = "Quick way to reset insight.",

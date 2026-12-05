@@ -1595,6 +1595,26 @@ msgctxt "STRINGS.RECIPE_DESC.CHESSPIECE_HEADUCK_BUILDER"
 msgid "I feel headache, but a duck."
 msgstr "我感觉头痛鸭。"
 
+#. STRINGS.RECIPE_DESC.CIVI_HORRORFUEL
+msgctxt "STRINGS.RECIPE_DESC.CIVI_HORRORFUEL"
+msgid "Transmute Pure Brilliance and Nightmare Fuel into Pure Horror."
+msgstr "化纯粹辉煌与噩梦燃料为纯粹恐惧。"
+
+#. STRINGS.RECIPE_DESC.CIVI_LUNARPLANT_HUSK
+msgctxt "STRINGS.RECIPE_DESC.CIVI_LUNARPLANT_HUSK"
+msgid "Transmute Dark Tatters and Pure Brilliance into Brightshade Husk."
+msgstr "化暗影碎布与纯粹辉煌为亮茄外壳。"
+
+#. STRINGS.RECIPE_DESC.CIVI_PUREBRILLIANCE
+msgctxt "STRINGS.RECIPE_DESC.CIVI_PUREBRILLIANCE"
+msgid "Transmute Pure Horror and Moon Shards into Pure Brilliance."
+msgstr "化纯粹恐惧与月亮碎片为纯粹辉煌。"
+
+#. STRINGS.RECIPE_DESC.CIVI_VOIDCLOTH
+msgctxt "STRINGS.RECIPE_DESC.CIVI_VOIDCLOTH"
+msgid "Transmute Brightshade Husk and Pure Horror into Dark Tatters."
+msgstr "化亮茄外壳与纯粹恐惧为暗影碎布。"
+
 #. STRINGS.RECIPE_DESC.COOKGIFTWRAP
 msgctxt "STRINGS.RECIPE_DESC.COOKGIFTWRAP"
 msgid "Wrap things up and cook them!"
@@ -1609,6 +1629,16 @@ msgstr "包起来立即烹饪。"
 msgctxt "STRINGS.RECIPE_DESC.DARKCRYSTAL"
 msgid "Into Dark!"
 msgstr "进入黑暗！"
+
+#. STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_1
+msgctxt "STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_1"
+msgid "Split off a piece of your life as Nightmare Fuel."
+msgstr "剥离一部分生命，凝成噩梦燃料。"
+
+#. STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_2
+msgctxt "STRINGS.RECIPE_DESC.DUMMY_SOULSPLIT_2"
+msgid "Split off a larger piece of your life as Pure Horror."
+msgstr "剥离更多生命，凝成纯粹恐惧。"
 
 #. STRINGS.RECIPE_DESC.FRIENDSHIPRING
 msgctxt "STRINGS.RECIPE_DESC.FRIENDSHIPRING"

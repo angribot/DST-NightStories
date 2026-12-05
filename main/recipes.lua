@@ -75,6 +75,7 @@ AddRecipe2("civi_purebrilliance", { Ingredient("horrorfuel", 1), Ingredient("moo
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
 	product = "purebrilliance",
+	description = "civi_purebrilliance",
 })
 SortAfter("civi_purebrilliance", "lunarplant_kit")
 
@@ -83,6 +84,7 @@ AddRecipe2("civi_lunarplant_husk", { Ingredient("voidcloth", 1), Ingredient("pur
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
 	product = "lunarplant_husk",
+	description = "civi_lunarplant_husk",
 })
 SortAfter("civi_lunarplant_husk", "civi_purebrilliance")
 
@@ -91,6 +93,7 @@ AddRecipe2("civi_horrorfuel", { Ingredient("purebrilliance", 1), Ingredient("nig
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
 	product = "horrorfuel",
+	description = "civi_horrorfuel",
 })
 SortAfter("civi_horrorfuel", "voidcloth_kit")
 
@@ -99,6 +102,7 @@ AddRecipe2("civi_voidcloth", { Ingredient("lunarplant_husk", 1), Ingredient("hor
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
 	product = "voidcloth",
+	description = "civi_voidcloth",
 })
 SortAfter("civi_voidcloth", "civi_horrorfuel")
 
@@ -140,6 +144,7 @@ AddCharacterRecipe("dummy_soulsplit_1", { Ingredient(CHARACTER_INGREDIENT.HEALTH
 	builder_tag = "ns_builder_dummy",
 	product = "nightmarefuel",
 	nameoverride = "dummy_soulsplit_1",
+	description = "dummy_soulsplit_1",
 	actionstr = "SOULSPLIT",
 })
 
@@ -147,6 +152,7 @@ AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.HEALTH
 	builder_tag = "ns_builder_dummy",
 	product = "horrorfuel",
 	nameoverride = "dummy_soulsplit_2",
+	description = "dummy_soulsplit_2",
 	actionstr = "SOULSPLIT",
 	canbuild = function(recipe, builder)
 		return builder:HasTag("ns_builder_dummy") and TheWorld._atriumgate_repaired
