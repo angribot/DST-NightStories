@@ -165,7 +165,7 @@ local function get_reviver(data)
 	if source:HasTag("reviver") then
 		return data.user
 	elseif source.prefab == "pocketwatch_revive" then
-		return source.components.inventoryitem.owner
+		return source.components.inventoryitem:GetGrandOwner()
 	end
 	return source
 end

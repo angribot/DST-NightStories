@@ -1403,7 +1403,7 @@ msgstr ""
 
 #. STRINGS.NAMES.LOSE_SANITY
 msgctxt "STRINGS.NAMES.LOSE_SANITY"
-msgid "the lost of sanity"
+msgid "the loss of sanity"
 msgstr ""
 
 #. STRINGS.NAMES.LUNARSHADOW
