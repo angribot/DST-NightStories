@@ -4,6 +4,7 @@ GLOBAL.setfenv(1, GLOBAL)
 local SPEECHES = {
 	civi = require("speech_civi"),
 	miotan = require("speech_miotan"),
+	dummy = require("speech_dummy"),
 }
 
 local strings = {
@@ -326,6 +327,7 @@ local strings = {
 		},
 		CIVI = deepcopy(SPEECHES["civi"]),
 		MIOTAN = deepcopy(SPEECHES["miotan"]),
+		DUMMY = deepcopy(SPEECHES["dummy"]),
 		WICKERBOTTOM = {
 			ACTIONFAIL = {
 				READ = {
@@ -407,7 +409,7 @@ local strings = {
 
 GlassicAPI.MergeStringsToGLOBAL(strings)
 GlassicAPI.MergeStringsToGLOBAL(require("speech_wortox"), STRINGS.CHARACTERS.MIOTAN, true)
-STRINGS.CHARACTERS.DUMMY = STRINGS.CHARACTERS.MIOTAN -- Use mio's quote for now
+GlassicAPI.MergeStringsToGLOBAL(require("speech_wendy"), STRINGS.CHARACTERS.DUMMY, true)
 GlassicAPI.MergeTranslationFromPO(MODROOT .. "languages")
 
 -- Wait for DST Fixed
@@ -430,7 +432,7 @@ end
 function UpdateNsStrings(update_speech)
 	if update_speech then
 		MergeCharacterSpeech("miotan", "speech_wortox")
-		-- MergeCharacterSpeech("dummy")
+		MergeCharacterSpeech("dummy", "speech_wendy")
 		MergeCharacterSpeech("civi")
 	end
 	local file, errormsg = io.open(MODROOT .. "languages/strings.pot", "w")
