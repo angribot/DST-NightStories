@@ -327,29 +327,39 @@ end
 
 -- [[ Hack Pocket Watch ]] --
 
-local function fuel_pocket_watch(inst, caster)
-	return inst.components.pocketwatch:CastSpell(caster)
+local function get_hack_cost(caster)
+	local inventory = caster.components.inventory
+	if inventory:Has("horrorfuel", 1) then
+		return { fuel = "horrorfuel" }
+	elseif inventory:Has("nightmarefuel", 1) then
+		return { fuel = "nightmarefuel", health = TUNING.HEALTH_FUELPOCKETWATCH_COST }
+	elseif caster.prefab == "dummy" then
+		return { health = TUNING.HEALTH_FUELPOCKETWATCH_COST_MORE }
+	end
 end
+
 NS_ACTIONS.FUELPOCKETWATCH.fn = function(act)
 	local caster = act.doer
-	local inventory = caster.components.inventory
 	local recallmark = act.invobject ~= nil and act.invobject.components.recallmark
 	-- Vanilla prefabs/pocketwatch.lua:Recall_DoCastSpell (762172): only marks an unmarked watch, without the warpback data pocketwatch_warpback needs
-	if recallmark and recallmark:IsMarked() and caster ~= nil and caster:HasTag("nightmare_twins") then
-		if fuel_pocket_watch(act.invobject, act.doer) then
-			if inventory:Has("horrorfuel", 1) then
-				inventory:ConsumeByName("horrorfuel", 1)
-			elseif inventory:Has("nightmarefuel", 1) then
-				inventory:ConsumeByName("nightmarefuel", 1)
-				caster.components.health:DoDelta(TUNING.HEALTH_FUELPOCKETWATCH_COST, nil, "fuelpocketwatch", true, nil, true)
-			elseif caster.prefab == "dummy" then
-				caster.components.health:DoDelta(TUNING.HEALTH_FUELPOCKETWATCH_COST_MORE, nil, "fuelpocketwatch", true, nil, true)
-			else
-				return
-			end
-			return true
-		end
+	if not (recallmark and recallmark:IsMarked() and caster ~= nil and caster:HasTag("nightmare_twins")) then
+		return
 	end
+	local cost = get_hack_cost(caster)
+	if cost == nil then
+		return
+	end
+	local success, reason = act.invobject.components.pocketwatch:CastSpell(caster)
+	if not success then
+		return false, reason
+	end
+	if cost.fuel ~= nil then
+		caster.components.inventory:ConsumeByName(cost.fuel, 1)
+	end
+	if cost.health ~= nil then
+		caster.components.health:DoDelta(cost.health, nil, "fuelpocketwatch", true, nil, true)
+	end
+	return true
 end
 
 -- [[ Lunar Shadow ]] --

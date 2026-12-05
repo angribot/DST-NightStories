@@ -120,6 +120,9 @@ return {
 		FISH_OCEAN = {
 			-- TOODEEP = "Stop, abort! My line's too short!",
 		},
+		FUELPOCKETWATCH = {
+			SHARD_UNAVAILABLE = "Huh? The place I marked isn't answering!",
+		},
 		GENERIC = {
 			-- ITEMMIMIC = "Can't stand it! Left empty-handed!",
 		},
