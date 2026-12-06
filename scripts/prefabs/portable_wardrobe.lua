@@ -270,7 +270,7 @@ local function wardrobe_fn()
 	inst.AnimState:SetBuild("portable_wardrobe")
 	inst.AnimState:PlayAnimation("closed")
 
-	inst.MiniMapEntity:SetIcon("portable_wardrobe.png")
+	inst.MiniMapEntity:SetIcon("portable_wardrobe.tex")
 
 	MakeSnowCoveredPristine(inst)
 	inst:SetPrefabNameOverride("portable_wardrobe_item")
