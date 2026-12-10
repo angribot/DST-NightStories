@@ -1586,7 +1586,7 @@ return {
 		CHESSPIECE_EYEOFTERROR = "A stone eye. At least this one won't chase me!",
 		-- CHESSPIECE_FORMAL = "You've a much too competitive spirit, sir.",
 		-- CHESSPIECE_GUARDIANPHASE3 = "In all its selenic splendour!",
-		CHESSPIECE_HEADUCK = "This duck has a headache. Me too, when I work.",
+		-- CHESSPIECE_HEADUCK = "󰂷",
 		-- CHESSPIECE_HORNUCOPIA = "What a funny use for a horn!",
 		-- CHESSPIECE_KITCOON = "They'll reach the sky on high!",
 		-- CHESSPIECE_KLAUS = "A stagnant stag.",

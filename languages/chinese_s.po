@@ -289,11 +289,6 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ACTIONFAIL_GENERIC"
 msgid "Can't."
 msgstr "不行。"
 
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ADVENTUREFAIL
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ADVENTUREFAIL"
-msgid "Dead. So what."
-msgstr "死了……那又怎样。"
-
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ATTACH_BUFF_ELECTRICATTACK
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ATTACH_BUFF_ELECTRICATTACK"
 msgid "Everything I touch will sting."
@@ -351,13 +346,13 @@ msgstr "疼……蠢火。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CANFIX
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CANFIX"
-msgid "It can be fixed. Then fix it."
-msgstr "能修……那就修。"
+msgid "\nIt can be fixed. Then fix it."
+msgstr "\n能修……那就修。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CHARLIE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CHARLIE"
-msgid "You again. Fine."
-msgstr "又是你……随便吧。"
+msgid "You again. Keep your hands off me."
+msgstr "又是你……手拿开。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COLD
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COLD"
@@ -366,8 +361,8 @@ msgstr "手指冻麻了……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COZY_SLEEP
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COZY_SLEEP"
-msgid "I slept. That's strange."
-msgstr "我居然睡了……奇怪。"
+msgid "Lying down did nothing. As usual."
+msgstr "躺了也白躺……老样子。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DESPAWN
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DESPAWN"
@@ -393,6 +388,11 @@ msgstr "又只能打一下了。"
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SHADOWGLASH"
 msgid "The nightmare let go."
 msgstr "梦魇松手了。"
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SLEEPRESISTANCE
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SLEEPRESISTANCE"
+msgid "...Tired? Me? Strange."
+msgstr "……困？我？奇怪。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_WORKEFFECTIVENESS
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_WORKEFFECTIVENESS"
@@ -422,37 +422,37 @@ msgstr "腿快了……我还是我。"
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.1
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.1"
 msgid "I must carry... my own burden..."
-msgstr "我自己的包袱...必须我自己扛..."
+msgstr "我自己的包袱……必须我自己扛……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.2
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.2"
 msgid "I don't... need help..."
-msgstr "我不需要...帮助..."
+msgstr "我不需要……帮助……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.3
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.3"
-msgid "Life... is a trial..."
-msgstr "生活...就像一场试验..."
+msgid "Heavy... so what..."
+msgstr "重……那又怎样……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.4
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.4"
 msgid "...huff..."
-msgstr "...呼..."
+msgstr "……呼……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.5
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.5"
 msgid "Hhnnfg..."
-msgstr "哼..."
+msgstr "哼……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.6
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.6"
-msgid "...Suffering..."
-msgstr "...折磨..."
+msgid "...Stupid... thing..."
+msgstr "……破……东西……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.7
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.7"
 msgid "I'm... okay..."
-msgstr "我...没事..."
+msgstr "我……没事……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.8
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.8"
@@ -461,18 +461,18 @@ msgstr "我自己……拿得动。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.9
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.9"
-msgid "My heart is heavy enough... without this..."
-msgstr "我内心已经极其沉重了...怎么还来这个..."
+msgid "Sis should... carry this..."
+msgstr "该让……姐姐来搬……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_DARK
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_DARK"
-msgid "Better."
-msgstr "……这样好多了。"
+msgid "Dark now. Something in here bites."
+msgstr "黑了……这里面有东西会咬人。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_LIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_LIGHT"
-msgid "Too bright..."
-msgstr "太亮了……烦。"
+msgid "Light again."
+msgstr "又有光了。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GOT_DECON_MISTED
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GOT_DECON_MISTED"
@@ -481,13 +481,8 @@ msgstr "有点刺痛……里面还是黑的。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GRUE_NOCHARLIE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GRUE_NOCHARLIE"
-msgid "Nothing in the dark. Hm."
-msgstr "黑暗里什么都没有……哼。"
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HIGHRESEARCH
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HIGHRESEARCH"
-msgid "Hm. That wasn't hard."
-msgstr "嗯……也不难。"
+msgid "She's gone. Something else is still in here."
+msgstr "她不在了……可这里还有别的东西。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HOUNDS
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HOUNDS"
@@ -559,6 +554,21 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERGIFT"
 msgid "A present. Not now. Something's coming."
 msgstr "礼物……现在不行，有东西来了。"
 
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSIESTA
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSIESTA"
+msgid "No nap. Never was going to."
+msgstr "不午睡……本来也没打算睡。"
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSLEEP
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSLEEP"
+msgid "Danger or not, I don't sleep."
+msgstr "有没有危险……我都不睡。"
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP"
+msgid "Day or night. I don't sleep."
+msgstr "白天晚上……我都不睡。"
+
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP_CAVE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP_CAVE"
 msgid "I don't sleep. Ever."
@@ -584,6 +594,16 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NONIGHTSIESTA_CAVE"
 msgid "Still night down here. Still awake."
 msgstr "这下面也是夜里……还是醒着。"
 
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPHASPERMANENTLIGHT
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPHASPERMANENTLIGHT"
+msgid "Leave the light on. I won't sleep either way."
+msgstr "灯开着吧……反正我也不睡。"
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPONFIRE
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPONFIRE"
+msgid "Sleep on fire? Even people who sleep wouldn't."
+msgstr "在火上睡？连会睡觉的人都不会。"
+
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_OCEAN_SILHOUETTE_INCOMING
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_OCEAN_SILHOUETTE_INCOMING"
 msgid "Something big under the water."
@@ -598,21 +618,6 @@ msgstr "穿过来了……嗯。"
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_REVIVED_FROM_CORPSE"
 msgid "...Back."
 msgstr "……我回来了。"
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.1
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.1"
-msgid "Your Majesty."
-msgstr "陛下。"
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.2
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.2"
-msgid "Your Highness."
-msgstr "殿下。"
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.3
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.3"
-msgid "Nice hat. I'm not bowing."
-msgstr "帽子不错……我不鞠躬。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_SECURITY_PULSE_FOLLOWING
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_SECURITY_PULSE_FOLLOWING"
@@ -631,8 +636,8 @@ msgstr "长吧，如果你非要长的话。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.3
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.3"
-msgid "I'll try to make your fleeting time in this world as comfortable as I can."
-msgstr "我会尽量让你在这个世界上短暂的时间过得舒服些。"
+msgid "I'm not talking to you. I'm talking near you."
+msgstr "我不是在跟你说话……只是在你旁边说话。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.4
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.4"
@@ -641,8 +646,8 @@ msgstr "卡在地里一定很孤独……"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.5
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.5"
-msgid "Shall I stay and talk with you for a while?"
-msgstr "要不要我留下来和你聊一会？"
+msgid "I'll stay a while. Not for you."
+msgstr "我待一会儿……不是为了你。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_THORNS
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_THORNS"
@@ -659,25 +664,15 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOOL_TOOWEAK"
 msgid "Too weak. The tool, I mean."
 msgstr "太弱了……我说的是它。"
 
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOOMANYBIRDS
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOOMANYBIRDS"
-msgid "Enough birds already."
-msgstr "鸟已经够多了。"
-
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TORCH_OUT
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TORCH_OUT"
-msgid "Good. The light's gone."
-msgstr "好……光灭了。"
+msgid "The light's gone."
+msgstr "光灭了。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOWNPORTALTELEPORT
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOWNPORTALTELEPORT"
 msgid "Not dead. Hm."
 msgstr "没死……嗯。"
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WAYTOOMANYBIRDS
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WAYTOOMANYBIRDS"
-msgid "The sky is packed. Not now."
-msgstr "天上挤满了……不是时候。"
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WET
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WET"
@@ -856,8 +851,8 @@ msgstr "给姐姐也要一个。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANANAPOP
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANANAPOP"
-msgid "Sis and I ate these."
-msgstr "姐姐和我吃过。"
+msgid "Frozen and sweet. Sis would want two."
+msgstr "冻的，甜的……姐姐会要两根。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANDAGE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANDAGE"
@@ -931,8 +926,8 @@ msgstr "它会自己收东西……省事。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT"
-msgid "I'd rather read in the dark..."
-msgstr "我更喜欢在黑暗里读……"
+msgid "Light out of a book. Useful, I guess."
+msgstr "书里放出光……大概有用吧。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT_UPGRADED
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT_UPGRADED"
@@ -966,8 +961,8 @@ msgstr "它讨厌我……随便。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.EMBERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.EMBERS"
-msgid "The dark is coming back. Good."
-msgstr "黑暗要回来了……好。"
+msgid "Dark soon. Feed it."
+msgstr "快黑了……添点柴吧。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.GENERIC"
@@ -1079,11 +1074,6 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHARLIE_NPC.SCENE3"
 msgid "Both keys are in. She's waiting for the first move."
 msgstr "两把钥匙都插好了……她在等人先动手。"
 
-#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_HEADUCK
-msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_HEADUCK"
-msgid "A duck with a headache. Stupid."
-msgstr "头痛的鸭子……真笨。"
-
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_PAWN
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_PAWN"
 msgid "Someone moved it here. That's all."
@@ -1096,8 +1086,8 @@ msgstr "够黑……这是夸它。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.EMBERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.EMBERS"
-msgid "Almost out. Let it die."
-msgstr "快灭了……让它灭吧。"
+msgid "Almost out. The dark's fine. What's in it isn't."
+msgstr "快灭了……黑没什么，里面那东西才麻烦。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.GENERIC"
@@ -1106,8 +1096,8 @@ msgstr "冷火……也还是火。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.EMBERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.EMBERS"
-msgid "Almost out. Let it die."
-msgstr "快灭了……让它灭吧。"
+msgid "Almost out. The dark's fine. What's in it isn't."
+msgstr "快灭了……黑没什么，里面那东西才麻烦。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.GENERIC"
@@ -1171,8 +1161,8 @@ msgstr "换装……就玩一次。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COTL_TABERNACLE_LEVEL3.LIT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COTL_TABERNACLE_LEVEL3.LIT"
-msgid "It glitters. My eyes hurt."
-msgstr "亮闪闪的……晃眼睛。"
+msgid "It glitters. Pretty, I guess."
+msgstr "亮闪闪的……算好看吧。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CRITTER_BULBIN
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CRITTER_BULBIN"
@@ -1261,8 +1251,8 @@ msgstr "我救人了……别说出去。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ELIXIR_CONTAINER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ELIXIR_CONTAINER"
-msgid "I don't do potions."
-msgstr "我不喝药。"
+msgid "A basket of potions. Not mine."
+msgstr "一篮子药……不是我的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.EYEOFTERROR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.EYEOFTERROR"
@@ -1289,10 +1279,15 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPEN"
 msgid "It makes sparks. That's all."
 msgstr "它能点出火星……就这些。"
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.EMBERS
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.EMBERS"
+msgid "Almost out. Feed it."
+msgstr "快灭了……添点柴。"
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.GENERIC"
-msgid "The dark doesn't need keeping away."
-msgstr "黑暗不用挡。"
+msgid "Fire. Warm."
+msgstr "火……暖和。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.OUT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.OUT"
@@ -1321,13 +1316,13 @@ msgstr "友爱……嗯。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_DARK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_DARK"
-msgid "Night for everyone. About time."
-msgstr "大家都待在夜里……早该这样。"
+msgid "Everyone hits harder. Fine."
+msgstr "大家都打得更狠……行。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_LIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_LIGHT"
-msgid "Light everywhere. Annoying."
-msgstr "到处都是光……烦。"
+msgid "It calms everyone. Me too, apparently."
+msgstr "大家都安心了……看来我也是。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTFLOWERHAT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTFLOWERHAT"
@@ -1346,8 +1341,8 @@ msgstr "药……大概很难喝。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_LUNAR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_LUNAR"
-msgid "Glowing. Hmph."
-msgstr "会发光……哼。"
+msgid "Moon in a bottle."
+msgstr "装在瓶子里的月亮。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_REVIVE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_REVIVE"
@@ -1386,13 +1381,13 @@ msgstr "难吃的东西，靠它遮着。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_BIG
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_BIG"
-msgid "Dark and quiet. My kind of place."
-msgstr "又黑又安静……我喜欢。"
+msgid "Quiet. Nobody comes here. My kind of place."
+msgstr "安静……没人来。我喜欢这种地方。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_SMALL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_SMALL"
-msgid "A small pool. Glowing a little. I can live with that."
-msgstr "小水池……有点亮，还能忍。"
+msgid "A small pool. Glowing a little. Nice enough."
+msgstr "小水池……微微发光，还不错。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HALLOWEENCANDY_11
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HALLOWEENCANDY_11"
@@ -1431,8 +1426,8 @@ msgstr "深色花瓣茶……苦的……我喜欢苦的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_LIGHTPOST.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_LIGHTPOST.GENERIC"
-msgid "Light. Too much of it."
-msgstr "光……太多了。"
+msgid "A light for someone lonely."
+msgstr "给孤单的人点的灯。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_SHELL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_SHELL"
@@ -1461,8 +1456,8 @@ msgstr "烧没了……就这样。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.GENERIC"
-msgid "My name. It's on the sign now."
-msgstr "我的名字……写在上面了。"
+msgid "Words on a sign. Someone wants to be remembered."
+msgstr "牌子上有字……有人想被记住。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.UNWRITTEN
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.UNWRITTEN"
@@ -1591,8 +1586,8 @@ msgstr "它不让事情结束。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LIGHTCRYSTAL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.LIGHTCRYSTAL"
-msgid "A glowing rock. Put it away."
-msgstr "会发光的石头……收起来。"
+msgid "A glowing rock. Moon stuff. Not mine."
+msgstr "会发光的石头……月亮那边的东西，不是我的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUCKY_GOLDNUGGET
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUCKY_GOLDNUGGET"
@@ -1606,8 +1601,8 @@ msgstr "会说话的斧子……别跟我说话。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.LUNAR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.LUNAR"
-msgid "The moon side. It stings."
-msgstr "月光那面……扎手。"
+msgid "The moon side. Not mine."
+msgstr "月光那面……不是我的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.SHADOW
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.SHADOW"
@@ -1636,8 +1631,8 @@ msgstr "空白……什么都没写。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM"
-msgid "A lamp. The dark doesn't need fighting."
-msgstr "灯……黑暗不用打。"
+msgid "A lamp. The dark isn't the enemy. What's in it is."
+msgstr "灯……黑暗不是敌人，里面那东西才是。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM_YOTD
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM_YOTD"
@@ -1789,10 +1784,25 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMAREFUEL"
 msgid "It's from home."
 msgstr "家里的味道。"
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMAREPIE
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMAREPIE"
+msgid "Nightmare in a pie. Mine. All of it."
+msgstr "做成派的噩梦……我的，全是我的。"
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.CALM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.CALM"
 msgid "Nothing in the shadow I don't know."
 msgstr "阴影里有什么……我都认识。"
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.STEADY
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.STEADY"
+msgid "They're everywhere. Like home."
+msgstr "到处都是……像在家一样。"
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.WARN
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.WARN"
+msgid "They're waking up."
+msgstr "它们醒了。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTPACK.BLUE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTPACK.BLUE"
@@ -1841,8 +1851,8 @@ msgstr "黄色……走得更快。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTSTICK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTSTICK"
-msgid "It glows when it hits. Too much light for a stick."
-msgstr "打人还会发光……一根棍子要那么亮干嘛。"
+msgid "It glows when it hits. Flashy."
+msgstr "打人还会发光……花哨。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.OASISLAKE.EMPTY
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.OASISLAKE.EMPTY"
@@ -1871,8 +1881,8 @@ msgstr "鱼进去……死鱼出来。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PANFLUTE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PANFLUTE"
-msgid "The only thing that makes me sleep. Don't play it."
-msgstr "只有它能让我睡着……别吹。"
+msgid "It puts everyone to sleep. Even me. Don't play it."
+msgstr "谁听了都会睡着……我也是。别吹。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PEGHOOK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PEGHOOK"
@@ -1906,8 +1916,8 @@ msgstr "这才是我喜欢的猪。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PIGTORCH
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PIGTORCH"
-msgid "The pigs keep it lit all night. Cowards."
-msgstr "猪人整夜点着它……胆小鬼。"
+msgid "The pigs keep it lit all night. Smart pigs."
+msgstr "猪人整夜点着它……挺聪明。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PITCHFORK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PITCHFORK"
@@ -1947,7 +1957,7 @@ msgstr "%s总把人救回来……有点用。"
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PLAYER_HOSTED.ME
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PLAYER_HOSTED.ME"
 msgid "That's me. Or it was."
-msgstr "是我……也不是。"
+msgstr "是我……以前是。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.POCKETWATCH_REVIVE.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.POCKETWATCH_REVIVE.GENERIC"
@@ -1991,8 +2001,8 @@ msgstr "软了……能吃。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PUREBRILLIANCE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PUREBRILLIANCE"
-msgid "Dazzling. Put it back in the dark."
-msgstr "晃得眼花……放回黑里去吧。"
+msgid "Dazzling. The opposite of Pure Horror."
+msgstr "晃得眼花……纯粹恐惧的反面。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_ALTAR_STATUE1
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_ALTAR_STATUE1"
@@ -2016,13 +2026,13 @@ msgstr "钥匙……总有扇门锁着。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_LAMP_SHORT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_LAMP_SHORT"
-msgid "Too bright. Put it out."
-msgstr "太亮了……灭掉。"
+msgid "A short lamp. It does its job."
+msgstr "矮灯……干好自己的活。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_ANGEL2
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_ANGEL2"
-msgid "A statue of herself. Of course."
-msgstr "给自己立雕像……真有她的。"
+msgid "Kneeling to the big mouth. I wouldn't."
+msgstr "跪拜那张大嘴……我才不跪。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_OBELISK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_OBELISK"
@@ -2036,8 +2046,8 @@ msgstr "晃眼……没用。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PORTAL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PORTAL"
-msgid "No night here. I miss it."
-msgstr "这里没有夜晚……有点想它。"
+msgid "No night here. Strange."
+msgstr "这里没有夜晚……奇怪。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_SAFE.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_SAFE.GENERIC"
@@ -2081,23 +2091,23 @@ msgstr "太欢快了……跳过。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_DUSK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_DUSK"
-msgid "There were no records at home."
-msgstr "家里没有这种东西。"
+msgid "Dusk music. The best part of the day is coming."
+msgstr "黄昏的曲子……一天里最好的时候要来了。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_END
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_END"
-msgid "Records? My world had none."
-msgstr "唱片？……我那边没有。"
+msgid "Sounds like an ending. Good."
+msgstr "听着像结局……好。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_MAIN
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_MAIN"
-msgid "Songs don't reach my world."
-msgstr "歌传不到我那边。"
+msgid "Everyone knows this one. I pretend I don't."
+msgstr "大家都会这首……我装不会。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_WORKTOBEDONE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_WORKTOBEDONE"
-msgid "No music where I'm from. Only the dark."
-msgstr "我那儿没有音乐……只有黑暗。"
+msgid "Work music. I'll listen. I won't work."
+msgstr "干活的曲子……我听，但不干活。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RESURRECTIONSTATUE.BURNT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RESURRECTIONSTATUE.BURNT"
@@ -2116,13 +2126,13 @@ msgstr "一只钳子……什么都能剪开。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCKY_BOSS_SHADOW
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCKY_BOSS_SHADOW"
-msgid "It won't hurt me."
-msgstr "它伤不到我。"
+msgid "Nightmare, but no friend of mine. It'll hurt."
+msgstr "是梦魇……但不是我朋友，会疼的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCK_LIGHT.LOW
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCK_LIGHT.LOW"
-msgid "Dimmer. The shadows are coming. Good."
-msgstr "暗下来了……影子要来了，正好。"
+msgid "Dimmer. Stay close to it."
+msgstr "暗下来了……离它近点。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROOK_NIGHTMARE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROOK_NIGHTMARE"
@@ -2206,8 +2216,8 @@ msgstr "做什么都行……无所谓。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHIELDOFTERROR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHIELDOFTERROR"
-msgid "Why hide from the dark?"
-msgstr "躲开黑暗……有什么用？"
+msgid "A shield with teeth. Good."
+msgstr "长牙的盾……不错。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHROUDEN.PUDDLE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHROUDEN.PUDDLE"
@@ -2246,8 +2256,8 @@ msgstr "里面有人在说话……"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.LOTS_OF_FLOWERS_EVIL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.LOTS_OF_FLOWERS_EVIL"
-msgid "Dead flowers. Better than the pretty ones."
-msgstr "邪恶花……比漂亮的那些顺眼。"
+msgid "Dark petals. Better than the pretty ones."
+msgstr "深色花瓣……比漂亮的那些顺眼。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.SOME_FLOWERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.SOME_FLOWERS"
@@ -2281,8 +2291,8 @@ msgstr "还能装更多石头。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_CACTUS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_CACTUS"
-msgid "It holds me together."
-msgstr "靠它，我才不散架。"
+msgid "Sanity in a powder. My stomach doesn't care."
+msgstr "装在粉里的理智……我的胃不认。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_MOONGLASS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_MOONGLASS"
@@ -2296,8 +2306,8 @@ msgstr "甜的……无聊。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.GENERIC"
-msgid "It lives in the dark. Like me."
-msgstr "它也住在黑暗里……和我一样。"
+msgid "Nobody likes it either."
+msgstr "也没人喜欢它。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.SLEEPING
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.SLEEPING"
@@ -2311,23 +2321,23 @@ msgstr "白得像骨头……"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER_WARRIOR.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER_WARRIOR.GENERIC"
-msgid "It fights for the dark. Good."
-msgstr "它为黑暗而战……不错。"
+msgid "It fights for its nest. Fair."
+msgstr "它为巢穴而战……合理。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAFFLIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAFFLIGHT"
-msgid "Bright. Put it down."
-msgstr "晃得眼睛疼……放下。"
+msgid "A little sun on a stick."
+msgstr "棍子上的小太阳。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.AWAKE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.AWAKE"
-msgid "It wants light? Sad."
-msgstr "想要光？……真可怜。"
+msgid "It wants the light. Let it have some."
+msgstr "它想要光……分它一点吧。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.HIDING
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.HIDING"
-msgid "It hides from the light. Smart."
-msgstr "见光就躲……聪明。"
+msgid "Pretending to be a table. Not bad."
+msgstr "装成桌子……装得不错。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.SITTING
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.SITTING"
@@ -2336,8 +2346,8 @@ msgstr "坐着不动……装死。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.STANDING
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.STANDING"
-msgid "It left the dark for light. Foolish."
-msgstr "放着黑暗不要……真傻。"
+msgid "Up and walking. Watch it."
+msgstr "站起来走了……小心点。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STALKER_ATRIUM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STALKER_ATRIUM"
@@ -2402,7 +2412,7 @@ msgstr "摆错地方了……挪开。"
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.TELEPORTATO_BASE.LOCKED
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.TELEPORTATO_BASE.LOCKED"
 msgid "It won't open. ...Fine. I won't either."
-msgstr "不开就不开……我也不会。"
+msgstr "打不开……行，那我也不开口。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.TENT.BURNT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.TENT.BURNT"
@@ -2451,8 +2461,8 @@ msgstr "只是一顶帽子……藏不住什么。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.TORCH
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.TORCH"
-msgid "Too bright. Point it the other way."
-msgstr "太亮了……拿开点。"
+msgid "A torch. Fire on a stick."
+msgstr "火把……棍子上的火。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.TRAILS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.TRAILS"
@@ -2559,6 +2569,11 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALL_STONE_ITEM"
 msgid "Walls don't keep out what's in my head."
 msgstr "墙挡不住脑子里的东西。"
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.ATTACKER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.ATTACKER"
+msgid "%s. Scouts aren't supposed to do that."
+msgstr "%s……童子军可不该这样。"
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.GHOST
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.GHOST"
 msgid "Now you can play with me, %s."
@@ -2571,8 +2586,8 @@ msgstr "已经死了？……真快。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.MURDERER"
-msgid "You steal lives to buy time. Give it back."
-msgstr "拿别人的命换时间……还回来。"
+msgid "Someone else's time, spent. Not my business."
+msgstr "花的是别人的时间……不关我事。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.REVIVER"
@@ -2599,6 +2614,11 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WARLY.GHOST"
 msgid "Dead. Hmph. Get up, %s."
 msgstr "死了……哼，起来，%s。"
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WARLY.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WARLY.MURDERER"
+msgid "%s cooked up a murder. I'm not eating that."
+msgstr "%s做了一道人命菜……我不吃。"
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATERINGCAN.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATERINGCAN.GENERIC"
 msgid "Water. For the plants."
@@ -2619,6 +2639,16 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATHGRITHR.GHOST"
 msgid "Ghosts can't fight. Up, %s."
 msgstr "鬼打不了架……起来，%s。"
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATHGRITHR.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATHGRITHR.MURDERER"
+msgid "%s got her glory. Don't brag to me."
+msgstr "%s拿到她要的荣耀了……别跟我炫耀。"
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELL.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELL.MURDERER"
+msgid "Old habits, %s?"
+msgstr "老毛病又犯了，%s？"
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELLJOURNAL.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELLJOURNAL.GENERIC"
 msgid "I'll read to the shadows. They listen."
@@ -2631,13 +2661,13 @@ msgstr "%s……鬼可不好作伴，回来。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WEBBER.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WEBBER.MURDERER"
-msgid "%s. Hold still. It's quick."
-msgstr "%s……别动，很快的。"
+msgid "%s. Spiders bite. So do you, it seems."
+msgstr "%s……蜘蛛会咬人，看来你也会。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.ATTACKER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.ATTACKER"
-msgid "%s... you're not my sister."
-msgstr "%s……你不是我姐姐。"
+msgid "%s. Sad and mean. Bad mix."
+msgstr "%s……又难过又凶，糟糕的组合。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.GENERIC"
@@ -2651,13 +2681,18 @@ msgstr "一颗心换一个人回来……规矩就是这样。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.MURDERER"
-msgid "Don't take it personally, %s."
-msgstr "别往心里去，%s。"
+msgid "More ghosts to keep you company, %s. Happy?"
+msgstr "又多了几个鬼陪你，%s……满意了？"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.REVIVER"
 msgid "%s brings people back. ...Not bad."
 msgstr "%s会把人救回来……还行。"
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.MURDERER"
+msgid "%s killed someone. Quietly, of course."
+msgstr "%s杀了人……当然，一声不吭。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.REVIVER"
@@ -2691,8 +2726,8 @@ msgstr "%s……谢谢，现在走开。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.MURDERER"
-msgid "Let's play. You go first."
-msgstr "来玩吧……你先。"
+msgid "%s broke something that can't be fixed."
+msgstr "%s弄坏了修不好的东西。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.REVIVER"
@@ -2701,8 +2736,8 @@ msgstr "嗨，%s……你把人也修好了，原来不只会修机器。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.GENERIC"
-msgid "I do like the dark. So turn it off."
-msgstr "我本来就喜欢黑暗……关掉吧。"
+msgid "A big light. It follows people around."
+msgstr "大灯……跟着人走。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.SLEEP
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.SLEEP"
@@ -2731,8 +2766,8 @@ msgstr "树上又多一个亮东西……够了。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINTER_ORNAMENTLIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINTER_ORNAMENTLIGHT"
-msgid "Lights again. The dark was fine."
-msgstr "又是灯……黑暗本来挺好的。"
+msgid "Lights again. Sis will love it."
+msgstr "又是彩灯……姐姐会喜欢的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WITCHBROOM.GENERIC"
@@ -2756,13 +2791,18 @@ msgstr "变成鬼的芜猴……还是很吵。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WONKEY.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WONKEY.MURDERER"
-msgid "Your game's over. We play mine now."
-msgstr "你的游戏玩完了……现在玩我的。"
+msgid "Monkey business. Not my problem."
+msgstr "猴子干的好事……不关我事。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODCARVEDHAT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODCARVEDHAT"
 msgid "A wooden hat. Smells like trees."
 msgstr "木头帽子……一股树的味道。"
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.MURDERER"
+msgid "%s chopped the wrong thing."
+msgstr "%s砍错东西了。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.REVIVER"
@@ -2789,10 +2829,15 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOOD_TABLE.HAS_ITEM"
 msgid "My spot. Something's on it."
 msgstr "我的位置……上面有东西了。"
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD.MURDERER"
+msgid "%s pulled up the wrong weed."
+msgstr "%s拔错草了。"
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD_MUTANTPROXY_LIGHTFLIER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD_MUTANTPROXY_LIGHTFLIER"
-msgid "A light in the dark. I could put it out."
-msgstr "黑暗里的一点光……我能吹灭它。"
+msgid "A light that flies. Handy."
+msgstr "会飞的光……挺方便。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.FIRESTARTER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.FIRESTARTER"
@@ -2801,8 +2846,8 @@ msgstr "我闻到你身上的烟味了，%s。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.MURDERER"
-msgid "Your soul. I'll put it somewhere dark."
-msgstr "你的灵魂……我找个黑地方放了。"
+msgid "%s took another soul. Keep it away from me."
+msgstr "%s又拿走一个灵魂……离我远点。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX_REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX_REVIVER"
@@ -2811,13 +2856,13 @@ msgstr "长了两条尾巴的心……能把人带回来。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WURT.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WURT.MURDERER"
-msgid "Go back to the swamp, fish."
-msgstr "回沼泽去，鱼人。"
+msgid "%s. Blood on the scales. Hm."
+msgstr "%s……鳞片上沾了血，哼。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.MURDERER"
-msgid "%s. Machines break. You're a machine."
-msgstr "%s……机器会坏，你就是机器。"
+msgid "%s did what machines do. Broke something."
+msgstr "%s干了机器会干的事……弄坏了东西。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.REVIVER"
@@ -2836,8 +2881,8 @@ msgstr "里面换了别的东西在开……不是WX-78了。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWAMULET
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWAMULET"
-msgid "A little light. It doesn't hurt."
-msgstr "一点光……不刺眼。"
+msgid "A little light that walks with me."
+msgstr "一点光，跟着我走。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWGEM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWGEM"
@@ -2871,8 +2916,8 @@ msgstr "姐姐不在……都是我的。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_LANTERN_POST_ITEM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_LANTERN_POST_ITEM"
-msgid "Put it up? ...Keep it dim."
-msgstr "挂起来？……调暗一点。"
+msgid "Put it up? ...Fine. Somewhere useful."
+msgstr "挂起来？……行，挂个有用的地方。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_SNAKESHRINE.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_SNAKESHRINE.GENERIC"
@@ -2886,8 +2931,8 @@ msgstr "它很孤单……想要同类。"
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE_TOODARK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE_TOODARK"
-msgid "Can't see. Don't need to."
-msgstr "看不见……也不需要看见。"
+msgid "Can't see. Something can see me."
+msgstr "看不见……可有东西看得见我。"
 
 #. STRINGS.CHARACTERS.DUMMY.EAT_FOOD.WINTERSFEASTFUEL
 msgctxt "STRINGS.CHARACTERS.DUMMY.EAT_FOOD.WINTERSFEASTFUEL"
@@ -4968,11 +5013,6 @@ msgstr "浣猫雕塑，还是一脸不高兴。"
 msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_EYEOFTERROR"
 msgid "A stone eye. At least this one won't chase me!"
 msgstr "石头做的眼睛。至少这只不会追着我跑了！"
-
-#. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_HEADUCK
-msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_HEADUCK"
-msgid "This duck has a headache. Me too, when I work."
-msgstr "这只鸭子好头痛的样子。我一干活也这样。"
 
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_MANRABBIT
 msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_MANRABBIT"

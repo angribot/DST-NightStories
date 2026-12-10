@@ -281,11 +281,6 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ACTIONFAIL_GENERIC"
 msgid "Can't."
 msgstr ""
 
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ADVENTUREFAIL
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ADVENTUREFAIL"
-msgid "Dead. So what."
-msgstr ""
-
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ATTACH_BUFF_ELECTRICATTACK
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ATTACH_BUFF_ELECTRICATTACK"
 msgid "Everything I touch will sting."
@@ -343,12 +338,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CANFIX
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CANFIX"
-msgid "It can be fixed. Then fix it."
+msgid "\nIt can be fixed. Then fix it."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CHARLIE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_CHARLIE"
-msgid "You again. Fine."
+msgid "You again. Keep your hands off me."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COLD
@@ -358,7 +353,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COZY_SLEEP
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_COZY_SLEEP"
-msgid "I slept. That's strange."
+msgid "Lying down did nothing. As usual."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DESPAWN
@@ -384,6 +379,11 @@ msgstr ""
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SHADOWGLASH
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SHADOWGLASH"
 msgid "The nightmare let go."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SLEEPRESISTANCE
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_SLEEPRESISTANCE"
+msgid "...Tired? Me? Strange."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_DETACH_BUFF_WORKEFFECTIVENESS
@@ -423,7 +423,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.3
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.3"
-msgid "Life... is a trial..."
+msgid "Heavy... so what..."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.4
@@ -438,7 +438,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.6
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.6"
-msgid "...Suffering..."
+msgid "...Stupid... thing..."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.7
@@ -453,17 +453,17 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.9
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENCUMBERED.9"
-msgid "My heart is heavy enough... without this..."
+msgid "Sis should... carry this..."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_DARK
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_DARK"
-msgid "Better."
+msgid "Dark now. Something in here bites."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_LIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ENTER_LIGHT"
-msgid "Too bright..."
+msgid "Light again."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GOT_DECON_MISTED
@@ -473,12 +473,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GRUE_NOCHARLIE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_GRUE_NOCHARLIE"
-msgid "Nothing in the dark. Hm."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HIGHRESEARCH
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HIGHRESEARCH"
-msgid "Hm. That wasn't hard."
+msgid "She's gone. Something else is still in here."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_HOUNDS
@@ -551,6 +546,21 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERGIFT"
 msgid "A present. Not now. Something's coming."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSIESTA
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSIESTA"
+msgid "No nap. Never was going to."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSLEEP
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODANGERSLEEP"
+msgid "Danger or not, I don't sleep."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP"
+msgid "Day or night. I don't sleep."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP_CAVE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NODAYSLEEP_CAVE"
 msgid "I don't sleep. Ever."
@@ -576,6 +586,16 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NONIGHTSIESTA_CAVE"
 msgid "Still night down here. Still awake."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPHASPERMANENTLIGHT
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPHASPERMANENTLIGHT"
+msgid "Leave the light on. I won't sleep either way."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPONFIRE
+msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_NOSLEEPONFIRE"
+msgid "Sleep on fire? Even people who sleep wouldn't."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_OCEAN_SILHOUETTE_INCOMING
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_OCEAN_SILHOUETTE_INCOMING"
 msgid "Something big under the water."
@@ -589,21 +609,6 @@ msgstr ""
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_REVIVED_FROM_CORPSE
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_REVIVED_FROM_CORPSE"
 msgid "...Back."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.1
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.1"
-msgid "Your Majesty."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.2
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.2"
-msgid "Your Highness."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.3
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_ROYALTY.3"
-msgid "Nice hat. I'm not bowing."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_SECURITY_PULSE_FOLLOWING
@@ -623,7 +628,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.3
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.3"
-msgid "I'll try to make your fleeting time in this world as comfortable as I can."
+msgid "I'm not talking to you. I'm talking near you."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.4
@@ -633,7 +638,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.5
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TALK_TO_PLANTS.5"
-msgid "Shall I stay and talk with you for a while?"
+msgid "I'll stay a while. Not for you."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_THORNS
@@ -651,24 +656,14 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOOL_TOOWEAK"
 msgid "Too weak. The tool, I mean."
 msgstr ""
 
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOOMANYBIRDS
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOOMANYBIRDS"
-msgid "Enough birds already."
-msgstr ""
-
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TORCH_OUT
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TORCH_OUT"
-msgid "Good. The light's gone."
+msgid "The light's gone."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOWNPORTALTELEPORT
 msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_TOWNPORTALTELEPORT"
 msgid "Not dead. Hm."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WAYTOOMANYBIRDS
-msgctxt "STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WAYTOOMANYBIRDS"
-msgid "The sky is packed. Not now."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.ANNOUNCE_WET
@@ -848,7 +843,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANANAPOP
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANANAPOP"
-msgid "Sis and I ate these."
+msgid "Frozen and sweet. Sis would want two."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANDAGE
@@ -923,7 +918,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT"
-msgid "I'd rather read in the dark..."
+msgid "Light out of a book. Useful, I guess."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BOOK_LIGHT_UPGRADED
@@ -958,7 +953,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.EMBERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.EMBERS"
-msgid "The dark is coming back. Good."
+msgid "Dark soon. Feed it."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CAMPFIRE.GENERIC
@@ -1071,11 +1066,6 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHARLIE_NPC.SCENE3"
 msgid "Both keys are in. She's waiting for the first move."
 msgstr ""
 
-#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_HEADUCK
-msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_HEADUCK"
-msgid "A duck with a headache. Stupid."
-msgstr ""
-
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_PAWN
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.CHESSPIECE_PAWN"
 msgid "Someone moved it here. That's all."
@@ -1088,7 +1078,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.EMBERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.EMBERS"
-msgid "Almost out. Let it die."
+msgid "Almost out. The dark's fine. What's in it isn't."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIRE.GENERIC
@@ -1098,7 +1088,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.EMBERS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.EMBERS"
-msgid "Almost out. Let it die."
+msgid "Almost out. The dark's fine. What's in it isn't."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COLDFIREPIT.GENERIC
@@ -1163,7 +1153,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.COTL_TABERNACLE_LEVEL3.LIT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.COTL_TABERNACLE_LEVEL3.LIT"
-msgid "It glitters. My eyes hurt."
+msgid "It glitters. Pretty, I guess."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.CRITTER_BULBIN
@@ -1253,7 +1243,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ELIXIR_CONTAINER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ELIXIR_CONTAINER"
-msgid "I don't do potions."
+msgid "A basket of potions. Not mine."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.EYEOFTERROR
@@ -1281,9 +1271,14 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPEN"
 msgid "It makes sparks. That's all."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.EMBERS
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.EMBERS"
+msgid "Almost out. Feed it."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.GENERIC"
-msgid "The dark doesn't need keeping away."
+msgid "Fire. Warm."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FIREPIT.OUT
@@ -1313,12 +1308,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_DARK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_DARK"
-msgid "Night for everyone. About time."
+msgid "Everyone hits harder. Fine."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_LIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.FRIENDSHIPTOTEM_LIGHT"
-msgid "Light everywhere. Annoying."
+msgid "It calms everyone. Me too, apparently."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTFLOWERHAT
@@ -1338,7 +1333,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_LUNAR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_LUNAR"
-msgid "Glowing. Hmph."
+msgid "Moon in a bottle."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GHOSTLYELIXIR_REVIVE
@@ -1378,12 +1373,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_BIG
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_BIG"
-msgid "Dark and quiet. My kind of place."
+msgid "Quiet. Nobody comes here. My kind of place."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_SMALL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GROTTO_POOL_SMALL"
-msgid "A small pool. Glowing a little. I can live with that."
+msgid "A small pool. Glowing a little. Nice enough."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HALLOWEENCANDY_11
@@ -1423,7 +1418,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_LIGHTPOST.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_LIGHTPOST.GENERIC"
-msgid "Light. Too much of it."
+msgid "A light for someone lonely."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HERMITCRAB_SHELL
@@ -1453,7 +1448,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.GENERIC"
-msgid "My name. It's on the sign now."
+msgid "Words on a sign. Someone wants to be remembered."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.HOMESIGN.UNWRITTEN
@@ -1583,7 +1578,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LIGHTCRYSTAL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.LIGHTCRYSTAL"
-msgid "A glowing rock. Put it away."
+msgid "A glowing rock. Moon stuff. Not mine."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUCKY_GOLDNUGGET
@@ -1598,7 +1593,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.LUNAR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.LUNAR"
-msgid "The moon side. It stings."
+msgid "The moon side. Not mine."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.LUNARSHADOW.SHADOW
@@ -1628,7 +1623,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM"
-msgid "A lamp. The dark doesn't need fighting."
+msgid "A lamp. The dark isn't the enemy. What's in it is."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.MASTUPGRADE_LAMP_ITEM_YOTD
@@ -1781,9 +1776,24 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMAREFUEL"
 msgid "It's from home."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMAREPIE
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMAREPIE"
+msgid "Nightmare in a pie. Mine. All of it."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.CALM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.CALM"
 msgid "Nothing in the shadow I don't know."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.STEADY
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.STEADY"
+msgid "They're everywhere. Like home."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.WARN
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTMARE_TIMEPIECE.WARN"
+msgid "They're waking up."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTPACK.BLUE
@@ -1833,7 +1843,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTSTICK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.NIGHTSTICK"
-msgid "It glows when it hits. Too much light for a stick."
+msgid "It glows when it hits. Flashy."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.OASISLAKE.EMPTY
@@ -1863,7 +1873,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PANFLUTE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PANFLUTE"
-msgid "The only thing that makes me sleep. Don't play it."
+msgid "It puts everyone to sleep. Even me. Don't play it."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PEGHOOK
@@ -1898,7 +1908,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PIGTORCH
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PIGTORCH"
-msgid "The pigs keep it lit all night. Cowards."
+msgid "The pigs keep it lit all night. Smart pigs."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PITCHFORK
@@ -1983,7 +1993,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.PUREBRILLIANCE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.PUREBRILLIANCE"
-msgid "Dazzling. Put it back in the dark."
+msgid "Dazzling. The opposite of Pure Horror."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_ALTAR_STATUE1
@@ -2008,12 +2018,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_LAMP_SHORT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_LAMP_SHORT"
-msgid "Too bright. Put it out."
+msgid "A short lamp. It does its job."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_ANGEL2
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_ANGEL2"
-msgid "A statue of herself. Of course."
+msgid "Kneeling to the big mouth. I wouldn't."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PARK_OBELISK
@@ -2028,7 +2038,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PORTAL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_PORTAL"
-msgid "No night here. I miss it."
+msgid "No night here. Strange."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.QUAGMIRE_SAFE.GENERIC
@@ -2073,22 +2083,22 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_DUSK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_DUSK"
-msgid "There were no records at home."
+msgid "Dusk music. The best part of the day is coming."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_END
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_END"
-msgid "Records? My world had none."
+msgid "Sounds like an ending. Good."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_MAIN
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_MAIN"
-msgid "Songs don't reach my world."
+msgid "Everyone knows this one. I pretend I don't."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_WORKTOBEDONE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.RECORD_WORKTOBEDONE"
-msgid "No music where I'm from. Only the dark."
+msgid "Work music. I'll listen. I won't work."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.RESURRECTIONSTATUE.BURNT
@@ -2108,12 +2118,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCKY_BOSS_SHADOW
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCKY_BOSS_SHADOW"
-msgid "It won't hurt me."
+msgid "Nightmare, but no friend of mine. It'll hurt."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCK_LIGHT.LOW
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROCK_LIGHT.LOW"
-msgid "Dimmer. The shadows are coming. Good."
+msgid "Dimmer. Stay close to it."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.ROOK_NIGHTMARE
@@ -2198,7 +2208,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHIELDOFTERROR
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHIELDOFTERROR"
-msgid "Why hide from the dark?"
+msgid "A shield with teeth. Good."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SHROUDEN.PUDDLE
@@ -2238,7 +2248,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.LOTS_OF_FLOWERS_EVIL
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.LOTS_OF_FLOWERS_EVIL"
-msgid "Dead flowers. Better than the pretty ones."
+msgid "Dark petals. Better than the pretty ones."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SISTURN.SOME_FLOWERS
@@ -2273,7 +2283,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_CACTUS
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_CACTUS"
-msgid "It holds me together."
+msgid "Sanity in a powder. My stomach doesn't care."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPICE_MOONGLASS
@@ -2288,7 +2298,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.GENERIC"
-msgid "It lives in the dark. Like me."
+msgid "Nobody likes it either."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER.SLEEPING
@@ -2303,22 +2313,22 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER_WARRIOR.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.SPIDER_WARRIOR.GENERIC"
-msgid "It fights for the dark. Good."
+msgid "It fights for its nest. Fair."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAFFLIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAFFLIGHT"
-msgid "Bright. Put it down."
+msgid "A little sun on a stick."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.AWAKE
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.AWAKE"
-msgid "It wants light? Sad."
+msgid "It wants the light. Let it have some."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.HIDING
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEHAND.HIDING"
-msgid "It hides from the light. Smart."
+msgid "Pretending to be a table. Not bad."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.SITTING
@@ -2328,7 +2338,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.STANDING
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.STAGEUSHER.STANDING"
-msgid "It left the dark for light. Foolish."
+msgid "Up and walking. Watch it."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.STALKER_ATRIUM
@@ -2443,7 +2453,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.TORCH
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.TORCH"
-msgid "Too bright. Point it the other way."
+msgid "A torch. Fire on a stick."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.TRAILS
@@ -2551,6 +2561,11 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALL_STONE_ITEM"
 msgid "Walls don't keep out what's in my head."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.ATTACKER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.ATTACKER"
+msgid "%s. Scouts aren't supposed to do that."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.GHOST
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WALTER.GHOST"
 msgid "Now you can play with me, %s."
@@ -2563,7 +2578,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.MURDERER"
-msgid "You steal lives to buy time. Give it back."
+msgid "Someone else's time, spent. Not my business."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WANDA.REVIVER
@@ -2591,6 +2606,11 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WARLY.GHOST"
 msgid "Dead. Hmph. Get up, %s."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WARLY.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WARLY.MURDERER"
+msgid "%s cooked up a murder. I'm not eating that."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATERINGCAN.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATERINGCAN.GENERIC"
 msgid "Water. For the plants."
@@ -2611,6 +2631,16 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATHGRITHR.GHOST"
 msgid "Ghosts can't fight. Up, %s."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATHGRITHR.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WATHGRITHR.MURDERER"
+msgid "%s got her glory. Don't brag to me."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELL.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELL.MURDERER"
+msgid "Old habits, %s?"
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELLJOURNAL.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WAXWELLJOURNAL.GENERIC"
 msgid "I'll read to the shadows. They listen."
@@ -2623,12 +2653,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WEBBER.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WEBBER.MURDERER"
-msgid "%s. Hold still. It's quick."
+msgid "%s. Spiders bite. So do you, it seems."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.ATTACKER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.ATTACKER"
-msgid "%s... you're not my sister."
+msgid "%s. Sad and mean. Bad mix."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.GENERIC
@@ -2643,12 +2673,17 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.MURDERER"
-msgid "Don't take it personally, %s."
+msgid "More ghosts to keep you company, %s. Happy?"
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.REVIVER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WENDY.REVIVER"
 msgid "%s brings people back. ...Not bad."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.MURDERER"
+msgid "%s killed someone. Quietly, of course."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WES.REVIVER
@@ -2683,7 +2718,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.MURDERER"
-msgid "Let's play. You go first."
+msgid "%s broke something that can't be fixed."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA.REVIVER
@@ -2693,7 +2728,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.GENERIC
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.GENERIC"
-msgid "I do like the dark. So turn it off."
+msgid "A big light. It follows people around."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINONA_SPOTLIGHT.SLEEP
@@ -2723,7 +2758,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINTER_ORNAMENTLIGHT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WINTER_ORNAMENTLIGHT"
-msgid "Lights again. The dark was fine."
+msgid "Lights again. Sis will love it."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WITCHBROOM.GENERIC
@@ -2748,12 +2783,17 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WONKEY.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WONKEY.MURDERER"
-msgid "Your game's over. We play mine now."
+msgid "Monkey business. Not my problem."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODCARVEDHAT
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODCARVEDHAT"
 msgid "A wooden hat. Smells like trees."
+msgstr ""
+
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.MURDERER"
+msgid "%s chopped the wrong thing."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOODIE.REVIVER
@@ -2781,9 +2821,14 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WOOD_TABLE.HAS_ITEM"
 msgid "My spot. Something's on it."
 msgstr ""
 
+#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD.MURDERER
+msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD.MURDERER"
+msgid "%s pulled up the wrong weed."
+msgstr ""
+
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD_MUTANTPROXY_LIGHTFLIER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORMWOOD_MUTANTPROXY_LIGHTFLIER"
-msgid "A light in the dark. I could put it out."
+msgid "A light that flies. Handy."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.FIRESTARTER
@@ -2793,7 +2838,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX.MURDERER"
-msgid "Your soul. I'll put it somewhere dark."
+msgid "%s took another soul. Keep it away from me."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WORTOX_REVIVER
@@ -2803,12 +2848,12 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WURT.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WURT.MURDERER"
-msgid "Go back to the swamp, fish."
+msgid "%s. Blood on the scales. Hm."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.MURDERER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.MURDERER"
-msgid "%s. Machines break. You're a machine."
+msgid "%s did what machines do. Broke something."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.WX78.REVIVER
@@ -2828,7 +2873,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWAMULET
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWAMULET"
-msgid "A little light. It doesn't hurt."
+msgid "A little light that walks with me."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YELLOWGEM
@@ -2863,7 +2908,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_LANTERN_POST_ITEM
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_LANTERN_POST_ITEM"
-msgid "Put it up? ...Keep it dim."
+msgid "Put it up? ...Fine. Somewhere useful."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.YOTS_SNAKESHRINE.GENERIC
@@ -2878,7 +2923,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE_TOODARK
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE_TOODARK"
-msgid "Can't see. Don't need to."
+msgid "Can't see. Something can see me."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.EAT_FOOD.WINTERSFEASTFUEL
@@ -4964,11 +5009,6 @@ msgstr ""
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_EYEOFTERROR
 msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_EYEOFTERROR"
 msgid "A stone eye. At least this one won't chase me!"
-msgstr ""
-
-#. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_HEADUCK
-msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_HEADUCK"
-msgid "This duck has a headache. Me too, when I work."
 msgstr ""
 
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.CHESSPIECE_MANRABBIT
