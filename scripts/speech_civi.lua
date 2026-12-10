@@ -2505,7 +2505,7 @@ return {
 		},
 		NIGHTPACK = {
 			-- BLUE = "It shines blue.",
-			-- FUEL = "It doesn't shine.",
+			-- FUEL = "It glows, but only dimly.",
 			-- GENERIC = "It seems to need some glowing materials.",
 			-- GREEN = "It shines green.",
 			-- OPAL = "It shines!",

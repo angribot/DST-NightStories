@@ -570,7 +570,7 @@ end
 
 local function getstatus(inst, viwer)
 	local state = inst:GetState()
-	return state and state:upper()
+	return state and (FUEL_STATES[state] and "FUEL" or state:upper())
 end
 
 local function fn()

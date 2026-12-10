@@ -289,7 +289,7 @@ local strings = {
 					GREEN = "It shines green.",
 					ORANGE = "It shines orange.",
 					OPAL = "It shines!",
-					FUEL = "It doesn't shine.",
+					FUEL = "It glows, but only dimly.",
 				},
 				FRIENDSHIPRING = "It's the proof of friendship.",
 				FRIENDSHIPTOTEM_DARK = "Darkness will be wide-range spread.",
