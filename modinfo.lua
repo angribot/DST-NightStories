@@ -6,15 +6,17 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.69.3"
+version = "1.69.4"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 修复便携式衣柜在地图上不显示图标的问题
+- 达米的台词更贴合她的能力与性格
+- 修复检查装有燃料的影背包时描述不对的问题
 
 最近更新：
+- 修复便携式衣柜在地图上不显示图标的问题
 - 澪拥有更多专属台词
 - 达米拥有自己的台词
 - 灵魂剥离和 Civi 的转化配方显示描述
@@ -24,9 +26,11 @@ changelog = zheng(
 - 沃利可以直接给整组料理调味
 ]],
 	[[
-- Fix the Portable Wardrobe's missing minimap icon
+- Dummy's lines better match her abilities and personality
+- Fix the wrong description of fuelled Night Packs
 
 Recent Changes:
+- Fix the Portable Wardrobe's missing minimap icon
 - Mio has many more lines of her own
 - Dummy has lines of her own
 - Soul Split and Civi's transmute recipes show descriptions
