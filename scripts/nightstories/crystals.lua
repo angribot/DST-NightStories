@@ -1,0 +1,38 @@
+local Crystals = { items = { [2] = "darkcrystal", [3] = "lightcrystal", [4] = "horrorfuel", [5] = "purebrilliance" } }
+
+function Crystals.Stats(inst, paused)
+	local light, dark, energy = 0, 0, 0
+	if not paused then
+		for i = 1, 5 do
+			local id = inst.crystals[i]:value()
+			if id == 2 then
+				dark = dark + 1
+			elseif id == 3 then
+				light = light + 1
+			elseif id >= 4 then
+				energy = id == 5 and 1 or -1
+			end
+		end
+	end
+	local n = light + dark + math.abs(energy)
+	local mult = energy == 0 and 1 or TUNING.CIVI_ENERGY_MULT
+	local alignment = energy == 0 and 0 or light - dark + energy
+	return {
+		load = n,
+		max = TUNING.CIVI_BASE_STATUS - n * TUNING.CIVI_LOAD_COST,
+		hunger = 1 - n * TUNING.CIVI_HUNGER_DISCOUNT,
+		favourite = TUNING.CIVI_FAVOURITES[1 + math.floor(n / 2)],
+		speed = TUNING.WILSON_RUN_SPEED + light * mult * TUNING.CIVI_SPEED,
+		attack = 1 + dark * mult * TUNING.CIVI_ATTACK,
+		duration = 1 + light * mult * TUNING.CIVI_DURATION,
+		drain = TUNING.CIVI_BASE_SANITY_MULT + dark * mult * TUNING.CIVI_DRAIN,
+		alignment = alignment,
+		bonus = TUNING.CIVI_ALIGNMENT[math.min(3, math.abs(alignment))] or 0,
+	}
+end
+
+function Crystals.Send(...)
+	SendModRPCToServer(GetModRPC("nightstories", "crystals"), ...)
+end
+
+return Crystals

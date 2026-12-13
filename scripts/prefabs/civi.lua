@@ -16,121 +16,200 @@ for k, v in pairs(TUNING.GAMEMODE_STARTING_ITEMS) do
 end
 prefabs = FlattenTree({ prefabs, start_inv }, true)
 
-local function update_food(inst)
-	inst.components.foodaffinity:RemovePrefabAffinity("bonesoup")
-	inst.components.foodaffinity:RemovePrefabAffinity("meatballs")
-	inst.components.foodaffinity:RemovePrefabAffinity("shroomcake")
-	inst.components.foodaffinity:RemovePrefabAffinity("voltgoatjelly")
-	if inst.level == 0 then
-		inst.components.foodaffinity:AddPrefabAffinity("bonesoup", 1.1)
-	elseif inst.level == 1 then
-		inst.components.foodaffinity:AddPrefabAffinity("meatballs", 1.24)
-	elseif inst.level == 2 then
-		inst.components.foodaffinity:AddPrefabAffinity("shroomcake", TUNING.AFFINITY_15_CALORIES_MED)
-	elseif inst.level == 3 then
-		inst.components.foodaffinity:AddPrefabAffinity("voltgoatjelly", TUNING.AFFINITY_15_CALORIES_LARGE)
+local Crystals = require("nightstories/crystals")
+local Buffs = require("nightstories/crystalbuffs")
+
+local function active(inst, enabled)
+	if inst.crystalalignment == 5 then
+		inst.components.sanity:EnableLunacy(enabled, "civi_crystals")
+	elseif inst.crystalalignment == -5 then
+		inst.components.sanity:SetInducedInsanity("civi_crystals", enabled)
+	else
+		return
+	end
+	inst.crystalactive:set(enabled)
+end
+
+local function dominance(inst)
+	if inst:HasTag("inherentshadowdominance") and not inst._shadowdsubmissive_task then
+		inst:AddTag("shadowdominance")
 	end
 end
 
-local BOOST_STEPS = { [0] = 0, 1, 2, 4 }
-
-local function on_level_change(inst)
-	inst.level = math.min(TUNING.CIVI_MAX_LEVEL, inst.level)
-	inst.level = math.max(0, inst.level)
-
-	update_food(inst)
-
-	if inst:HasTag("civi_canupgrade") then
-		inst:RemoveTag("civi_canupgrade")
+local function align(inst, stats)
+	local old = inst.crystalalignment
+	local value = stats.alignment
+	if old == value then
+		return
 	end
-	if inst:HasTag("civi_candegrade") then
-		inst:RemoveTag("civi_candegrade")
+	if inst.crystalactive:value() then
+		active(inst, false)
 	end
-	if inst.level < TUNING.CIVI_MAX_LEVEL then
-		inst:AddTag("civi_canupgrade")
+	local c = inst.components
+	if old ~= 0 then
+		local same = old > 0 and "lunar_aligned" or "shadow_aligned"
+		inst:RemoveTag("player_" .. same)
+		c.damagetyperesist:RemoveResist(same, inst, "crystals")
+		c.damagetypebonus:RemoveBonus(old > 0 and "shadow_aligned" or "lunar_aligned", inst, "crystals")
 	end
-	if inst.level > 0 then
-		inst:AddTag("civi_candegrade")
+	inst.crystalalignment = value
+	if value ~= 0 then
+		local same = value > 0 and "lunar_aligned" or "shadow_aligned"
+		inst:AddTag("player_" .. same)
+		c.damagetyperesist:AddResist(same, inst, 1 - stats.bonus, "crystals")
+		c.damagetypebonus:AddBonus(value > 0 and "shadow_aligned" or "lunar_aligned", inst, 1 + stats.bonus, "crystals")
 	end
-
-	local hunger_percent = inst.components.hunger:GetPercent()
-	local health_percent = inst.components.health:GetPercent()
-	local sanity_percent = inst.components.sanity:GetPercent()
-
-	local boost_steps = BOOST_STEPS[inst.level]
-
-	inst.components.hunger.max = (TUNING.CIVI_BASE_STATUS - inst.level * 50) -- max_level = 25
-	inst.components.sanity.max = (TUNING.CIVI_BASE_STATUS - inst.level * 50) -- max_level = 25
-	inst.components.health.maxhealth = (TUNING.CIVI_BASE_STATUS - inst.level * 50) -- max_level = 25
-
-	inst.components.locomotor.runspeed = (TUNING.WILSON_RUN_SPEED * (1 + 0.25 * boost_steps)) -- max_level = 12
-
-	inst.components.combat.damagemultiplier = (1 + boost_steps * 0.25) -- max_level = 2
-	inst.buff_duration_mult = 1 + boost_steps * 0.25 -- max_level = 2
-	inst.components.sanity.night_drain_mult = (TUNING.CIVI_BASE_SANITY_MULT + inst.level * 0.25)
-	inst.components.sanity.neg_aura_modifiers:SetModifier(inst, TUNING.CIVI_BASE_SANITY_MULT + inst.level * 0.25, "civi")
-
-	if inst.components.eater ~= nil then
-		inst.components.eater:SetAbsorptionModifiers((1 - 0.25 * inst.level), (1 - 0.25 * inst.level), (1 - 0.25 * inst.level))
-	end
-	inst.components.hunger:SetRate((1 - boost_steps * 0.1) * TUNING.WILSON_HUNGER_RATE)
-	inst.components.hunger:SetPercent(hunger_percent)
-	inst.components.health:SetPercent(health_percent)
-	inst.components.sanity:SetPercent(sanity_percent)
-end
-
-local function on_preload(inst, data)
-	if data and data.level then
-		inst.level = data.level
-		on_level_change(inst)
-		--re-set these from the save data, because of load-order clipping issues
-		-- if data.health and data.health.health then inst.components.health.currenthealth = data.health.health end
-		-- if data.hunger and data.hunger.hunger then inst.components.hunger.current = data.hunger.hunger end
-		-- if data.sanity and data.sanity.current then inst.components.sanity.current = data.sanity.current end
-		inst.components.health:DoDelta(0)
-		inst.components.hunger:DoDelta(0)
-		inst.components.sanity:DoDelta(0)
+	if value <= -3 then
+		inst:AddTag("inherentshadowdominance")
+		dominance(inst)
+	elseif old <= -3 then
+		inst:RemoveTag("inherentshadowdominance")
+		if not c.inventory:EquipHasTag("shadowdominance") then
+			inst:RemoveTag("shadowdominance")
+		end
 	end
 end
 
-local function on_save(inst, data)
-	data.level = inst.level
+local function refresh(inst, paused)
+	local s = Crystals.Stats(inst, paused)
+	local c = inst.components
+	local hp, hunger, sanity = c.health:GetPercent(), c.hunger:GetPercent(), c.sanity:GetRealPercent()
+	if c.health.maxhealth ~= s.max or c.sanity.max ~= s.max or c.hunger.max ~= s.max then
+		c.health.maxhealth, c.hunger.max, c.sanity.max = s.max, s.max, s.max
+		c.health:SetPercent(hp)
+		c.hunger:SetPercent(hunger)
+		c.sanity:SetCurrent(sanity * s.max)
+	end
+	local absorption = s.max / TUNING.CIVI_BASE_STATUS
+	c.eater:SetAbsorptionModifiers(absorption, absorption, absorption)
+	c.hunger:SetRate(s.hunger * TUNING.WILSON_HUNGER_RATE)
+	for _, food in ipairs(TUNING.CIVI_FAVOURITES) do
+		c.foodaffinity:RemovePrefabAffinity(food[1])
+	end
+	if not paused then
+		c.foodaffinity:AddPrefabAffinity(unpack(s.favourite))
+	end
+	c.locomotor.runspeed = s.speed
+	c.combat.damagemultiplier = s.attack
+	c.sanity.night_drain_mult = paused and 1 or s.drain
+	c.sanity.neg_aura_modifiers:SetModifier(inst, paused and 1 or s.drain, "civi")
+	inst.buff_duration_mult = s.duration
+	for _, v in pairs(c.debuffable.debuffs) do
+		Buffs.Scale(v.inst, s.duration)
+	end
+	align(inst, s)
 end
 
-local function on_becameghost(inst)
-	on_level_change(inst)
-	inst.components.locomotor.runspeed = TUNING.WILSON_RUN_SPEED -- set to default speed when dead.
+local function unlock(inst, moon, shadow)
+	inst.moonunlocked = inst.moonunlocked or moon == true
+	inst.shadowunlocked = inst.shadowunlocked or shadow == true
+	local count = (inst.moonunlocked and 1 or 0) + (inst.shadowunlocked and 1 or 0)
+	for i, slot in ipairs(inst.crystals) do
+		if slot:value() == 0 and (i <= 2 + count or (i == 5 and count > 0)) then
+			slot:set(1)
+		end
+	end
 end
 
-local function on_becamehuman(inst)
-	on_level_change(inst)
+local function change(inst, i, id)
+	local slot = inst.crystals[i]
+	if not slot or slot:value() == 0 or slot:value() == id then
+		return
+	end
+	local inv = inst.components.inventory
+	local old = inst.crystalitems[i]
+	local record
+	if id ~= 1 then
+		local prefab = Crystals.items[id]
+		if not prefab or (id >= 4) ~= (i == 5) then
+			return
+		end
+		local item = inv:FindItem(function(v)
+			return v.prefab == prefab and v.components.inventoryitem:GetGrandOwner() == inst
+		end)
+		if not item then
+			return
+		end
+		local single = inv:RemoveItem(item)
+		if not single then
+			return
+		end
+		record = single:GetSaveRecord()
+		single:Remove()
+	end
+	inst.crystalitems[i] = record
+	slot:set(id)
+	refresh(inst, false)
+	if old then
+		inv:GiveItem(SpawnSaveRecord(old), nil, inst:GetPosition())
+	end
 end
--- This initializes for both clients and the host
-local common_postinit = function(inst)
+
+local function common_postinit(inst)
 	inst:AddTag("nightstorychar")
 	inst:AddTag(BUILDER_TAG)
-
 	inst.MiniMapEntity:SetIcon("civi.tex")
+	inst.crystals = {}
+	for i = 1, 5 do
+		inst.crystals[i] = net_tinybyte(inst.GUID, "civi.slot" .. i, "crystalsdirty")
+	end
+	inst.crystalactive = net_bool(inst.GUID, "civi.active", "crystalsdirty")
+	inst.adjustingcrystals = net_bool(inst.GUID, "civi.adjusting", "crystalsdirty")
 end
 
--- This initializes for the host only
-local master_postinit = function(inst)
+local function master_postinit(inst)
 	inst.starting_inventory = start_inv[TheNet:GetServerGameMode()] or start_inv.default
-
 	inst.talker_path_override = "nightstories/characters/"
-
-	inst.level = 0
-
-	-- inst.components.eater:SetOnEatFn(oneat)
 	inst.components.builder.magic_bonus = 1
-
-	on_level_change(inst)
-	inst.applylevelfn = on_level_change
-
-	inst.OnSave = on_save
-	inst.OnPreLoad = on_preload
-	inst:ListenForEvent("ms_becameghost", on_becameghost)
-	inst:ListenForEvent("ms_respawnedfromghost", on_becamehuman)
+	inst.crystalalignment = 0
+	inst.crystalitems = {}
+	inst.UnlockCrystals = unlock
+	inst.ChangeCrystal = change
+	inst.SetCrystalActive = active
+	Buffs.Install(inst)
+	unlock(inst, false, false)
+	refresh(inst, false)
+	inst.OnSave = function(inst, data)
+		data.crystalitems = inst.crystalitems
+		data.moonunlocked = inst.moonunlocked
+		data.shadowunlocked = inst.shadowunlocked
+	end
+	inst.OnPreLoad = function(inst, data)
+		if not data then
+			return
+		end
+		unlock(inst, data.moonunlocked, data.shadowunlocked)
+		for i, record in pairs(data.crystalitems or {}) do
+			for id, name in pairs(Crystals.items) do
+				if record.prefab == name then
+					inst.crystalitems[i] = record
+					inst.crystals[i]:set(id)
+				end
+			end
+		end
+		refresh(inst, data.is_ghost)
+	end
+	inst:ListenForEvent("ms_becameghost", function()
+		refresh(inst, true)
+	end)
+	inst:ListenForEvent("ms_respawnedfromghost", function()
+		refresh(inst, false)
+	end)
+	inst:ListenForEvent("unequip", function()
+		if inst.crystalalignment <= -3 then
+			inst:DoTaskInTime(0, dominance)
+		end
+	end)
+	inst:ListenForEvent("ms_playerreroll", function()
+		for i, record in pairs(inst.crystalitems) do
+			local item = SpawnSaveRecord(record)
+			item.Transform:SetPosition(inst.Transform:GetWorldPosition())
+			item.components.inventoryitem:OnDropped(true)
+			inst.crystals[i]:set(1)
+		end
+		inst.crystalitems = {}
+		refresh(inst, false)
+	end)
 end
 
 return MakePlayerCharacter("civi", prefabs, assets, common_postinit, master_postinit)

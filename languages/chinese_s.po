@@ -8828,12 +8828,8 @@ msgstr "生日"
 
 #. STRINGS.CHARACTER_BIOS.civi.2.desc
 msgctxt "STRINGS.CHARACTER_BIOS.civi.2.desc"
-msgid ""
-"Lv.0 - Bone Bouillon\n"
-"Lv.1 - Meatballs\n"
-"Lv.2 - Mushy Cake\n"
-"Lv.3 - Volt Goat Chaud-Froid"
-msgstr ""
+msgid "0-1: Bone Bouillon\n2-3: Meatballs\n4-5: Volt Goat Chaud-Froid"
+msgstr "0-1: 骨头汤\n2-3: 肉丸\n4-5: 伏特羊肉冻"
 
 #. STRINGS.CHARACTER_BIOS.civi.2.title
 msgctxt "STRINGS.CHARACTER_BIOS.civi.2.title"
@@ -8969,25 +8965,45 @@ msgctxt "STRINGS.CHARACTER_TITLES.miotan"
 msgid "The Nightmare Eater"
 msgstr "梦魇少女"
 
-#. STRINGS.CIVI_LEVELS.ALREADY_DARK
-msgctxt "STRINGS.CIVI_LEVELS.ALREADY_DARK"
-msgid "I've already in the dark."
-msgstr "我已经深陷黑暗中。"
+#. STRINGS.CIVI_CRYSTALS.OPEN
+msgctxt "STRINGS.CIVI_CRYSTALS.OPEN"
+msgid "Adjust crystals"
+msgstr "调整水晶"
 
-#. STRINGS.CIVI_LEVELS.ALREADY_LIGHT
-msgctxt "STRINGS.CIVI_LEVELS.ALREADY_LIGHT"
-msgid "I've already in the light."
-msgstr "我已经沐浴在光明中。"
+#. STRINGS.CIVI_CRYSTALS.LOCKED
+msgctxt "STRINGS.CIVI_CRYSTALS.LOCKED"
+msgid "Locked"
+msgstr "未解锁"
 
-#. STRINGS.CIVI_LEVELS.FEEL_DARK
-msgctxt "STRINGS.CIVI_LEVELS.FEEL_DARK"
-msgid "I felt the dark."
-msgstr "我感受到了黑暗。"
+#. STRINGS.CIVI_CRYSTALS.EMPTY
+msgctxt "STRINGS.CIVI_CRYSTALS.EMPTY"
+msgid "Empty"
+msgstr "空槽"
 
-#. STRINGS.CIVI_LEVELS.FEEL_LIGHT
-msgctxt "STRINGS.CIVI_LEVELS.FEEL_LIGHT"
-msgid "I felt the light."
-msgstr "我感受到了光明。"
+#. STRINGS.CIVI_CRYSTALS.REMOVE
+msgctxt "STRINGS.CIVI_CRYSTALS.REMOVE"
+msgid "Remove"
+msgstr "取下"
+
+#. STRINGS.CIVI_CRYSTALS.ENERGY
+msgctxt "STRINGS.CIVI_CRYSTALS.ENERGY"
+msgid "Energy"
+msgstr "能源"
+
+#. STRINGS.CIVI_CRYSTALS.MOON
+msgctxt "STRINGS.CIVI_CRYSTALS.MOON"
+msgid "Lunacy"
+msgstr "启蒙"
+
+#. STRINGS.CIVI_CRYSTALS.SHADOW
+msgctxt "STRINGS.CIVI_CRYSTALS.SHADOW"
+msgid "Insanity"
+msgstr "疯狂"
+
+#. STRINGS.CIVI_CRYSTALS.STATS
+msgctxt "STRINGS.CIVI_CRYSTALS.STATS"
+msgid "Load %d   Max %d   Food %.1f%%   Hunger %.0f%%\nAttack %.0f%%   Speed %g   Buffs %.0f%%\nNight / negative auras %.0f%%   Alignment %+d (%.1f%%)\n%s"
+msgstr "负荷 %d   上限 %d   吸收 %.1f%%   饥饿消耗 %.0f%%\n攻击 %.0f%%   跑速 %g   增益时长 %.0f%%\n夜晚和负光环 %.0f%%   亲和 %+d (%.1f%%)\n%s"
 
 #. STRINGS.NAMES.BATTLERUINSHAT
 msgctxt "STRINGS.NAMES.BATTLERUINSHAT"
