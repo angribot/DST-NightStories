@@ -20,9 +20,9 @@ local Crystals = require("nightstories/crystals")
 local Buffs = require("nightstories/crystalbuffs")
 
 local function active(inst, enabled)
-	if inst.crystalalignment == 5 then
+	if inst.crystalalignment >= TUNING.CIVI_ACTIVE_THRESHOLD then
 		inst.components.sanity:EnableLunacy(enabled, "civi_crystals")
-	elseif inst.crystalalignment == -5 then
+	elseif inst.crystalalignment <= -TUNING.CIVI_ACTIVE_THRESHOLD then
 		inst.components.sanity:SetInducedInsanity("civi_crystals", enabled)
 	else
 		return
@@ -59,10 +59,10 @@ local function align(inst, stats)
 		c.damagetyperesist:AddResist(same, inst, 1 - stats.bonus, "crystals")
 		c.damagetypebonus:AddBonus(value > 0 and "shadow_aligned" or "lunar_aligned", inst, 1 + stats.bonus, "crystals")
 	end
-	if value <= -3 then
+	if value <= -TUNING.CIVI_PROTECTION_THRESHOLD then
 		inst:AddTag("inherentshadowdominance")
 		dominance(inst)
-	elseif old <= -3 then
+	elseif old <= -TUNING.CIVI_PROTECTION_THRESHOLD then
 		inst:RemoveTag("inherentshadowdominance")
 		if not c.inventory:EquipHasTag("shadowdominance") then
 			inst:RemoveTag("shadowdominance")
@@ -113,7 +113,7 @@ end
 
 local function change(inst, i, id)
 	local slot = inst.crystals[i]
-	if not slot or slot:value() == 0 or slot:value() == id then
+	if not Crystals.Accepts(inst, i, id) or slot:value() == id then
 		return
 	end
 	local inv = inst.components.inventory
@@ -121,9 +121,6 @@ local function change(inst, i, id)
 	local record
 	if id ~= 1 then
 		local prefab = Crystals.items[id]
-		if not prefab or (id >= 4) ~= (i == 5) then
-			return
-		end
 		local item = inv:FindItem(function(v)
 			return v.prefab == prefab and v.components.inventoryitem:GetGrandOwner() == inst
 		end)
@@ -171,8 +168,14 @@ local function master_postinit(inst)
 	refresh(inst, false)
 	inst.OnSave = function(inst, data)
 		data.crystalitems = inst.crystalitems
+		data.crystalactive = inst.crystalactive:value() and inst.crystalalignment or nil
 		data.moonunlocked = inst.moonunlocked
 		data.shadowunlocked = inst.shadowunlocked
+	end
+	inst.OnLoad = function(inst, data)
+		if data and data.crystalactive == inst.crystalalignment then
+			active(inst, true)
+		end
 	end
 	inst.OnPreLoad = function(inst, data)
 		if not data then
@@ -196,7 +199,7 @@ local function master_postinit(inst)
 		refresh(inst, false)
 	end)
 	inst:ListenForEvent("unequip", function()
-		if inst.crystalalignment <= -3 then
+		if inst.crystalalignment <= -TUNING.CIVI_PROTECTION_THRESHOLD then
 			inst:DoTaskInTime(0, dominance)
 		end
 	end)

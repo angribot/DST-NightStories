@@ -19,27 +19,43 @@ local positive = {
 	wortox_soulecho_buff = true,
 }
 
-local function Scale(buff, mult)
+local function Scale(buff, mult, previous)
 	local name = buff.prefab
 	if not (positive[name] or name:match("^hermitcrabtea_.*_buff$") or name:match("^halloweenpotion_.*_buff$")) then
 		return
 	end
 	local timer = buff.components.timer
 	local key = timer:TimerExists("buffover") and "buffover" or "regenover"
-	local entry = timer.timers[key]
-	if entry and (entry.crystalmult or 1) ~= mult then
-		local ratio = mult / (entry.crystalmult or 1)
-		timer:SetTimeLeft(key, timer:GetTimeLeft(key) * ratio)
-		entry.initial_time = entry.initial_time * ratio
-		entry.crystalmult = mult
+	local left = timer:GetTimeLeft(key)
+	local old = previous or buff.crystalmult or 1
+	if left and old ~= mult then
+		local ratio = mult / old
+		local initial = left + timer:GetTimeElapsed(key)
+		local paused = timer:IsPaused(key)
+		timer:StopTimer(key)
+		timer:StartTimer(key, math.max(0, left * ratio), paused, initial * ratio)
 	end
+	if name == "wintersfeastbuff" and not buff.crystalmult then
+		local bonus = buff.addeffectbonusfn
+		function buff:addeffectbonusfn(...)
+			local factor = self.crystalmult
+			Scale(self, 1)
+			bonus(self, ...)
+			Scale(self, factor)
+		end
+	end
+	buff.crystalmult = mult
 end
 
 local function Install(inst)
 	local buffs = inst.components.debuffable
 	local add = buffs.AddDebuff
-	function buffs:AddDebuff(...)
-		local buff = add(self, ...)
+	function buffs:AddDebuff(name, ...)
+		local current = self:GetDebuff(name)
+		if current then
+			Scale(current, 1)
+		end
+		local buff = add(self, name, ...)
 		if buff then
 			Scale(buff, inst.buff_duration_mult)
 		end
@@ -56,14 +72,7 @@ local function Install(inst)
 	function buffs:OnLoad(data)
 		load(self, data)
 		for _, v in pairs(self.debuffs) do
-			local timer = v.inst.components.timer
-			if timer and data.crystalmult then
-				local entry = timer.timers.buffover or timer.timers.regenover
-				if entry then
-					entry.crystalmult = data.crystalmult
-				end
-			end
-			Scale(v.inst, inst.buff_duration_mult)
+			Scale(v.inst, inst.buff_duration_mult, data.crystalmult)
 		end
 	end
 end

@@ -106,14 +106,14 @@ function Panel:Refresh()
 	else
 		self.open:Show()
 	end
-	self.hint:SetString(self.controller and not self.ghost and key(CONTROL_INSPECT) .. "+" .. key(CONTROL_INVENTORY_EXAMINE) or "")
-	if not self.ghost and math.abs(s.alignment) == 5 then
+	self.hint:SetString(self.controller and not self.ghost and key(CONTROL_MAP) .. "+" .. key(CONTROL_INVENTORY_EXAMINE) or "")
+	if not self.ghost and math.abs(s.alignment) >= TUNING.CIVI_ACTIVE_THRESHOLD then
 		self.power:Show()
 		local tex = (lunar and "purebrilliance" or "horrorfuel") .. ".tex"
 		self.power.symbol:SetTexture(GetInventoryItemAtlas(tex), tex)
 		self.power.symbol:SetTint(1, 1, 1, owner.crystalactive:value() and 1 or 0.45)
 		self.power:SetHoverText(lunar and t.MOON or t.SHADOW)
-		self.mode:SetString((lunar and t.MOON or t.SHADOW) .. (self.controller and "\n" .. key(CONTROL_INSPECT) .. "+" .. key(CONTROL_INVENTORY_DROP) or ""))
+		self.mode:SetString((lunar and t.MOON or t.SHADOW) .. (self.controller and "\n" .. key(CONTROL_MAP) .. "+" .. key(CONTROL_INVENTORY_DROP) or ""))
 	else
 		self.power:Hide()
 		self.mode:SetString("")
@@ -140,7 +140,7 @@ function Panel:Refresh()
 		row.image:SetTint(1, 1, 1, i == self.slot and 1 or 0.45)
 	end
 	for id, b in pairs(self.choices) do
-		if owner.crystals[self.slot]:value() > 0 and (id >= 4) == (self.slot == 5) then
+		if Crystals.Accepts(owner, self.slot, id) then
 			b:Show()
 		else
 			b:Hide()
@@ -180,8 +180,14 @@ function Panel:HandleControl(control, down)
 	if self.ghost then
 		return false
 	end
-	if TheInput:IsControlPressed(CONTROL_INSPECT) and (control == CONTROL_INVENTORY_EXAMINE or control == CONTROL_INVENTORY_DROP) then
+	if control == CONTROL_MAP then
+		local consumed = self.mapcombo
+		self.mapcombo = false
+		return not down and consumed
+	end
+	if TheInput:IsControlPressed(CONTROL_MAP) and (control == CONTROL_INVENTORY_EXAMINE or (control == CONTROL_INVENTORY_DROP and self.power:IsVisible())) then
 		if down then
+			self.mapcombo = true
 			if control == CONTROL_INVENTORY_EXAMINE then
 				self:Open()
 			else
@@ -201,7 +207,10 @@ function Panel:HandleControl(control, down)
 		elseif control == CONTROL_CONTROLLER_ACTION or control == CONTROL_CONTROLLER_ATTACK or control == CONTROL_INVENTORY_DROP then
 			if down then
 				local base = self.slot == 5 and 4 or 2
-				send("change", self.slot, control == CONTROL_INVENTORY_DROP and 1 or control == CONTROL_CONTROLLER_ATTACK and base or base + 1)
+				local id = control == CONTROL_INVENTORY_DROP and 1 or control == CONTROL_CONTROLLER_ATTACK and base or base + 1
+				if Crystals.Accepts(self.owner, self.slot, id) then
+					send("change", self.slot, id)
+				end
 			end
 		else
 			return false

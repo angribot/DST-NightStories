@@ -1,5 +1,10 @@
 local Crystals = { items = { [2] = "darkcrystal", [3] = "lightcrystal", [4] = "horrorfuel", [5] = "purebrilliance" } }
 
+function Crystals.Accepts(inst, i, id)
+	local slot = inst.crystals[i]
+	return slot ~= nil and slot:value() > 0 and (id == 1 or (Crystals.items[id] ~= nil and (id >= 4) == (i == 5)))
+end
+
 function Crystals.Stats(inst, paused)
 	local light, dark, energy = 0, 0, 0
 	if not paused then
@@ -27,7 +32,7 @@ function Crystals.Stats(inst, paused)
 		duration = 1 + light * mult * TUNING.CIVI_DURATION,
 		drain = TUNING.CIVI_BASE_SANITY_MULT + dark * mult * TUNING.CIVI_DRAIN,
 		alignment = alignment,
-		bonus = TUNING.CIVI_ALIGNMENT[math.min(3, math.abs(alignment))] or 0,
+		bonus = TUNING.CIVI_ALIGNMENT[math.min(#TUNING.CIVI_ALIGNMENT, math.abs(alignment))] or 0,
 	}
 end
 

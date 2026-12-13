@@ -1,8 +1,10 @@
 local AddStategraphState, AddModRPCHandler = AddStategraphState, AddModRPCHandler
+local AddStategraphActionHandler = AddStategraphActionHandler
 GLOBAL.setfenv(1, GLOBAL)
 
 local adjust = Action({ actionmeter = true })
 adjust.id = "ADJUSTCRYSTALS"
+AddStategraphActionHandler("wilson", ActionHandler(adjust, "dolongaction"))
 adjust.fn = function(act)
 	local inst = act.doer
 	if not inst.components.health:IsDead() and inst.sg.currentstate.name == "dolongaction" then
@@ -47,8 +49,6 @@ AddModRPCHandler("nightstories", "crystals", function(inst, op, i, id)
 			inst:ChangeCrystal(i, id)
 		end
 	elseif op == "open" and inst.sg:HasStateTag("idle") and not inst.sg:HasStateTag("busy") and not c.inventory:IsHeavyLifting() and not c.rider:IsRiding() then
-		inst:ClearBufferedAction()
-		inst.bufferedaction = BufferedAction(inst, nil, adjust)
-		inst.sg:GoToState("dolongaction", TUNING.CIVI_ADJUST_TIME)
+		inst:PushBufferedAction(BufferedAction(inst, nil, adjust))
 	end
 end)
