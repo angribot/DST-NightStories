@@ -49,6 +49,8 @@ AddModRPCHandler("nightstories", "crystals", function(inst, op, i, id)
 			inst:ChangeCrystal(i, id)
 		end
 	elseif op == "open" and inst.sg:HasStateTag("idle") and not inst.sg:HasStateTag("busy") and not c.inventory:IsHeavyLifting() and not c.rider:IsRiding() then
-		inst:PushBufferedAction(BufferedAction(inst, nil, adjust))
+		local action = BufferedAction(inst, nil, adjust)
+		action.options.no_predict_fastforward = true
+		inst:PushBufferedAction(action)
 	end
 end)
