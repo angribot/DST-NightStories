@@ -46,22 +46,6 @@ local function attack_detach(inst, target)
 	end
 end
 -------------------------------------------------------------------------
-------------------------- light totem functions -------------------------
--------------------------------------------------------------------------
-
-local function sanity_attach(inst, target)
-	if target.components.sanity then
-		target.components.sanity.neg_aura_modifiers:SetModifier(inst, TUNING.TOTEM_NEG_AURA_MULT, "friendshiptotem_light")
-	end
-end
-
-local function sanity_detach(inst, target)
-	if target.components.sanity then
-		target.components.sanity.neg_aura_modifiers:RemoveModifier(inst, "friendshiptotem_light")
-	end
-end
-
--------------------------------------------------------------------------
 ----------------------- Prefab building functions -----------------------
 -------------------------------------------------------------------------
 
@@ -138,4 +122,4 @@ local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration
 	return Prefab("buff_" .. name, fn, nil, prefabs)
 end
 
-return MakeBuff("friendshiptotem_dark", attack_attach, nil, attack_detach, 1, 1), MakeBuff("friendshiptotem_light", sanity_attach, nil, sanity_detach, 1, 1)
+return MakeBuff("friendshiptotem_dark", attack_attach, nil, attack_detach, 1, 1), MakeBuff("friendshiptotem_light", nil, nil, nil, 1, 1)
