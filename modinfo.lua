@@ -6,38 +6,18 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.69.4"
+version = "1.98.0"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 达米的台词更贴合她的能力与性格
-- 修复检查装有燃料的影背包时描述不对的问题
-
-最近更新：
-- 修复便携式衣柜在地图上不显示图标的问题
-- 澪拥有更多专属台词
-- 达米拥有自己的台词
-- 灵魂剥离和 Civi 的转化配方显示描述
-- 修复入侵溯源表白白进入冷却的问题
-- 修复第二次机会表复活达米不消耗理智的问题
-- 修复一些小问题
-- 沃利可以直接给整组料理调味
+- 注能光明图腾使环境理智恢复加倍、损失减半
+- Civi 的等级改为可自由配置的水晶共鸣
 ]],
 	[[
-- Dummy's lines better match her abilities and personality
-- Fix the wrong description of fuelled Night Packs
-
-Recent Changes:
-- Fix the Portable Wardrobe's missing minimap icon
-- Mio has many more lines of her own
-- Dummy has lines of her own
-- Soul Split and Civi's transmute recipes show descriptions
-- Fix the Backtrek Watch hack wasting its cooldown
-- Fix the Second Chance Watch reviving Dummy without costing sanity
-- Fix some minor issues
-- Warly can season whole stacks of dishes directly
+- The Infused Light Totem doubles environmental sanity gains and halves losses
+- Civi's levels become configurable Crystal Resonance sockets
 ]]
 )
 description = zheng("版本: ", "Version: ")
