@@ -7,6 +7,10 @@ local Crystals = require("nightstories/crystals")
 local send = Crystals.Send
 local atlas = "images/crystalpanel.xml"
 local diamonds = { [2] = "diamond_dark.tex", [3] = "diamond_light.tex" }
+local wood = {
+	{ 61 / 255, 41 / 255, 15 / 255, 0.65 },
+	{ 93 / 255, 66 / 255, 34 / 255, 0.65 },
+}
 local tabcolors = {
 	[4] = { { 0.84, 0.8, 0.92, 1 }, { 0.94, 0.9, 1, 1 } },
 	[5] = { { 0.09, 0.11, 0.25, 1 }, { 0.2, 0.22, 0.42, 1 } },
@@ -145,11 +149,12 @@ local function updateTab(tab, mapfocus, pinned, compact)
 		tab.compact = compact
 		local scale = compact and 0.54 or 1
 		tab.button:SetScale(scale)
-		tab:MoveTo(tab:GetLocalPosition(), Vector3((extended and -31 or -20) * scale, tab.y * scale, 0), 0.12)
+		tab:MoveTo(tab:GetLocalPosition(), Vector3((extended and tab.extendx or -20) * scale, tab.y * scale, 0), 0.12)
 	end
-	visible(tab.glow, extended and not tab.fillcolors)
 	if tab.fillcolors then
 		tab.fill:SetTint(unpack(tab.fillcolors[extended and 2 or 1]))
+	else
+		visible(tab.glow, extended)
 	end
 	if focused then
 		local prefix = mapfocus and key(CONTROL_MAP) .. "+" .. key(tab.control) .. "  " or ""
@@ -168,6 +173,7 @@ local function sideTab(parent, tex, y, control, callback)
 	local tab = parent:AddChild(Widget("CrystalTab"))
 	tab.y = y
 	tab.control = control
+	tab.extendx = isopenbutton and -26 or -31
 	tab.extended = false
 	tab:SetPosition(-20, y)
 	tab.button = tab:AddChild(ImageButton(atlas, tex))
@@ -186,17 +192,13 @@ local function sideTab(parent, tex, y, control, callback)
 	tab.button:SetOnGainFocus(onfocus)
 	tab.button:SetOnLoseFocus(onfocus)
 	if isopenbutton then
-		tab.glow = art(tab.button, "disc", 54, 54)
-		tab.glow:SetTint(1, 0.85, 0.58, 0.28)
-		tab.base = art(tab.button, "disc", 46, 46)
-		tab.base:SetTint(0.09, 0.11, 0.25, 1)
 		tab.fill = art(tab.button, "tab_fill", 64, 68)
 	else
 		tab.base = art(tab.button, "disc", 44, 44)
 		tab.glow = art(tab.button, "disc", 44, 44)
 		tab.glow:SetTint(1, 0.85, 0.58, 0.5)
+		tab.glow:Hide()
 	end
-	tab.glow:Hide()
 	tab.hint = tab:AddChild(Text(NEWFONT_OUTLINE, 22))
 	tab.hint:SetClickable(false)
 	return tab
@@ -370,10 +372,9 @@ function Panel:Refresh()
 	end
 	self.open.title = owner.adjustingcrystals:value() and STRINGS.UI.HELP.CLOSE or t.OPEN
 	local energy = owner.crystals[5]:value()
-	item(self.open.symbol, energy > 1 and energy or 3, 38)
-	self.open.fillcolors = tabcolors[energy]
-	visible(self.open.base, self.open.fillcolors == nil)
-	visible(self.open.fill, self.open.fillcolors ~= nil)
+	local powered = energy > 1
+	item(self.open.symbol, powered and energy or 3, powered and 38 or 40)
+	self.open.fillcolors = tabcolors[energy] or wood
 	for i, diamond in ipairs(self.diamonds) do
 		diamond:SetTexture(atlas, diamonds[owner.crystals[i]:value()] or "diamond.tex")
 		diamond:SetSize(12, 16)
