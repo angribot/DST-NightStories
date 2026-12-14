@@ -36,8 +36,4 @@ function Crystals.Stats(inst, paused)
 	}
 end
 
-function Crystals.Send(...)
-	SendModRPCToServer(GetModRPC("nightstories", "crystals"), ...)
-end
-
 return Crystals

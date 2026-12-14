@@ -8981,11 +8981,6 @@ msgctxt "STRINGS.CIVI_CRYSTALS.SHADOW"
 msgid "Insanity"
 msgstr ""
 
-#. STRINGS.CIVI_CRYSTALS.STATS
-msgctxt "STRINGS.CIVI_CRYSTALS.STATS"
-msgid "Load %d   Max %d   Food %.1f%%   Hunger %.0f%%\nAttack %.0f%%   Speed %g   Buffs %.0f%%\nNight / negative auras %.0f%%   Alignment %+d (%.1f%%)\n%s"
-msgstr ""
-
 #. STRINGS.NAMES.BATTLERUINSHAT
 msgctxt "STRINGS.NAMES.BATTLERUINSHAT"
 msgid "Battle Crown"

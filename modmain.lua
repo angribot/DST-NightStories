@@ -44,6 +44,7 @@ local postinit = {
 	"components/finiteuses",
 	"components/forgerepair",
 	"components/planarentity",
+	"components/playercontroller",
 	"components/sanity",
 	"components/skilltreeupdater",
 	"components/spellcaster",

@@ -9000,11 +9000,6 @@ msgctxt "STRINGS.CIVI_CRYSTALS.SHADOW"
 msgid "Insanity"
 msgstr "疯狂"
 
-#. STRINGS.CIVI_CRYSTALS.STATS
-msgctxt "STRINGS.CIVI_CRYSTALS.STATS"
-msgid "Load %d   Max %d   Food %.1f%%   Hunger %.0f%%\nAttack %.0f%%   Speed %g   Buffs %.0f%%\nNight / negative auras %.0f%%   Alignment %+d (%.1f%%)\n%s"
-msgstr "负荷 %d   上限 %d   吸收 %.1f%%   饥饿消耗 %.0f%%\n攻击 %.0f%%   跑速 %g   增益时长 %.0f%%\n夜晚和负光环 %.0f%%   亲和 %+d (%.1f%%)\n%s"
-
 #. STRINGS.NAMES.BATTLERUINSHAT
 msgctxt "STRINGS.NAMES.BATTLERUINSHAT"
 msgid "Battle Crown"

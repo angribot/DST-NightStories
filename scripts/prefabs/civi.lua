@@ -111,35 +111,102 @@ local function unlock(inst, moon, shadow)
 	end
 end
 
+local function giveitem(inst, item)
+	-- Vanilla components/inventory.lua:Inventory:GiveItem (765779): ignorefull returns false instead of dropping the item when no slot remains.
+	local inv = inst.components.inventory
+	local ignorefull = inv.ignorefull
+	inv.ignorefull = true
+	local given = inv:GiveItem(item, nil, inst:GetPosition())
+	inv.ignorefull = ignorefull
+	return given
+end
+
+local function finditem(inst, id, needslot)
+	local inv = inst.components.inventory
+	if needslot and inv:GetActiveItem() then
+		return
+	end
+	local prefab = Crystals.items[id]
+	return inv:FindItem(function(v)
+		local ii = v.components.inventoryitem
+		if v.prefab ~= prefab or ii.islockedinslot or ii:GetGrandOwner() ~= inst then
+			return false
+		end
+		return not needslot or not v.components.stackable:IsStack()
+	end)
+end
+
+local function exchange(inst, i, id, item, cursor)
+	local inv = inst.components.inventory
+	local old = inst.crystalitems[i]
+	local restored = old and SpawnSaveRecord(old)
+	if old and not restored then
+		return
+	end
+	local splitcursor = cursor and item and item.components.stackable:IsStack()
+	local tocursor = cursor and not splitcursor
+	local needslot = restored and not tocursor and inv:CanAcceptCount(restored, 1) < 1
+	if not cursor and id ~= 1 then
+		item = finditem(inst, id, needslot)
+		if not item then
+			if restored then
+				restored:Remove()
+			end
+			return
+		end
+	elseif needslot or (restored and splitcursor and restored.components.stackable:CanStackWith(item)) then
+		restored:Remove()
+		return
+	end
+	local toinventory = restored and not tocursor
+	local removefirst = needslot or (item and item.components.stackable:IsStack())
+	if toinventory and not removefirst and not giveitem(inst, restored) then
+		restored:Remove()
+		return
+	end
+	local single = item and inv:RemoveItem(item)
+	if toinventory and removefirst and not giveitem(inst, restored) then
+		restored:Remove()
+		if single ~= item then
+			item.components.stackable:Put(single)
+		elseif not giveitem(inst, single) then
+			inv:GiveActiveItem(single)
+		end
+		return
+	end
+	inst.crystalitems[i] = single and single:GetSaveRecord() or nil
+	if single then
+		single:Remove()
+	end
+	inst.crystals[i]:set(id)
+	refresh(inst, false)
+	if restored and tocursor then
+		inv:GiveActiveItem(restored)
+	end
+end
+
+local function click(inst, i, id)
+	if not Crystals.Accepts(inst, i, id) then
+		return
+	end
+	local item = inst.components.inventory:GetActiveItem()
+	if item then
+		local ii = item.components.inventoryitem
+		if item.prefab ~= Crystals.items[id] or ii.owner ~= inst or ii.islockedinslot then
+			return
+		end
+	elseif id ~= 1 or inst.crystals[i]:value() == 1 then
+		return
+	end
+	exchange(inst, i, id, item, true)
+end
+
 local function change(inst, i, id)
 	local slot = inst.crystals[i]
 	if not Crystals.Accepts(inst, i, id) or slot:value() == id then
 		return
 	end
-	local inv = inst.components.inventory
-	local old = inst.crystalitems[i]
-	local record
-	if id ~= 1 then
-		local prefab = Crystals.items[id]
-		local item = inv:FindItem(function(v)
-			return v.prefab == prefab and v.components.inventoryitem:GetGrandOwner() == inst
-		end)
-		if not item then
-			return
-		end
-		local single = inv:RemoveItem(item)
-		if not single then
-			return
-		end
-		record = single:GetSaveRecord()
-		single:Remove()
-	end
-	inst.crystalitems[i] = record
-	slot:set(id)
-	refresh(inst, false)
-	if old then
-		inv:GiveItem(SpawnSaveRecord(old), nil, inst:GetPosition())
-	end
+	exchange(inst, i, id, nil, false)
 end
 
 local function common_postinit(inst)
@@ -162,6 +229,7 @@ local function master_postinit(inst)
 	inst.crystalitems = {}
 	inst.UnlockCrystals = unlock
 	inst.ChangeCrystal = change
+	inst.ClickCrystal = click
 	inst.SetCrystalActive = active
 	Buffs.Install(inst)
 	unlock(inst, false, false)

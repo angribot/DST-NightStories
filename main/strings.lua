@@ -259,7 +259,6 @@ local strings = {
 		ENERGY = "Energy",
 		MOON = "Lunacy",
 		SHADOW = "Insanity",
-		STATS = "Load %d   Max %d   Food %.1f%%   Hunger %.0f%%\nAttack %.0f%%   Speed %g   Buffs %.0f%%\nNight / negative auras %.0f%%   Alignment %+d (%.1f%%)\n%s",
 	},
 	CHARACTERS = {
 		GENERIC = {

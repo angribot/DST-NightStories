@@ -2,16 +2,52 @@ local AddStategraphState, AddModRPCHandler = AddStategraphState, AddModRPCHandle
 local AddStategraphActionHandler = AddStategraphActionHandler
 GLOBAL.setfenv(1, GLOBAL)
 
-local adjust = Action({ actionmeter = true })
+local Crystals = require("nightstories/crystals")
+local adjust = Action()
 adjust.id = "ADJUSTCRYSTALS"
-AddStategraphActionHandler("wilson", ActionHandler(adjust, "dolongaction"))
-adjust.fn = function(act)
-	local inst = act.doer
-	if not inst.components.health:IsDead() and inst.sg.currentstate.name == "dolongaction" then
-		inst.sg:GoToState("adjustcrystals")
-		return true
-	end
+local toggle = Action()
+toggle.id = "TOGGLECRYSTALS"
+
+local function buildstate(inst, act)
+	return inst.sg.sg.actionhandlers[ACTIONS.BUILD].deststate(inst, act)
 end
+
+for _, sg in ipairs({ "wilson", "wilson_client" }) do
+	AddStategraphActionHandler(sg, ActionHandler(adjust, buildstate))
+	AddStategraphActionHandler(sg, ActionHandler(toggle, "domediumaction"))
+end
+
+local function cancontrol(inst)
+	local c = TheWorld.ismastersim and inst.components or inst.replica
+	return not inst:HasTag("playerghost") and not c.health:IsDead() and inst.components.playercontroller:IsEnabled()
+end
+
+local function available(inst, action)
+	local c = TheWorld.ismastersim and inst.components or inst.replica
+	if not cancontrol(inst) or c.inventory:IsHeavyLifting() or c.rider:IsRiding() then
+		return false
+	end
+	if action == toggle then
+		local alignment = TheWorld.ismastersim and inst.crystalalignment or Crystals.Stats(inst).alignment
+		return math.abs(alignment) >= TUNING.CIVI_ACTIVE_THRESHOLD
+	end
+	return true
+end
+
+local function perform(act)
+	local inst = act.doer
+	if inst.sg.statemem.action ~= act or not available(inst, act.action) then
+		return false
+	end
+	if act.action == toggle then
+		inst:SetCrystalActive(not inst.crystalactive:value())
+	else
+		inst.sg:GoToState("adjustcrystals")
+	end
+	return true
+end
+adjust.fn = perform
+toggle.fn = perform
 
 AddStategraphState(
 	"wilson",
@@ -28,7 +64,9 @@ AddStategraphState(
 	})
 )
 
-AddModRPCHandler("nightstories", "crystals", function(inst, op, i, id)
+local actions = { open = adjust, toggle = toggle }
+
+local function handle(inst, op, i, id)
 	if inst.prefab ~= "civi" then
 		return
 	end
@@ -36,21 +74,53 @@ AddModRPCHandler("nightstories", "crystals", function(inst, op, i, id)
 		inst:UnlockCrystals(i, id)
 		return
 	end
-	local c = inst.components
-	if inst:HasTag("playerghost") or c.health:IsDead() or not c.playercontroller:IsEnabled() then
+	local adjusting = inst.sg.currentstate.name == "adjustcrystals"
+	local action = actions[op]
+	if (action or op == "cursor") and (inst.sg:HasStateTag("busy") or inst:GetBufferedAction() or not available(inst, action)) then
 		return
 	end
-	if op == "toggle" then
-		inst:SetCrystalActive(not inst.crystalactive:value())
-	elseif inst.sg.currentstate.name == "adjustcrystals" then
+	if action then
+		local ready = inst.sg:HasStateTag("idle") or (adjusting and action == toggle)
+		if not ready then
+			return
+		end
+		local locomotor = inst.components.locomotor
+		locomotor:Stop()
+		locomotor:PushAction(BufferedAction(inst, nil, action), true)
+	elseif adjusting and op == "cursor" then
+		if type(i) == "number" and type(id) == "number" then
+			inst:ClickCrystal(i, id)
+		end
+	elseif adjusting and cancontrol(inst) then
 		if op == "close" then
 			inst.sg:GoToState("idle")
 		elseif op == "change" and type(i) == "number" and type(id) == "number" then
 			inst:ChangeCrystal(i, id)
 		end
-	elseif op == "open" and inst.sg:HasStateTag("idle") and not inst.sg:HasStateTag("busy") and not c.inventory:IsHeavyLifting() and not c.rider:IsRiding() then
-		local action = BufferedAction(inst, nil, adjust)
-		action.options.no_predict_fastforward = true
-		inst:PushBufferedAction(action)
 	end
-end)
+end
+AddModRPCHandler("nightstories", "crystals", handle)
+
+function Crystals.Send(op, ...)
+	local action = actions[op]
+	if action then
+		local inst = ThePlayer
+		if TheWorld.ismastersim then
+			return handle(inst, op)
+		end
+		local pc = inst.components.playercontroller
+		if pc.locomotor then
+			local ready = inst:HasTag("idle") or (action == toggle and inst.adjustingcrystals:value())
+			if not ready or not inst.sg:HasStateTag("idle") or not pc:CanLocomote() or pc:IsBusy() or not available(inst, action) then
+				return
+			end
+			pc.locomotor:Stop()
+			local act = BufferedAction(inst, nil, action)
+			act.preview_cb = function()
+				SendModRPCToServer(GetModRPC("nightstories", "crystals"), op)
+			end
+			return pc.locomotor:PreviewAction(act, true)
+		end
+	end
+	SendModRPCToServer(GetModRPC("nightstories", "crystals"), op, ...)
+end
