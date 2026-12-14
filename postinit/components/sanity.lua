@@ -89,6 +89,11 @@ local function GetLightRate(sanity)
 	return rate * sanity.night_drain_mult
 end
 
+local function GetTotemBonus(rate)
+	local mult = rate > 0 and TUNING.TOTEM_SANITY_GAIN_MULT or TUNING.TOTEM_SANITY_LOSS_MULT
+	return rate * (mult - 1)
+end
+
 -- Vanilla components/sanity.lua:Sanity:Recalc (765779): refreshes ghost drain immediately before adding external modifiers to the rate.
 local recalc_ghost_drain = Sanity.RecalcGhostDrain
 function Sanity:RecalcGhostDrain()
@@ -100,8 +105,12 @@ function Sanity:RecalcGhostDrain()
 		if moisture and not self.no_moisture_penalty then
 			drain = drain + easing.inSine(moisture:GetMoisture(), 0, TUNING.MOISTURE_SANITY_PENALTY_MAX, moisture:GetMaxMoisture())
 		end
-		local light = GetLightRate(self)
-		local mult = light > 0 and TUNING.TOTEM_SANITY_GAIN_MULT or TUNING.TOTEM_SANITY_LOSS_MULT
-		self.externalmodifiers:SetModifier(buff, drain * (TUNING.TOTEM_SANITY_LOSS_MULT - 1) + light * (mult - 1))
+		local bonus = GetTotemBonus(drain) + GetTotemBonus(GetLightRate(self))
+		-- Vanilla components/bathingpool.lua:BathingPool:CheckOccupant (765779): the occupant's state holds the pool that supplies the sanity modifier.
+		local pool = self.inst.sg and self.inst.sg.statemem.occupying_bathingpool
+		if pool then
+			bonus = bonus + GetTotemBonus(self.externalmodifiers:CalculateModifierFromSource(pool))
+		end
+		self.externalmodifiers:SetModifier(buff, bonus)
 	end
 end
