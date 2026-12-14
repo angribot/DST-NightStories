@@ -52,4 +52,25 @@ function Crystals.Stats(inst, paused)
 	}
 end
 
+function Crystals.TryFreeUse(inst, eslot)
+	local c = inst.components
+	if c.forgerepairable == nil or c.inventoryitem == nil then
+		return false
+	end
+	local owner = c.inventoryitem.owner
+	local value = owner and owner.crystalalignment or 0
+	if math.abs(value) < TUNING.CIVI_FREE_USE_THRESHOLD then
+		return false
+	end
+	if c.forgerepairable.repairmaterial ~= (value > 0 and FORGEMATERIALS.LUNARPLANT or FORGEMATERIALS.VOIDCLOTH) then
+		return false
+	end
+	local inventory = owner.components.inventory
+	-- Vanilla components/acidlevel.lua:DoAcidRainDamageOnEquipped (765779): calls Armor:TakeDamage outside Inventory:ApplyDamage
+	if (eslot ~= nil and inventory:GetEquippedItem(eslot) ~= inst) or (eslot == nil and (not inventory.absorbingdamage or inventory:IsItemEquipped(inst) == nil)) then
+		return false
+	end
+	return math.random() < TUNING.CIVI_FREE_USE
+end
+
 return Crystals

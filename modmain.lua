@@ -32,6 +32,7 @@ end
 
 local postinit = {
 	-- components
+	"components/armor",
 	"components/brightmarespawner",
 	"components/builder",
 	"components/bundler",
@@ -43,6 +44,7 @@ local postinit = {
 	"components/equippable",
 	"components/finiteuses",
 	"components/forgerepair",
+	"components/inventory",
 	"components/planarentity",
 	"components/playercontroller",
 	"components/sanity",
