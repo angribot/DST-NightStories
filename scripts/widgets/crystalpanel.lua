@@ -114,9 +114,8 @@ local function animation(parent, build)
 	return anim
 end
 
-local function pulse(line, dt)
-	line.elapsed = (line.elapsed + dt) % 2.5
-	local progress = line.elapsed / 0.48
+local function pulse(line, elapsed)
+	local progress = elapsed / 0.48
 	if progress < 1 then
 		local r = 30 + 36 * progress
 		line.spark:SetPosition(line.x * r, line.y * r)
@@ -208,6 +207,7 @@ local Panel = Class(Widget, function(self, owner)
 	Widget._ctor(self, "CrystalPanel")
 	self.owner = owner
 	self.slot = 1
+	self.elapsed = 0
 	self.heldcontrols = {}
 	self.ghost = owner:HasTag("playerghost")
 	self.controller = TheInput:ControllerAttached()
@@ -295,20 +295,28 @@ end
 
 function Panel:UpdateLines(energy)
 	local color = colors[energy]
+	local restart = self.energy ~= energy
 	for i, line in ipairs(self.lines) do
 		local id = self.owner.crystals[i]:value()
+		if id > 1 and line.id ~= id then
+			restart = true
+		end
 		if color and id > 1 then
 			line.current:SetTint(unpack(color))
 			line.current:Show()
-			if self.energy ~= energy or line.id ~= id then
-				line.elapsed = 0
-				pulse(line, 0)
-			end
 		else
 			line.current:Hide()
 			line.spark:Hide()
 		end
 		line.id = id
+	end
+	if restart then
+		self.elapsed = 0
+		for _, line in ipairs(self.lines) do
+			if line.current.shown then
+				pulse(line, 0)
+			end
+		end
 	end
 	self.energy = energy
 end
@@ -328,9 +336,10 @@ function Panel:OnUpdate(dt)
 		end
 	end
 	if showing then
+		self.elapsed = (self.elapsed + dt) % 2.5
 		for _, line in ipairs(self.lines) do
 			if line.current.shown then
-				pulse(line, dt)
+				pulse(line, self.elapsed)
 			end
 		end
 	end

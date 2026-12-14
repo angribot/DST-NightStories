@@ -7,7 +7,6 @@ local positive = {
 	buff_sleepresistance = true,
 	buff_sleepimmunity = true,
 	buff_glash = true,
-	buff_shadowglash = true,
 	healthregenbuff = true,
 	sweettea_buff = true,
 	tillweedsalve_buff = true,
