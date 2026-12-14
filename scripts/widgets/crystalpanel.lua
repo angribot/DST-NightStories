@@ -295,30 +295,17 @@ end
 
 function Panel:UpdateLines(energy)
 	local color = colors[energy]
-	local restart = self.energy ~= energy
 	for i, line in ipairs(self.lines) do
 		local id = self.owner.crystals[i]:value()
-		if id > 1 and line.id ~= id then
-			restart = true
-		end
 		if color and id > 1 then
 			line.current:SetTint(unpack(color))
-			line.current:Show()
+			visible(line.current, true)
+			pulse(line, self.elapsed)
 		else
-			line.current:Hide()
-			line.spark:Hide()
-		end
-		line.id = id
-	end
-	if restart then
-		self.elapsed = 0
-		for _, line in ipairs(self.lines) do
-			if line.current.shown then
-				pulse(line, 0)
-			end
+			visible(line.current, false)
+			visible(line.spark, false)
 		end
 	end
-	self.energy = energy
 end
 
 function Panel:OnUpdate(dt)
@@ -327,6 +314,7 @@ function Panel:OnUpdate(dt)
 			self.heldcontrols[control] = nil
 		end
 	end
+	self.elapsed = (self.elapsed + dt) % 2.5
 	local showing = self.panel:IsVisible()
 	if self.showing ~= showing then
 		self.showing = showing
@@ -336,7 +324,6 @@ function Panel:OnUpdate(dt)
 		end
 	end
 	if showing then
-		self.elapsed = (self.elapsed + dt) % 2.5
 		for _, line in ipairs(self.lines) do
 			if line.current.shown then
 				pulse(line, self.elapsed)
@@ -429,7 +416,6 @@ function Panel:Refresh()
 	end
 	if self.ghost or not owner.adjustingcrystals:value() then
 		self:SetFavor(0)
-		self.energy = nil
 		self.panel:ClearFocus()
 		self.panel:Hide()
 		self.slot = 1
