@@ -47,11 +47,7 @@ local function cursorId(owner)
 	if active == nil then
 		return 1
 	end
-	for id, prefab in pairs(Crystals.items) do
-		if prefab == active.prefab then
-			return id
-		end
-	end
+	return Crystals.ItemId(active)
 end
 
 local function socket(self, i, x, y)
@@ -65,7 +61,14 @@ local function socket(self, i, x, y)
 	button:SetControl(CONTROL_PRIMARY)
 	button:SetOnDown(function()
 		local owner = self.owner
-		if self.panel:IsVisible() and owner.adjustingcrystals:value() and not owner:HasTag("playerghost") then
+		if self:CanEdit() then
+			if TheInput:IsControlPressed(CONTROL_FORCE_TRADE) then
+				local id = owner.crystals[i]:value()
+				if id > 1 then
+					send("withdraw", i, id, owner.crystalsession:value(), owner.crystalrevisions[i]:value())
+				end
+				return
+			end
 			local id = cursorId(owner)
 			if id and Crystals.Accepts(owner, i, id) then
 				send("cursor", i, id)
@@ -158,6 +161,7 @@ local function updateTab(tab, mapfocus, pinned, compact)
 end
 
 local function sideTab(parent, tex, y, control, callback)
+	local isopenbutton = tex == "tab.tex"
 	local tab = parent:AddChild(Widget("CrystalTab"))
 	tab.y = y
 	tab.control = control
@@ -166,7 +170,7 @@ local function sideTab(parent, tex, y, control, callback)
 	tab.button = tab:AddChild(ImageButton(atlas, tex))
 	tab.button.scale_on_focus = false
 	tab.button.move_on_click = false
-	tab.button:ForceImageSize(64, tex == "tab.tex" and 84 or 72)
+	tab.button:ForceImageSize(64, isopenbutton and 84 or 72)
 	tab.button:SetControl(CONTROL_PRIMARY)
 	tab.button:SetOnClick(function()
 		if tab:IsVisible() and not parent.owner:HasTag("playerghost") then
@@ -178,10 +182,16 @@ local function sideTab(parent, tex, y, control, callback)
 	end
 	tab.button:SetOnGainFocus(onfocus)
 	tab.button:SetOnLoseFocus(onfocus)
-	tab.glow = art(tab.button, "disc", 54, 54)
-	tab.glow:SetTint(1, 0.85, 0.58, 0.28)
+	if isopenbutton then
+		tab.glow = art(tab.button, "disc", 54, 54)
+		tab.glow:SetTint(1, 0.85, 0.58, 0.28)
+		tab.base = art(tab.button, "disc", 46, 46)
+	else
+		tab.base = art(tab.button, "disc", 44, 44)
+		tab.glow = art(tab.button, "disc", 44, 44)
+		tab.glow:SetTint(1, 0.85, 0.58, 0.5)
+	end
 	tab.glow:Hide()
-	tab.base = art(tab.button, "disc", 46, 46)
 	tab.hint = tab:AddChild(Text(NEWFONT_OUTLINE, 22))
 	tab.hint:SetClickable(false)
 	return tab
@@ -206,7 +216,7 @@ local Panel = Class(Widget, function(self, owner)
 	self.power = sideTab(self, "power.tex", -48, VIRTUAL_CONTROL_INV_ACTION_DOWN, function()
 		send("toggle")
 	end)
-	self.power.ring = art(self.power.button, "disc", 40, 40)
+	self.power.ring = art(self.power.button, "disc", 36, 36)
 	self.power.badge = animation(self.power.button, "status_meter")
 	self.power.badge:GetAnimState():Hide("frame")
 	self.panel = self:AddChild(Widget("crystals"))
@@ -240,6 +250,10 @@ end)
 
 function Panel:Open()
 	send(self.owner.adjustingcrystals:value() and "close" or "open")
+end
+
+function Panel:CanEdit()
+	return self.panel:IsVisible() and self.owner.adjustingcrystals:value() and not self.owner:HasTag("playerghost")
 end
 
 function Panel:UpdateTabs()
@@ -372,7 +386,6 @@ function Panel:Refresh()
 		local brightness = active and 1 or 0.62
 		state:SetMultColour(brightness, brightness, brightness, 1)
 		local color = colors[energy]
-		self.power.base:SetSize(active and 54 or 46, active and 54 or 46)
 		self.power.base:SetTint(color[1], color[2], color[3], active and 1 or 0.2)
 		self.power.ring:SetTint(0.08, 0.06, 0.13, active and 0.35 or 0.9)
 		self.power.title = lunar and t.MOON or t.SHADOW

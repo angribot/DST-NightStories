@@ -1,5 +1,21 @@
 local Crystals = { items = { [2] = "darkcrystal", [3] = "lightcrystal", [4] = "horrorfuel", [5] = "purebrilliance" } }
 
+function Crystals.ItemId(item)
+	for id, prefab in pairs(Crystals.items) do
+		if item.prefab == prefab then
+			return id
+		end
+	end
+end
+
+function Crystals.EmptySlot(inst, id)
+	for i, slot in ipairs(inst.crystals) do
+		if slot:value() == 1 and Crystals.Accepts(inst, i, id) then
+			return i
+		end
+	end
+end
+
 function Crystals.Accepts(inst, i, id)
 	local slot = inst.crystals[i]
 	return slot ~= nil and slot:value() > 0 and (id == 1 or (Crystals.items[id] ~= nil and (id >= 4) == (i == 5)))

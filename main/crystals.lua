@@ -56,6 +56,7 @@ AddStategraphState(
 		tags = { "doing", "nodangle" },
 		onenter = function(inst)
 			inst.AnimState:PlayAnimation("build_loop", true)
+			inst.crystalsession:set((inst.crystalsession:value() + 1) % 65536)
 			inst.adjustingcrystals:set(true)
 		end,
 		onexit = function(inst)
@@ -66,7 +67,7 @@ AddStategraphState(
 
 local actions = { open = adjust, toggle = toggle }
 
-local function handle(inst, op, i, id)
+local function handle(inst, op, i, id, session, ...)
 	if inst.prefab ~= "civi" then
 		return
 	end
@@ -76,7 +77,11 @@ local function handle(inst, op, i, id)
 	end
 	local adjusting = inst.sg.currentstate.name == "adjustcrystals"
 	local action = actions[op]
-	if (action or op == "cursor") and (inst.sg:HasStateTag("busy") or inst:GetBufferedAction() or not available(inst, action)) then
+	local transfer = op == "deposit" or op == "withdraw"
+	if transfer and (not adjusting or session ~= inst.crystalsession:value()) then
+		return
+	end
+	if (action or op == "cursor" or transfer) and (inst.sg:HasStateTag("busy") or inst:GetBufferedAction() or not available(inst, action)) then
 		return
 	end
 	if action then
@@ -87,6 +92,10 @@ local function handle(inst, op, i, id)
 		local locomotor = inst.components.locomotor
 		locomotor:Stop()
 		locomotor:PushAction(BufferedAction(inst, nil, action), true)
+	elseif op == "deposit" then
+		inst:DepositCrystal(i, id, ...)
+	elseif op == "withdraw" then
+		inst:WithdrawCrystal(i, id, ...)
 	elseif adjusting and op == "cursor" then
 		if type(i) == "number" and type(id) == "number" then
 			inst:ClickCrystal(i, id)

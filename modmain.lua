@@ -78,6 +78,7 @@ local postinit = {
 	"prefabs/world",
 	"screens/playerhud",
 	-- widgets
+	"widgets/invslot",
 	"widgets/itemtile",
 	"widgets/controls",
 	"widgets/redux/craftingmenu_hud",

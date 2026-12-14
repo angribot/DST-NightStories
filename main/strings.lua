@@ -252,7 +252,7 @@ local strings = {
 		},
 	},
 	CIVI_CRYSTALS = {
-		OPEN = "Adjust crystals",
+		OPEN = "Crystal Resonance",
 		LOCKED = "Locked",
 		EMPTY = "Empty",
 		REMOVE = "Remove",

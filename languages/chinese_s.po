@@ -8967,8 +8967,8 @@ msgstr "梦魇少女"
 
 #. STRINGS.CIVI_CRYSTALS.OPEN
 msgctxt "STRINGS.CIVI_CRYSTALS.OPEN"
-msgid "Adjust crystals"
-msgstr "调整水晶"
+msgid "Crystal Resonance"
+msgstr "水晶共鸣"
 
 #. STRINGS.CIVI_CRYSTALS.LOCKED
 msgctxt "STRINGS.CIVI_CRYSTALS.LOCKED"

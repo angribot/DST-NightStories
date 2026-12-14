@@ -21,6 +21,7 @@ local Buffs = require("nightstories/crystalbuffs")
 
 local function active(inst, enabled)
 	if inst.crystalalignment >= TUNING.CIVI_ACTIVE_THRESHOLD then
+		inst.components.sanity:SetInducedLunacy("civi_crystals", enabled)
 		inst.components.sanity:EnableLunacy(enabled, "civi_crystals")
 	elseif inst.crystalalignment <= -TUNING.CIVI_ACTIVE_THRESHOLD then
 		inst.components.sanity:SetInducedInsanity("civi_crystals", enabled)
@@ -146,7 +147,7 @@ local function exchange(inst, i, id, item, cursor)
 	local splitcursor = cursor and item and item.components.stackable:IsStack()
 	local tocursor = cursor and not splitcursor
 	local needslot = restored and not tocursor and inv:CanAcceptCount(restored, 1) < 1
-	if not cursor and id ~= 1 then
+	if not cursor and not item and id ~= 1 then
 		item = finditem(inst, id, needslot)
 		if not item then
 			if restored then
@@ -178,10 +179,48 @@ local function exchange(inst, i, id, item, cursor)
 	if single then
 		single:Remove()
 	end
+	local revision = inst.crystalrevisions[i]
+	revision:set((revision:value() + 1) % 256)
 	inst.crystals[i]:set(id)
 	refresh(inst, false)
 	if restored and tocursor then
 		inv:GiveActiveItem(restored)
+	end
+end
+
+local function deposit(inst, slot, id, source, item)
+	local inv = inst.components.inventory
+	local container = source == inst and inv or inv:GetOverflowContainer()
+	if not container or container.inst ~= source or not container:IsOpenedBy(inst) then
+		return
+	end
+	if not item or type(slot) ~= "number" or container:GetItemInSlot(slot) ~= item or not Crystals.items[id] or item.prefab ~= Crystals.items[id] then
+		return
+	end
+	local ii = item.components.inventoryitem
+	local i = Crystals.EmptySlot(inst, id)
+	if i and ii.owner == source and not ii.islockedinslot then
+		exchange(inst, i, id, item, false)
+	end
+end
+
+local function withdraw(inst, i, id, revision)
+	if not Crystals.items[id] or not inst.crystals[i] or inst.crystals[i]:value() ~= id or inst.crystalrevisions[i]:value() ~= revision then
+		return
+	end
+	-- Vanilla components/inventory.lua:Inventory:GetSpecializedContainers (765779): ignorespoverflow skips specialized containers.
+	-- Vanilla components/container.lua:Container:GiveItem (765779): a backpack also checks its own specialized containers first.
+	local inv = inst.components.inventory
+	local pack = inv:GetOverflowContainer()
+	local ignoreinv, ignorepack = inv.ignorespoverflow, pack and pack.ignorespoverflow
+	inv.ignorespoverflow = true
+	if pack then
+		pack.ignorespoverflow = true
+	end
+	exchange(inst, i, 1, nil, false)
+	inv.ignorespoverflow = ignoreinv
+	if pack then
+		pack.ignorespoverflow = ignorepack
 	end
 end
 
@@ -214,11 +253,14 @@ local function common_postinit(inst)
 	inst:AddTag(BUILDER_TAG)
 	inst.MiniMapEntity:SetIcon("civi.tex")
 	inst.crystals = {}
+	inst.crystalrevisions = {}
 	for i = 1, 5 do
 		inst.crystals[i] = net_tinybyte(inst.GUID, "civi.slot" .. i, "crystalsdirty")
+		inst.crystalrevisions[i] = net_byte(inst.GUID, "civi.revision" .. i)
 	end
 	inst.crystalactive = net_bool(inst.GUID, "civi.active", "crystalsdirty")
 	inst.adjustingcrystals = net_bool(inst.GUID, "civi.adjusting", "crystalsdirty")
+	inst.crystalsession = net_ushortint(inst.GUID, "civi.crystalsession")
 end
 
 local function master_postinit(inst)
@@ -230,6 +272,8 @@ local function master_postinit(inst)
 	inst.UnlockCrystals = unlock
 	inst.ChangeCrystal = change
 	inst.ClickCrystal = click
+	inst.DepositCrystal = deposit
+	inst.WithdrawCrystal = withdraw
 	inst.SetCrystalActive = active
 	Buffs.Install(inst)
 	unlock(inst, false, false)

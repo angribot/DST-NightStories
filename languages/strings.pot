@@ -8948,7 +8948,7 @@ msgstr ""
 
 #. STRINGS.CIVI_CRYSTALS.OPEN
 msgctxt "STRINGS.CIVI_CRYSTALS.OPEN"
-msgid "Adjust crystals"
+msgid "Crystal Resonance"
 msgstr ""
 
 #. STRINGS.CIVI_CRYSTALS.LOCKED
