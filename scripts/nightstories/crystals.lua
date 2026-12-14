@@ -48,7 +48,7 @@ function Crystals.Stats(inst, paused)
 		duration = 1 + light * mult * TUNING.CIVI_DURATION,
 		drain = TUNING.CIVI_BASE_SANITY_MULT + dark * mult * TUNING.CIVI_DRAIN,
 		alignment = alignment,
-		bonus = TUNING.CIVI_ALIGNMENT[math.min(#TUNING.CIVI_ALIGNMENT, math.abs(alignment))] or 0,
+		bonus = math.abs(alignment) * TUNING.CIVI_ALIGNMENT,
 	}
 end
 
