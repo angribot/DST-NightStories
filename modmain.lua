@@ -17,6 +17,7 @@ local main = {
 	"strings",
 	-- medium priority
 	"actions",
+	"crystals",
 	"clothing",
 	"containerwidgets",
 	"prefabskin",
@@ -31,6 +32,7 @@ end
 
 local postinit = {
 	-- components
+	"components/armor",
 	"components/brightmarespawner",
 	"components/builder",
 	"components/bundler",
@@ -40,8 +42,11 @@ local postinit = {
 	"components/dryingrack",
 	"components/dryingracksaltcollector",
 	"components/equippable",
+	"components/finiteuses",
 	"components/forgerepair",
+	"components/inventory",
 	"components/planarentity",
+	"components/playercontroller",
 	"components/sanity",
 	"components/skilltreeupdater",
 	"components/spellcaster",
@@ -56,7 +61,6 @@ local postinit = {
 	"prefabs/dragonflychest",
 	"prefabs/dreadstone",
 	"prefabs/flower",
-	"prefabs/foodbuffs",
 	"prefabs/gems",
 	"prefabs/gestalt_guard_evolved",
 	"prefabs/king_cane",
@@ -74,8 +78,11 @@ local postinit = {
 	"prefabs/staff_common",
 	"prefabs/voidcloth_boomerang",
 	"prefabs/world",
+	"screens/playerhud",
 	-- widgets
+	"widgets/invslot",
 	"widgets/itemtile",
+	"widgets/controls",
 	"widgets/redux/craftingmenu_hud",
 	"widgets/statusdisplays",
 	"widgets/templates",

@@ -15,7 +15,6 @@ NS_ACTIONS = {
 	LUNARSHADOWSTATE = Action({ priority = 1, mount_valie = true, rmb = true }),
 	MIOFUEL = Action({ priority = 3, mount_valid = true }),
 	MIOEATFUEL = Action({ priority = 4, mount_valid = true }),
-	NIGHTSWITCH = Action({ priority = 1, mount_valid = true }),
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
 	TOGGLETOTEM = Action({ mount_valid = true }),
@@ -23,7 +22,6 @@ NS_ACTIONS = {
 }
 
 NS_ACTIONS.GEMTRADE.str = STRINGS.ACTIONS.GIVE.SOCKET
-NS_ACTIONS.NIGHTSWITCH.str = STRINGS.ACTIONS.USEITEM
 NS_ACTIONS.MIOFUEL.str = STRINGS.ACTIONS.ADDFUEL
 NS_ACTIONS.MIOEATFUEL.str = STRINGS.ACTIONS.EAT
 NS_ACTIONS.MUTATETOTEM.str = STRINGS.ACTIONS.GIVE.SOCKET
@@ -114,47 +112,6 @@ NS_ACTIONS.GEMTRADE.fn = function(act)
 		return true
 	end
 end
-
--- [[ Civi: Tweak Levels ]] --
-
-NS_ACTIONS.NIGHTSWITCH.fn = function(act)
-	local doer = act.doer
-	local level = doer.level
-	if doer.components.inventory then
-		local item = doer.components.inventory:RemoveItem(act.invobject)
-		if item.prefab == "darkcrystal" then
-			doer.level = level + 1
-			if doer.level < TUNING.CIVI_MAX_LEVEL then
-				doer.components.talker:Say(STRINGS.CIVI_LEVELS.FEEL_DARK, 3)
-			else
-				doer.components.talker:Say(STRINGS.CIVI_LEVELS.ALREADY_DARK, 3)
-			end
-		elseif item.prefab == "lightcrystal" then
-			doer.level = level - 1
-			if doer.level > 0 then
-				doer.components.talker:Say(STRINGS.CIVI_LEVELS.FEEL_LIGHT, 3)
-			else
-				doer.components.talker:Say(STRINGS.CIVI_LEVELS.ALREADY_LIGHT, 3)
-			end
-		end
-
-		doer.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
-		if doer.applylevelfn ~= nil then
-			doer.applylevelfn(doer)
-		end
-		item:Remove()
-		return true
-	end
-end
-
-scheduler:ExecuteInTime(0, function()
-	if rawget(_G, "STRCODE_TALKER") then
-		STRCODE_TALKER[STRINGS.CIVI_LEVELS.FEEL_DARK] = "CIVI_LEVELS.FEEL_DARK"
-		STRCODE_TALKER[STRINGS.CIVI_LEVELS.ALREADY_DARK] = "CIVI_LEVELS.ALREADY_DARK"
-		STRCODE_TALKER[STRINGS.CIVI_LEVELS.FEEL_LIGHT] = "CIVI_LEVELS.FEEL_LIGHT"
-		STRCODE_TALKER[STRINGS.CIVI_LEVELS.ALREADY_LIGHT] = "CIVI_LEVELS.ALREADY_LIGHT"
-	end
-end)
 
 -- [[ Mio: Add Fuel ]] --
 
@@ -475,16 +432,6 @@ AddComponentAction("USEITEM", "nightcrystal", function(inst, doer, target, actio
 	-- 这里写新的那部分
 end)
 
-AddComponentAction("INVENTORY", "nightcrystal", function(inst, doer, actions, right)
-	if doer.replica.inventory and not doer.replica.inventory:IsHeavyLifting() and doer.prefab == "civi" then
-		if inst.prefab == "darkcrystal" and doer:HasTag("civi_canupgrade") then
-			table.insert(actions, NS_ACTIONS.NIGHTSWITCH)
-		elseif inst.prefab == "lightcrystal" and doer:HasTag("civi_candegrade") then
-			table.insert(actions, NS_ACTIONS.NIGHTSWITCH)
-		end
-	end
-end)
-
 AddComponentAction("INVENTORY", "friendshiptotem", function(inst, doer, actions, right)
 	if doer.replica.inventory and not doer.replica.inventory:IsHeavyLifting() then
 		table.insert(actions, NS_ACTIONS.TOGGLETOTEM)
@@ -585,7 +532,6 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOFUEL, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOEATFUEL, "quickeat"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.GEMTRADE, "doshortaction"))
-	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.NIGHTSWITCH, "domediumaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.FUELPOCKETWATCH, "pocketwatch_warpback_pre"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MUTATETOTEM, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.TOGGLETOTEM, "doshortaction"))

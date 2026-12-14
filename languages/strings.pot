@@ -8823,7 +8823,7 @@ msgstr ""
 
 #. STRINGS.CHARACTER_BIOS.civi.2.desc
 msgctxt "STRINGS.CHARACTER_BIOS.civi.2.desc"
-msgid "Lv.0 - Bone Bouillon\nLv.1 - Meatballs\nLv.2 - Mushy Cake\nLv.3 - Volt Goat Chaud-Froid"
+msgid "0-1: Bone Bouillon\n2-3: Meatballs\n4-5: Volt Goat Chaud-Froid"
 msgstr ""
 
 #. STRINGS.CHARACTER_BIOS.civi.2.title
@@ -8946,24 +8946,39 @@ msgctxt "STRINGS.CHARACTER_TITLES.miotan"
 msgid "The Nightmare Eater"
 msgstr ""
 
-#. STRINGS.CIVI_LEVELS.ALREADY_DARK
-msgctxt "STRINGS.CIVI_LEVELS.ALREADY_DARK"
-msgid "I've already in the dark."
+#. STRINGS.CIVI_CRYSTALS.OPEN
+msgctxt "STRINGS.CIVI_CRYSTALS.OPEN"
+msgid "Crystal Resonance"
 msgstr ""
 
-#. STRINGS.CIVI_LEVELS.ALREADY_LIGHT
-msgctxt "STRINGS.CIVI_LEVELS.ALREADY_LIGHT"
-msgid "I've already in the light."
+#. STRINGS.CIVI_CRYSTALS.LOCKED
+msgctxt "STRINGS.CIVI_CRYSTALS.LOCKED"
+msgid "Locked"
 msgstr ""
 
-#. STRINGS.CIVI_LEVELS.FEEL_DARK
-msgctxt "STRINGS.CIVI_LEVELS.FEEL_DARK"
-msgid "I felt the dark."
+#. STRINGS.CIVI_CRYSTALS.EMPTY
+msgctxt "STRINGS.CIVI_CRYSTALS.EMPTY"
+msgid "Empty"
 msgstr ""
 
-#. STRINGS.CIVI_LEVELS.FEEL_LIGHT
-msgctxt "STRINGS.CIVI_LEVELS.FEEL_LIGHT"
-msgid "I felt the light."
+#. STRINGS.CIVI_CRYSTALS.REMOVE
+msgctxt "STRINGS.CIVI_CRYSTALS.REMOVE"
+msgid "Remove"
+msgstr ""
+
+#. STRINGS.CIVI_CRYSTALS.ENERGY
+msgctxt "STRINGS.CIVI_CRYSTALS.ENERGY"
+msgid "Energy"
+msgstr ""
+
+#. STRINGS.CIVI_CRYSTALS.MOON
+msgctxt "STRINGS.CIVI_CRYSTALS.MOON"
+msgid "Lunacy"
+msgstr ""
+
+#. STRINGS.CIVI_CRYSTALS.SHADOW
+msgctxt "STRINGS.CIVI_CRYSTALS.SHADOW"
+msgid "Insanity"
 msgstr ""
 
 #. STRINGS.NAMES.BATTLERUINSHAT

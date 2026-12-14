@@ -251,11 +251,14 @@ local strings = {
 			PEGGY = "Peggy Collection",
 		},
 	},
-	CIVI_LEVELS = {
-		FEEL_DARK = "I felt the dark.",
-		ALREADY_DARK = "I've already in the dark.",
-		FEEL_LIGHT = "I felt the light.",
-		ALREADY_LIGHT = "I've already in the light.",
+	CIVI_CRYSTALS = {
+		OPEN = "Crystal Resonance",
+		LOCKED = "Locked",
+		EMPTY = "Empty",
+		REMOVE = "Remove",
+		ENERGY = "Energy",
+		MOON = "Lunacy",
+		SHADOW = "Insanity",
 	},
 	CHARACTERS = {
 		GENERIC = {
@@ -387,14 +390,7 @@ local strings = {
 			{ title = "Birthday", desc = "Feb 25" },
 			{
 				title = "Favorite Food",
-				desc = "Lv.0 - "
-					.. STRINGS.NAMES.BONESOUP
-					.. "\nLv.1 - "
-					.. STRINGS.NAMES.MEATBALLS
-					.. "\nLv.2 - "
-					.. STRINGS.NAMES.SHROOMCAKE
-					.. "\nLv.3 - "
-					.. STRINGS.NAMES.VOLTGOATJELLY,
+				desc = "0-1: " .. STRINGS.NAMES.BONESOUP .. "\n2-3: " .. STRINGS.NAMES.MEATBALLS .. "\n4-5: " .. STRINGS.NAMES.VOLTGOATJELLY,
 			},
 		},
 		miotan = {
