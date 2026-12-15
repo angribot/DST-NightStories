@@ -6,24 +6,28 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.98.1"
+version = "1.98.2"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 澪加速状态下死亡需修复远古大门后才掉落纯粹恐惧
-- 达米在远古大门修复后死亡掉落纯粹恐惧
+- 修复月影免除耐久消耗时仍扣除强化次数的问题
+- 月影强化攻击的消耗计入全部攻击倍率
 
 最近更新：
+- 澪加速状态下死亡需修复远古大门后才掉落纯粹恐惧
+- 达米在远古大门修复后死亡掉落纯粹恐惧
 - 注能光明图腾使环境理智恢复加倍、损失减半
 - Civi 的等级改为可自由配置的水晶共鸣
 ]],
 	[[
-- Mio drops Pure Horror on a boosted death only after the Ancient Gateway is repaired
-- Dummy drops Pure Horror on death after the Ancient Gateway is repaired
+- Fix Lunar Shadow spending buffed attacks on hits that cost no durability
+- Lunar Shadow's buffed attack wear counts every damage multiplier
 
 Recent Changes:
+- Mio drops Pure Horror on a boosted death only after the Ancient Gateway is repaired
+- Dummy drops Pure Horror on death after the Ancient Gateway is repaired
 - The Infused Light Totem doubles environmental sanity gains and halves losses
 - Civi's levels become configurable Crystal Resonance sockets
 ]]
