@@ -1,38 +1,22 @@
-local positive = {
-	buff_attack = true,
-	buff_playerabsorption = true,
-	buff_workeffectiveness = true,
-	buff_moistureimmunity = true,
-	buff_electricattack = true,
-	buff_sleepresistance = true,
-	buff_sleepimmunity = true,
-	buff_glash = true,
-	healthregenbuff = true,
-	sweettea_buff = true,
-	tillweedsalve_buff = true,
-	compostheal_buff = true,
-	wintersfeastbuff = true,
-	nonslipgrit_buff = true,
-	wortox_soulecho_buff = true,
-}
-
 local function Scale(buff, mult, previous)
-	local name = buff.prefab
-	if not (positive[name] or name:match("^hermitcrabtea_.*_buff$") or name:match("^halloweenpotion_.*_buff$")) then
+	local timer = buff.components.timer
+	if not timer or TUNING.CIVI_EXCLUDE_DEBUFFS[buff.prefab] then
 		return
 	end
-	local timer = buff.components.timer
 	local key = timer:TimerExists("buffover") and "buffover" or "regenover"
 	local left = timer:GetTimeLeft(key)
+	if not left then
+		return
+	end
 	local old = previous or buff.crystalmult or 1
-	if left and old ~= mult then
+	if old ~= mult then
 		local ratio = mult / old
 		local initial = left + timer:GetTimeElapsed(key)
 		local paused = timer:IsPaused(key)
 		timer:StopTimer(key)
 		timer:StartTimer(key, math.max(0, left * ratio), paused, initial * ratio)
 	end
-	if name == "wintersfeastbuff" and not buff.crystalmult then
+	if buff.prefab == "wintersfeastbuff" and not buff.crystalmult then
 		local bonus = buff.addeffectbonusfn
 		function buff:addeffectbonusfn(...)
 			local factor = self.crystalmult

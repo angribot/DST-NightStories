@@ -23,6 +23,14 @@ TUNING.CIVI_PROTECTION_THRESHOLD = 3
 TUNING.CIVI_FREE_USE_THRESHOLD = 4
 TUNING.CIVI_ACTIVE_THRESHOLD = 5
 TUNING.CIVI_FAVOURITES = { { "bonesoup", 1.1 }, { "meatballs", 1.24 }, { "voltgoatjelly", TUNING.AFFINITY_15_CALORIES_LARGE } }
+TUNING.CIVI_EXCLUDE_DEBUFFS = {
+	buff_friendshiptotem_dark = true,
+	buff_friendshiptotem_light = true,
+	yoth_princesscooldown_buff = true,
+	wurt_terraform_cast_debuff = true,
+	buff_medal_suckingblood = true,
+	buff_medal_mermcurse = true,
+}
 
 TUNING.TOTEM_BUFF_RANGE = 15
 TUNING.TOTEM_SANITY_LOSS_MULT = 0.5
