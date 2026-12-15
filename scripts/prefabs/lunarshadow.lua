@@ -295,24 +295,27 @@ local function try_consume_battery(inst)
 	end
 end
 
-local function calc_consume_mult(attacker)
-	-- local base_mult = TUNING.MOONLIGHT_SHADOW.CONSUME_RATE.MOONGLASS.MULT
-	local damagemult = attacker.components.combat.damagemultiplier or 1
-	damagemult = math.clamp(damagemult, 1, 2)
-	local electricmult = attacker.components.electricattacks and 0.5 or 0
+local function calc_consume_mult(attacker, target)
+	local combat = attacker.components.combat
+	local damagemult = math.max((combat.damagemultiplier or 1) * combat.externaldamagemultipliers:Get(), 1)
+	local electricmult = attacker.components.electricattacks ~= nil and target ~= nil and target:IsValid() and not IsEntityElectricImmune(target) and 0.5 or 0
 	return 0.5 * (damagemult + 1) + electricmult
 end
 
-local function do_consume(inst, attacker)
-	local mult = calc_consume_mult(attacker)
-	inst.components.finiteuses:Use(inst.buffed:value() and mult or 1)
-	set_buffed_atks(inst, inst.buffed_atks - mult)
-	try_consume_battery(inst)
+local function do_consume(inst, attacker, target)
+	local mult = calc_consume_mult(attacker, target)
+	local finiteuses = inst.components.finiteuses
+	local uses = finiteuses:GetUses()
+	finiteuses:Use(inst.buffed:value() and mult or 1)
+	if finiteuses:GetUses() < uses then
+		set_buffed_atks(inst, inst.buffed_atks - mult)
+		try_consume_battery(inst)
+	end
 end
 
 local target_testfn = Utils.TargetTestFn
 local function onattack(inst, attacker, target)
-	do_consume(inst, attacker)
+	do_consume(inst, attacker, target)
 	if target and target:IsValid() then
 		local spark = SpawnPrefab("hitsparks_fx")
 		if inst.state:value() then
