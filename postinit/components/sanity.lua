@@ -1,4 +1,3 @@
-local devassert = devassert
 local AddPrefabPostInit = AddPrefabPostInit
 local AddPlayerPostInit = AddPlayerPostInit
 GLOBAL.setfenv(1, GLOBAL)
@@ -72,14 +71,29 @@ end
 AddPlayerPostInit(sanity_aura_post_init)
 
 local easing = require("easing")
-local light_drains = devassert(GlassicAPI.UpvalueUtil.GetUpvalue(Sanity.Recalc, "LIGHT_SANITY_DRAINS"), "Could not find LIGHT_SANITY_DRAINS")
+
+-- Vanilla components/sanity.lua:Sanity:Recalc (765779): copied LIGHT_SANITY_DRAINS because wrappers can hide the upvalue.
+local LIGHT_SANITY_DRAINS = {
+	[SANITY_MODE_INSANITY] = {
+		DAY = TUNING.SANITY_DAY_GAIN,
+		NIGHT_LIGHT = TUNING.SANITY_NIGHT_LIGHT,
+		NIGHT_DIM = TUNING.SANITY_NIGHT_MID,
+		NIGHT_DARK = TUNING.SANITY_NIGHT_DARK,
+	},
+	[SANITY_MODE_LUNACY] = {
+		DAY = TUNING.SANITY_LUNACY_DAY_GAIN,
+		NIGHT_LIGHT = TUNING.SANITY_LUNACY_NIGHT_LIGHT,
+		NIGHT_DIM = TUNING.SANITY_LUNACY_NIGHT_MID,
+		NIGHT_DARK = TUNING.SANITY_LUNACY_NIGHT_DARK,
+	},
+}
 
 -- Vanilla components/sanity.lua:Sanity:Recalc (765779): isolate light changes so the totem can scale them independently of other sanity sources.
 local function GetLightRate(sanity)
 	if sanity.light_drain_immune_sources:Get() then
 		return 0
 	end
-	local rates = light_drains[sanity.mode]
+	local rates = LIGHT_SANITY_DRAINS[sanity.mode]
 	if TheWorld.state.isday and not TheWorld:HasTag("cave") then
 		return rates.DAY
 	end
