@@ -249,7 +249,7 @@ local function auto_refuel(inst)
 end
 
 local function on_boost(inst)
-	inst.components.locomotor.runspeed = TUNING.MIOTAN_RUN_SPEED
+	inst.components.playerspeedmult:SetSpeedMult("miotan_boost", TUNING.MIOTAN_RUN_SPEED / TUNING.WILSON_RUN_SPEED)
 	inst.components.temperature.mintemp = TUNING.MIOTAN_BOOST_MINTEMP
 	if inst.components.eater then
 		inst.components.eater:SetAbsorptionModifiers(TUNING.MIOTAN_BOOST_ABSORPTION, TUNING.MIOTAN_BOOST_ABSORPTION, TUNING.MIOTAN_BOOST_ABSORPTION)
@@ -257,7 +257,7 @@ local function on_boost(inst)
 end
 
 local function end_boost(inst)
-	inst.components.locomotor.runspeed = TUNING.WILSON_RUN_SPEED
+	inst.components.playerspeedmult:RemoveSpeedMult("miotan_boost")
 	inst.components.temperature.mintemp = -20
 	if inst.components.eater then
 		inst.components.eater:SetAbsorptionModifiers(1, 1, 1)

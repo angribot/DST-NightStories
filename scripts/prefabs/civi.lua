@@ -90,7 +90,7 @@ local function refresh(inst, paused)
 	if not paused then
 		c.foodaffinity:AddPrefabAffinity(unpack(s.favourite))
 	end
-	c.locomotor.runspeed = s.speed
+	c.playerspeedmult:SetSpeedMult("civi_crystals", s.speed / TUNING.WILSON_RUN_SPEED)
 	c.combat.externaldamagemultipliers:SetModifier(inst, s.attack, "civi")
 	c.sanity.night_drain_mult = paused and 1 or s.drain
 	c.sanity.neg_aura_modifiers:SetModifier(inst, paused and 1 or s.drain, "civi")
