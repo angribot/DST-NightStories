@@ -91,7 +91,7 @@ local function refresh(inst, paused)
 		c.foodaffinity:AddPrefabAffinity(unpack(s.favourite))
 	end
 	c.locomotor.runspeed = s.speed
-	c.combat.damagemultiplier = s.attack
+	c.combat.externaldamagemultipliers:SetModifier(inst, s.attack, "civi")
 	c.sanity.night_drain_mult = paused and 1 or s.drain
 	c.sanity.neg_aura_modifiers:SetModifier(inst, paused and 1 or s.drain, "civi")
 	inst.buff_duration_mult = s.duration
