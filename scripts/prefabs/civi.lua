@@ -302,7 +302,8 @@ local function master_postinit(inst)
 				end
 			end
 		end
-		refresh(inst, data.is_ghost)
+		-- Vanilla prefabs/player_common_extensions.lua:OnMakePlayerGhost (765779): sets revival health before ms_becameghost even on load.
+		refresh(inst, false)
 	end
 	inst:ListenForEvent("ms_becameghost", function()
 		refresh(inst, true)
