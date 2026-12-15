@@ -12,6 +12,7 @@ local assets = {
 
 local prefabs = {
 	"nightmarefuel",
+	"horrorfuel",
 }
 
 local start_inv = {}
@@ -187,10 +188,10 @@ local function on_death(inst, data)
 	if inst:HasTag("playerghost") then
 		return
 	end
+	local deathprefab = TheWorld._atriumgate_repaired and "horrorfuel" or "nightmarefuel"
 	if inst.death_task == nil then
 		inst.death_task = inst:DoTaskInTime(2, function(inst)
-			SpawnPrefab("nightmarefuel").Transform:SetPosition(inst:GetPosition():Get())
-			inst.death_task:Cancel()
+			SpawnPrefab(deathprefab).Transform:SetPosition(inst:GetPosition():Get())
 			inst.death_task = nil
 		end)
 	end
