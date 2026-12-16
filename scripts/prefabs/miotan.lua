@@ -11,6 +11,7 @@ local assets = {
 local prefabs = {
 	"horrorfuel",
 	"nightmarefuel",
+	"shadowheart",
 	"pandorachest_reset",
 	"statue_transition",
 }
@@ -179,7 +180,16 @@ local function recharge_king_cane(inst, staff)
 		return false
 	end
 
-	-- Pure Horror covers only what Nightmare Fuel cannot.
+	if inst:HasNightmareHeart() then
+		local spent = math.min(inst:GetNightmare(), math.ceil(remaining))
+		if spent == 0 then
+			return false
+		end
+		inst:ChangeNightmare(-spent)
+		rechargeable:SetPercent(spent >= remaining and 1 or rechargeable:GetPercent() + spent / rechargeable:GetRechargeTime())
+		return true
+	end
+
 	local units_needed = math.ceil(remaining / KING_CANE_SECONDS_PER_FUEL)
 	local nightmare_owned = count_fuel(inst, "nightmarefuel")
 	local horror_spent = math.max(0, math.min(count_fuel(inst, "horrorfuel"), math.ceil((units_needed - nightmare_owned) / FUELMULT.horrorfuel)))
@@ -249,16 +259,32 @@ local function auto_refuel(inst)
 end
 
 local function on_boost(inst)
-	inst.components.playerspeedmult:SetSpeedMult("miotan_boost", TUNING.MIOTAN_RUN_SPEED / TUNING.WILSON_RUN_SPEED)
-	inst.components.temperature.mintemp = TUNING.MIOTAN_BOOST_MINTEMP
+	if not inst._dry_task then
+		inst:AddTag("mio_boosted_task")
+		inst._dry_task = inst:DoPeriodicTask(0, dry_equipment)
+	end
+	local heart = inst:HasNightmareHeart()
+	local speed = heart and TUNING.MIOTAN_HEART_RUN_SPEED or TUNING.MIOTAN_RUN_SPEED
+	inst.components.playerspeedmult:SetSpeedMult("miotan_boost", speed / TUNING.WILSON_RUN_SPEED)
+	local temperature = inst.components.temperature
+	temperature.mintemp = TUNING.MIOTAN_BOOST_MINTEMP
+	temperature.maxtemp = heart and TUNING.MIOTAN_HEART_MAXTEMP or TUNING.MAX_ENTITY_TEMP
+	local current = temperature:GetCurrent()
+	if current < temperature.mintemp or current > temperature.maxtemp then
+		temperature:SetTemperature(current)
+	end
 	if inst.components.eater then
 		inst.components.eater:SetAbsorptionModifiers(TUNING.MIOTAN_BOOST_ABSORPTION, TUNING.MIOTAN_BOOST_ABSORPTION, TUNING.MIOTAN_BOOST_ABSORPTION)
 	end
 end
 
 local function end_boost(inst)
+	inst:RemoveTag("mio_boosted_task")
+	inst._dry_task:Cancel()
+	inst._dry_task = nil
 	inst.components.playerspeedmult:RemoveSpeedMult("miotan_boost")
-	inst.components.temperature.mintemp = -20
+	inst.components.temperature.mintemp = TUNING.MIN_ENTITY_TEMP
+	inst.components.temperature.maxtemp = TUNING.MAX_ENTITY_TEMP
 	if inst.components.eater then
 		inst.components.eater:SetAbsorptionModifiers(1, 1, 1)
 	end
@@ -282,100 +308,125 @@ local function get_equippable_dapperness(owner, equippable)
 	return dapperness
 end
 
-local function has_queen_torch_equipped(inst)
-	local inventory = inst.components.inventory
-	local item = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
-	return item ~= nil and item.prefab == "queen_torch"
+local function get_nightmare(inst)
+	return inst.player_classified and inst.player_classified.nightmare:value() or 0
 end
 
-local function on_update(inst, dt)
-	if not has_queen_torch_equipped(inst) then
-		inst.boost_time = inst.boost_time - dt
+local function has_nightmare_heart(inst)
+	return inst.player_classified ~= nil and inst.player_classified.nightmareheart:value()
+end
+
+local function is_under_queen_torch(inst)
+	return inst.player_classified ~= nil and inst.player_classified.underqueentorch:value()
+end
+
+local function is_alive(inst)
+	return not inst:HasTag("playerghost") and not inst.components.health:IsDead()
+end
+
+local function is_nightmare_boosted(inst)
+	return is_alive(inst) and (inst:GetNightmare() > 0 or FindClosestQueenTorch(inst) ~= nil)
+end
+
+local function push_nightmare_dirty(inst)
+	local data = inst._nightmaredirty
+	inst._nightmaredirty = nil
+	inst:PushEvent("nightmaredirty", data)
+end
+
+local function update_nightmare_hud(inst, pulse)
+	if pulse then
+		local flag = inst.player_classified.nightmarepulse
+		local direction = pulse > 0 and 1 or 2
+		flag:set_local(direction)
+		flag:set(direction)
 	end
-	if inst.boost_time <= 0 then
-		inst.boost_time = 0
-		if inst.boosted_task then
-			inst.boosted_task:Cancel()
-			inst.boosted_task = nil
+	if not TheNet:IsDedicated() then
+		if not inst._nightmaredirty then
+			inst._nightmaredirty = {}
+			inst:DoStaticTaskInTime(0, push_nightmare_dirty)
 		end
+		inst._nightmaredirty.pulse = pulse or inst._nightmaredirty.pulse
+	end
+end
+
+local function set_nightmare(inst, value, covered, heart, active)
+	local old = inst:GetNightmare()
+	local tier_changed = heart ~= nil and heart ~= inst:HasNightmareHeart()
+	local classified = inst.player_classified
+	if tier_changed then
+		classified.nightmareheart:set(heart)
+	end
+	local capacity = inst:HasNightmareHeart() and TUNING.MIOTAN_HEART_CAPACITY or TUNING.MIOTAN_NIGHTMARE_CAPACITY
+	local alive = is_alive(inst)
+	value = alive and math.clamp(value, 0, capacity) or 0
+	covered = alive and covered
+	local boosted = value > 0 or covered
+	if old == value and inst:IsUnderQueenTorch() == covered and not tier_changed then
+		return boosted
+	end
+	classified.nightmare:set(value)
+	classified.underqueentorch:set(covered)
+	if boosted and (not inst._dry_task or tier_changed) then
+		on_boost(inst)
+	elseif not boosted and inst._dry_task then
 		end_boost(inst)
-		if inst._dry_task then
-			inst._dry_task:Cancel()
-			inst._dry_task = nil
-		end
-		if inst:HasTag("mio_boosted_task") then
-			inst:RemoveTag("mio_boosted_task")
-		end
-	else
-		--boosteffect(inst)
-		auto_refuel(inst)
-		if inst._dry_task == nil then
-			inst._dry_task = inst:DoPeriodicTask(0, function(inst)
-				dry_equipment(inst)
-			end)
-		end
-		if not inst:HasTag("mio_boosted_task") then
-			inst:AddTag("mio_boosted_task")
-		end
 	end
+	local pulse = active and value ~= old and (value > old and 1 or -1) or nil
+	update_nightmare_hud(inst, pulse)
+	return boosted
+end
+
+local function acquire_nightmare_heart(inst)
+	if inst:HasNightmareHeart() or not is_alive(inst) then
+		return false
+	end
+	set_nightmare(inst, TUNING.MIOTAN_HEART_CAPACITY, FindClosestQueenTorch(inst) ~= nil, true, true)
+	return true
+end
+
+local function change_nightmare(inst, delta)
+	set_nightmare(inst, inst:GetNightmare() + delta, FindClosestQueenTorch(inst) ~= nil, nil, true)
+end
+
+local function refresh_coverage(inst)
+	set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil)
 end
 
 local function on_long_update(inst, dt)
-	if not has_queen_torch_equipped(inst) then
-		inst.boost_time = math.max(0, inst.boost_time - dt)
-	end
+	local covered = FindClosestQueenTorch(inst) ~= nil
+	return set_nightmare(inst, inst:GetNightmare() - (covered and 0 or math.floor(dt)), covered)
 end
 
-local function start_boost(inst, duration)
-	inst.boost_time = duration
-	if inst.boosted_task == nil then
-		inst.boosted_task = inst:DoPeriodicTask(1, on_update, nil, 1)
-		inst:DoTaskInTime(0, function(inst)
-			on_update(inst, 0)
-		end) -- Prevent autorefuel function consumes nightmarefuels before actually "eated"
-		on_boost(inst)
+local function on_update(inst)
+	if on_long_update(inst, 1) then
+		auto_refuel(inst)
 	end
-end
-
-local function refresh_queen_torch_boost(inst)
-	if inst.boost_time <= 0 and not inst:HasTag("playerghost") and not inst.components.health:IsDead() and has_queen_torch_equipped(inst) then
-		start_boost(inst, 3 * FRAMES)
-	end
-end
-
-local function on_equip(inst, data)
-	if data and data.eslot == EQUIPSLOTS.HANDS then
-		refresh_queen_torch_boost(inst)
-	end
-end
-
-local function on_load(inst, data)
-	if data and data.boost_time then
-		start_boost(inst, data.boost_time)
-	end
-	refresh_queen_torch_boost(inst)
-	set_sanity_dapperness(inst)
 end
 
 local function on_save(inst, data)
-	data.boost_time = inst.boost_time > 0 and inst.boost_time or nil
+	data.nightmareheart = inst:HasNightmareHeart() or nil
+	data.nightmare = inst:GetNightmare()
 end
 
-local function on_becameghost(inst)
-	if inst.boosted_task then
-		inst.boost_time = 0
-		on_update(inst, 0)
+local function on_load(inst, data)
+	set_nightmare(inst, data and data.nightmare or 0, FindClosestQueenTorch(inst) ~= nil, data ~= nil and data.nightmareheart == true)
+	set_sanity_dapperness(inst)
+end
+
+local function on_death(inst, data)
+	-- Vanilla components/health.lua:Health:OnLoad (765779): restoring zero health can trigger death from SetVal
+	if data and data.cause == "file_load" then
+		return
 	end
+	set_nightmare(inst, 0, false)
+	SpawnPrefab(inst:HasNightmareHeart() and "horrorfuel" or "nightmarefuel").Transform:SetPosition(inst.Transform:GetWorldPosition())
 end
 
-local function on_death(inst)
-	local deathprefab = inst.boost_time > 0 and TheWorld._atriumgate_repaired and "horrorfuel" or "nightmarefuel"
-	if inst.death_task == nil then
-		inst.death_task = inst:DoTaskInTime(2, function(inst)
-			SpawnPrefab(deathprefab).Transform:SetPosition(inst:GetPosition():Get())
-			inst.death_task:Cancel()
-			inst.death_task = nil
-		end)
+local function on_reroll(inst)
+	if inst:HasNightmareHeart() then
+		set_nightmare(inst, 0, false, false)
+		SpawnPrefab("shadowheart").Transform:SetPosition(inst.Transform:GetWorldPosition())
 	end
 end
 
@@ -391,6 +442,9 @@ local common_postinit = function(inst)
 	-- Minimap icon
 	inst.MiniMapEntity:SetIcon("miotan.tex")
 
+	inst.IsUnderQueenTorch = is_under_queen_torch
+	inst.GetNightmare = get_nightmare
+	inst.HasNightmareHeart = has_nightmare_heart
 	inst.CanShadowpoof = can_shadowpoof
 	inst.GetExtraBlinkUses = get_extra_blink_uses
 end
@@ -401,8 +455,9 @@ local master_postinit = function(inst)
 
 	inst.talker_path_override = "nightstories/characters/"
 
-	inst.boost_time = 0
-	inst.boosted_task = nil
+	inst.IsNightmareBoosted = is_nightmare_boosted
+	inst.AcquireNightmareHeart = acquire_nightmare_heart
+	inst.ChangeNightmare = change_nightmare
 
 	inst:AddComponent("reader")
 	inst.components.reader:SetOnReadFn(on_read_fn)
@@ -430,16 +485,18 @@ local master_postinit = function(inst)
 		inst.components.eater.spoiled_health = TUNING.MIOTAN_SPOILED_HEALTH_RATE
 	end
 
-	inst:ListenForEvent("equip", on_equip)
-	inst:ListenForEvent("ms_becameghost", on_becameghost)
+	inst:DoPeriodicTask(1, on_update)
+	inst:DoTaskInTime(0, refresh_coverage)
+	inst:ListenForEvent("equip", refresh_coverage)
+	inst:ListenForEvent("unequip", refresh_coverage)
+	inst:ListenForEvent("death", on_death)
+	inst:ListenForEvent("ms_becameghost", refresh_coverage)
+	inst:ListenForEvent("ms_respawnedfromghost", refresh_coverage)
+	inst:ListenForEvent("ms_playerreroll", on_reroll)
 	inst.OnLongUpdate = on_long_update
 	inst.OnSave = on_save
 	inst.OnLoad = on_load
-
 	inst.skeleton_prefab = nil
-	inst:ListenForEvent("death", on_death)
-
-	inst.StartBoost = start_boost
 	inst.PayShadowpoof = pay_shadowpoof
 end
 
