@@ -90,6 +90,16 @@ AddPrefabPostInit("king_cane", function(inst)
 	inst.MioPurify = MioPurify
 	inst.MioCorrupt = MioCorrupt
 
+	local rechargeable = inst.components.rechargeable
+	local ondischarged = rechargeable.ondischargedfn
+	rechargeable:SetOnDischargedFn(function(inst)
+		ondischarged(inst)
+		local owner = inst.components.inventoryitem.owner
+		if inst.components.corruption:IsCorrupted() and owner and owner.OnKingCaneDischarged then
+			owner:OnKingCaneDischarged(inst)
+		end
+	end)
+
 	local corruption = inst.components.corruption
 	corruption:SetOnCorruptedFn(WrapCorruptionFn(corruption.oncorruptedfn, true))
 	corruption:SetOnUncorruptedFn(WrapCorruptionFn(corruption.onuncorruptedfn, false))

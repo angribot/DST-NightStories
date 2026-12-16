@@ -210,6 +210,31 @@ local function recharge_king_cane(inst, staff)
 	return true
 end
 
+local function play_refuel_fx(inst)
+	SpawnPrefab("pandorachest_reset").entity:SetParent(inst.entity)
+end
+
+local function try_recharge_king_cane(staff, inst)
+	local inventory = inst.components.inventory
+	if
+		inst:IsValid()
+		and staff.components.inventoryitem.owner == inst
+		and (inventory:GetEquippedItem(EQUIPSLOTS.HANDS) == staff or inventory:GetActiveItem() == staff)
+		and inst:IsNightmareBoosted()
+		and recharge_king_cane(inst, staff)
+	then
+		play_refuel_fx(inst)
+	end
+end
+
+local function on_king_cane_discharged(inst, staff)
+	-- Too Strong Fixed main/modules/blink_map.lua:BlinkKingCaneOnMap (cd79101): scales the cooldown after discharge.
+	-- Vanilla scheduler.lua:Scheduler:OnTick (765779): tasks due on the same tick run in pairs order, so a second task could precede passive drain.
+	if inst._maintenance_task:NextTime() ~= GetTimeForTick(GetTick() + 1) then
+		staff:DoTaskInTime(0, try_recharge_king_cane, inst)
+	end
+end
+
 local function auto_refuel(inst)
 	local inventory = inst.components.inventory
 	local staff = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
@@ -260,7 +285,7 @@ local function auto_refuel(inst)
 	end
 
 	if is_fx_true then
-		SpawnPrefab("pandorachest_reset").entity:SetParent(inst.entity)
+		play_refuel_fx(inst)
 	end
 end
 
@@ -465,6 +490,7 @@ local master_postinit = function(inst)
 	inst.IsNightmareBoosted = refresh_coverage
 	inst.AcquireNightmareHeart = acquire_nightmare_heart
 	inst.ChangeNightmare = change_nightmare
+	inst.OnKingCaneDischarged = on_king_cane_discharged
 
 	inst:AddComponent("reader")
 	inst.components.reader:SetOnReadFn(on_read_fn)
@@ -492,7 +518,7 @@ local master_postinit = function(inst)
 		inst.components.eater.spoiled_health = TUNING.MIOTAN_SPOILED_HEALTH_RATE
 	end
 
-	inst:DoPeriodicTask(1, on_update)
+	inst._maintenance_task = inst:DoPeriodicTask(1, on_update)
 	inst:DoPeriodicTask(TUNING.MIOTAN_TORCH_CHECK_PERIOD, refresh_coverage)
 	inst:DoTaskInTime(0, reset_coverage)
 	inst:ListenForEvent("equip", refresh_coverage)
