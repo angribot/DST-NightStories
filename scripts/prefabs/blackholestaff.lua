@@ -6,6 +6,7 @@ local prefabs = {
 
 	blackhole = {
 		"shadow_puff",
+		"blackholestaff_fx",
 	},
 }
 
@@ -97,9 +98,52 @@ end
 -- end
 
 ---------COMMON FUNCTIONS---------
+-- Vanilla prefabs/staff_lunarplant.lua:SetFxOwner (765779): copied, local there; the fx draws the held and floating staff over an empty swap symbol
+local function SetFxOwner(inst, owner)
+	if inst._fxowner ~= nil and inst._fxowner.components.colouradder ~= nil then
+		inst._fxowner.components.colouradder:DetachChild(inst.fx)
+	end
+	inst._fxowner = owner
+	if owner ~= nil then
+		inst.fx.entity:SetParent(owner.entity)
+		inst.fx.Follower:FollowSymbol(owner.GUID, "swap_object", nil, nil, nil, true)
+		inst.fx.components.highlightchild:SetOwner(owner)
+		if owner.components.colouradder ~= nil then
+			owner.components.colouradder:AttachChild(inst.fx)
+		end
+	else
+		inst.fx.entity:SetParent(inst.entity)
+		inst.fx.Follower:FollowSymbol(inst.GUID, "swap_spear", nil, nil, nil, true)
+		inst.fx.components.highlightchild:SetOwner(inst)
+	end
+end
+
+local function PushIdleLoop(inst)
+	inst.AnimState:PushAnimation("idle")
+end
+
+-- Vanilla components/floater.lua:Floater:SwitchToDefaultAnim (765779): plays the idle anim once after floating
+local function OnStopFloating(inst)
+	inst.fx.AnimState:SetFrame(0)
+	inst:DoTaskInTime(0, PushIdleLoop)
+end
+
+local function onequip(inst, owner)
+	owner.AnimState:OverrideSymbol("swap_object", "blackholestaff", "swap_blackholestaff")
+	owner.AnimState:Show("ARM_carry")
+	owner.AnimState:Hide("ARM_normal")
+	SetFxOwner(inst, owner)
+end
+
 local function onunequip(inst, owner)
 	owner.AnimState:Hide("ARM_carry")
 	owner.AnimState:Show("ARM_normal")
+	SetFxOwner(inst, nil)
+end
+
+local function SetupFxAnim(inst)
+	inst.AnimState:SetSymbolBloom("blackhole")
+	inst.AnimState:SetSymbolLightOverride("blackhole", 0.5)
 end
 
 local function onunequip_skinned(inst, owner)
@@ -121,16 +165,15 @@ local function blackhole()
 
 	MakeInventoryPhysics(inst)
 
-	inst.AnimState:SetBank("staffs")
+	inst.AnimState:SetBank("blackholestaff")
 	inst.AnimState:SetBuild("blackholestaff")
-	--inst.AnimState:OverrideSymbol("grass", "swap_nightcane", "grass")
-	inst.AnimState:PlayAnimation("blackholestaff")
-	-- inst.AnimState:SetManualBB(15, -75, 100, 225)
+	inst.AnimState:PlayAnimation("idle", true)
+	SetupFxAnim(inst)
 
 	inst:AddTag("nopunch")
 	inst:AddTag("allow_action_on_impassable")
 
-	local swap_data = { sym_build = "blackholestaff", sym_name = "swap_blackholestaff", bank = "staffs", anim = "blackholestaff" }
+	local swap_data = { sym_build = "blackholestaff", sym_name = "swap_blackholestaff" }
 	MakeInventoryFloatable(inst, "med", 0.1, { 0.9, 0.4, 0.9 }, true, -13, swap_data)
 
 	-- inst.drawatlasoverride = "images/inventoryimages/blackholestaff.xml"
@@ -140,6 +183,13 @@ local function blackhole()
 	if not TheWorld.ismastersim then
 		return inst
 	end
+
+	local frame = math.random(inst.AnimState:GetCurrentAnimationNumFrames()) - 1
+	inst.AnimState:SetFrame(frame)
+	inst.fx = SpawnPrefab("blackholestaff_fx")
+	inst.fx.AnimState:SetFrame(frame)
+	SetFxOwner(inst, nil)
+	inst:ListenForEvent("floater_stopfloating", OnStopFloating)
 
 	inst:AddComponent("finiteuses")
 	inst.components.finiteuses:SetOnFinished(function(inst)
@@ -156,11 +206,7 @@ local function blackhole()
 	inst:AddComponent("tradable")
 
 	inst:AddComponent("equippable")
-	inst.components.equippable:SetOnEquip(function(inst, owner)
-		owner.AnimState:OverrideSymbol("swap_object", "blackholestaff", "swap_blackholestaff")
-		owner.AnimState:Show("ARM_carry")
-		owner.AnimState:Hide("ARM_normal")
-	end)
+	inst.components.equippable:SetOnEquip(onequip)
 
 	inst.components.equippable:SetOnUnequip(onunequip)
 
@@ -183,6 +229,35 @@ local function blackhole()
 	return inst
 end
 
+local function fx()
+	local inst = CreateEntity()
+
+	inst.entity:AddTransform()
+	inst.entity:AddAnimState()
+	inst.entity:AddFollower()
+	inst.entity:AddNetwork()
+
+	inst:AddTag("FX")
+
+	inst.AnimState:SetBank("blackholestaff")
+	inst.AnimState:SetBuild("blackholestaff")
+	inst.AnimState:PlayAnimation("swap_loop", true)
+	SetupFxAnim(inst)
+
+	inst:AddComponent("highlightchild")
+
+	inst.entity:SetPristine()
+	if not TheWorld.ismastersim then
+		return inst
+	end
+
+	inst:AddComponent("colouradder")
+
+	inst.persists = false
+
+	return inst
+end
+
 -- return Prefab("blackholestaff", blackhole, assets, prefabs.blackhole),
 --	 Prefab("nightmarestaff", nightmare, assets, prefabs.nightmare)
-return Prefab("blackholestaff", blackhole, assets, prefabs.blackhole)
+return Prefab("blackholestaff", blackhole, assets, prefabs.blackhole), Prefab("blackholestaff_fx", fx, assets)
