@@ -6,12 +6,15 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.0"
+version = "1.99.1"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- 澪可以从打开的容器里净化、腐化国王魔杖和吞噬附身暗影心房
+
+最近更新：
 - 澪吞噬附身暗影心房可获得梦魇之心
 - 澪的加速改为消耗储存的梦魇值
 - 澪可以净化和腐化国王魔杖
@@ -20,6 +23,9 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
+- Mio can purify and corrupt the King's Staff and devour a Possessed Shadow Atrium from open containers
+
+Recent Changes:
 - Mio gains the Nightmare Heart by devouring a Possessed Shadow Atrium
 - Mio's boost runs on stored Nightmare
 - Mio can purify and corrupt the King's Staff
