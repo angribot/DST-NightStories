@@ -17,10 +17,15 @@ function Eater:PrefersToEat(food)
 	return prefers_to_eat(self, food)
 end
 
+local FUEL_PREFAB_MULT = {
+	["nightmarefuel"] = 1,
+	["horrorfuel"] = 2,
+}
+
 local SCALE = 0.4
 local function oneaten(food, eater)
-	if eater.prefab == "miotan" and eater.StartBoost then
-		eater:StartBoost(food.components.fuel.fuelvalue)
+	if eater.prefab == "miotan" then
+		eater:ChangeNightmare(TUNING.MIOTAN_NIGHTMARE_PER_FUEL * FUEL_PREFAB_MULT[food.prefab])
 		local fx = SpawnPrefab("statue_transition")
 		if fx then
 			fx.entity:SetParent(eater.entity)
@@ -29,11 +34,6 @@ local function oneaten(food, eater)
 		eater.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
 	end
 end
-
-local FUEL_PREFAB_MULT = {
-	["nightmarefuel"] = 1,
-	["horrorfuel"] = 2,
-}
 
 for prefab, mult in pairs(FUEL_PREFAB_MULT) do
 	AddPrefabPostInit(prefab, function(inst)
