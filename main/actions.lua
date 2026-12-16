@@ -14,6 +14,9 @@ NS_ACTIONS = {
 	LUNARSHADOWCHARGE = Action({ mount_valid = true }),
 	LUNARSHADOWSTATE = Action({ priority = 1, mount_valie = true, rmb = true }),
 	MIOFUEL = Action({ priority = 3, mount_valid = true }),
+	MIOCORRUPT = Action({ priority = 1, rmb = true, mount_valid = true }),
+	MIOPURIFY = Action({ priority = 1, rmb = true, mount_valid = true }),
+	MIODEVOUR = Action({ mount_valid = true }),
 	MIOEATFUEL = Action({ priority = 4, mount_valid = true }),
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
@@ -23,6 +26,9 @@ NS_ACTIONS = {
 
 NS_ACTIONS.GEMTRADE.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.MIOFUEL.str = STRINGS.ACTIONS.ADDFUEL
+NS_ACTIONS.MIOCORRUPT.str = STRINGS.ACTIONS.CORRUPTNIGHTMARE
+NS_ACTIONS.MIOPURIFY.str = STRINGS.ACTIONS.MIOPURIFY
+NS_ACTIONS.MIODEVOUR.str = STRINGS.ACTIONS.MIODEVOUR
 NS_ACTIONS.MIOEATFUEL.str = STRINGS.ACTIONS.EAT
 NS_ACTIONS.MUTATETOTEM.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.TOGGLETOTEM.str = STRINGS.ACTIONS.TOGGLETOTEM
@@ -185,6 +191,65 @@ NS_ACTIONS.MIOEATFUEL.fn = function(act)
 		end
 	end
 end
+
+local function can_devour(item, doer)
+	return item.prefab == "shadowheart_infused"
+		and doer.prefab == "miotan"
+		and not doer:HasNightmareHeart()
+		and item.replica.inventoryitem:IsGrandOwner(doer)
+		and doer.replica.inventory:GetActiveItem() ~= item
+end
+
+NS_ACTIONS.MIODEVOUR.fn = function(act)
+	local doer = act.doer
+	if not doer.components.inventory:CanAccessItem(act.invobject) or not can_devour(act.invobject, doer) or not doer:AcquireNightmareHeart() then
+		return false
+	end
+	act.invobject:Remove()
+	local fx = SpawnPrefab("statue_transition")
+	fx.entity:SetParent(doer.entity)
+	doer.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
+	return true
+end
+
+local function get_staff_action(item, doer, staff)
+	if doer.prefab ~= "miotan" or staff.prefab ~= "king_cane" or not item.replica.inventoryitem:IsGrandOwner(doer) then
+		return
+	end
+	local inventoryitem = staff.replica.inventoryitem
+	if not inventoryitem:IsGrandOwner(doer) and (inventoryitem:IsHeld() or staff:HasTag("INLIMBO") or doer.replica.rider:IsRiding()) then
+		return
+	end
+	if item.prefab == "purebrilliance" and staff:CanMioPurify() then
+		return NS_ACTIONS.MIOPURIFY
+	elseif item.prefab == "horrorfuel" and staff:CanMioCorrupt() then
+		return NS_ACTIONS.MIOCORRUPT
+	end
+end
+
+local function use_staff_material(act)
+	local doer, item, staff = act.doer, act.invobject, act.target
+	local inventory = doer.components.inventory
+	if not inventory:CanAccessItem(item) or get_staff_action(item, doer, staff) ~= act.action then
+		return false
+	end
+	if staff.replica.inventoryitem:IsHeld() then
+		if not inventory:CanAccessItem(staff) then
+			return false
+		end
+	elseif not ACTIONS.GIVE.rangecheckfn(doer, staff) then
+		return false
+	end
+	local apply = act.action == NS_ACTIONS.MIOPURIFY and staff.MioPurify or staff.MioCorrupt
+	if not apply(staff, doer) then
+		return false
+	end
+	item.components.stackable:Get():Remove()
+	return true
+end
+
+NS_ACTIONS.MIOPURIFY.fn = use_staff_material
+NS_ACTIONS.MIOCORRUPT.fn = use_staff_material
 
 -- [[ Totem: Mutate ]] --
 
@@ -375,6 +440,12 @@ AddComponentAction("USEITEM", "fuel", function(inst, doer, target, actions, righ
 	end
 end)
 
+AddComponentAction("INVENTORY", "inventoryitem", function(inst, doer, actions)
+	if can_devour(inst, doer) then
+		table.insert(actions, NS_ACTIONS.MIODEVOUR)
+	end
+end)
+
 AddComponentAction("INVENTORY", "nightfuel", function(inst, doer, actions, right)
 	if
 		doer.replica.inventory
@@ -405,7 +476,10 @@ AddComponentAction("INVENTORY", "fuelpocketwatch", function(inst, doer, actions)
 end)
 
 AddComponentAction("USEITEM", "inventoryitem", function(inst, doer, target, actions, right)
-	if
+	local staff_action = right and get_staff_action(inst, doer, target)
+	if staff_action then
+		table.insert(actions, staff_action)
+	elseif
 		right
 		and target.prefab == "nightpack"
 		and not target:HasTag("nightpack_blighted")
@@ -530,6 +604,9 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 	AddStategraphState(sg, lunarshadow_state)
 
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOFUEL, "doshortaction"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOCORRUPT, "dolongaction"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOPURIFY, "dolongaction"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIODEVOUR, "eat"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOEATFUEL, "quickeat"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.GEMTRADE, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.FUELPOCKETWATCH, "pocketwatch_warpback_pre"))

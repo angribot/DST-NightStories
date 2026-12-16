@@ -36,6 +36,16 @@ msgctxt "STRINGS.ACTIONS.LUNARSHADOWSTATE"
 msgid "Switch State"
 msgstr ""
 
+#. STRINGS.ACTIONS.MIODEVOUR
+msgctxt "STRINGS.ACTIONS.MIODEVOUR"
+msgid "Devour"
+msgstr ""
+
+#. STRINGS.ACTIONS.MIOPURIFY
+msgctxt "STRINGS.ACTIONS.MIOPURIFY"
+msgid "Purify"
+msgstr ""
+
 #. STRINGS.ACTIONS.TOGGLETOTEM.OFF
 msgctxt "STRINGS.ACTIONS.TOGGLETOTEM.OFF"
 msgid "Deactivate"
