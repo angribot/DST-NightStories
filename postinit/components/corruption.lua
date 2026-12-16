@@ -47,6 +47,26 @@ function Corruption:DoDelta(delta)
 	return DoDelta(self, delta)
 end
 
+-- Vanilla components/corruption.lua:Corruption:OnTargetCorruptable (765779): sends another stun even when a different caster already controls the boss.
+local OnTargetCorruptable = Corruption.OnTargetCorruptable
+function Corruption:OnTargetCorruptable(target, doer)
+	if NS_ACTIONS.MIOBOSSCORRUPT.IsControlling(target) then
+		doer:ClearBufferedAction()
+		return
+	end
+	return OnTargetCorruptable(self, target, doer)
+end
+
+-- Vanilla components/corruption.lua:Corruption:OnUntargetCorruptable (765779): interrupts the saved target even if the original stun ended.
+local OnUntargetCorruptable = Corruption.OnUntargetCorruptable
+function Corruption:OnUntargetCorruptable(target, doer)
+	if self.corruptiontarget and (not target or target == self.corruptiontarget) and NS_ACTIONS.MIOBOSSCORRUPT.IsControlling(self.corruptiontarget) then
+		self.corruptiontarget = nil
+		return
+	end
+	return OnUntargetCorruptable(self, target, doer)
+end
+
 local CorruptEnt = Corruption.CorruptEnt
 function Corruption:CorruptEnt(target, doer, ...)
 	if target ~= nil and target.prefab == "nightpack" then
@@ -58,6 +78,10 @@ function Corruption:CorruptEnt(target, doer, ...)
 		end
 		self.inst.components.rechargeable:Discharge(TUNING.KING_CANE_CORRUPT_CHESSPIECE_COOLDOWN)
 		return true
+	end
+	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (765779): resolves the proxy again at execution, after OnTargetCorruptable.
+	if NS_ACTIONS.MIOBOSSCORRUPT.IsControlling(target) then
+		return false
 	end
 	return CorruptEnt(self, target, doer, ...)
 end

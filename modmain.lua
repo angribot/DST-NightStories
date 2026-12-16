@@ -17,7 +17,6 @@ local main = {
 	"strings",
 	-- medium priority
 	"actions",
-	"bosscorruption",
 	"crystals",
 	"clothing",
 	"containerwidgets",
@@ -81,7 +80,7 @@ local postinit = {
 	"prefabs/voidcloth_boomerang",
 	"prefabs/world",
 	"screens/playerhud",
-	"stategraphs/SGwilson",
+	"stategraphs/SGstalker",
 	-- widgets
 	"widgets/invslot",
 	"widgets/itemtile",
