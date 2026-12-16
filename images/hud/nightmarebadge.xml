@@ -1,0 +1,14 @@
+<Atlas>
+    <Texture filename="nightmarebadge.tex"/>
+    <Elements>
+        <Element name="nightmare_back_empty.tex" u1="0.0166015625" u2="0.3271484375" v1="0.6728515625" v2="0.9833984375"/>
+        <Element name="nightmare_fuel_empty.tex" u1="0.3447265625" u2="0.6552734375" v1="0.6728515625" v2="0.9833984375"/>
+        <Element name="nightmare_horror_empty.tex" u1="0.6728515625" u2="0.9833984375" v1="0.6728515625" v2="0.9833984375"/>
+        <Element name="nightmare_back_active.tex" u1="0.0166015625" u2="0.3271484375" v1="0.3447265625" v2="0.6552734375"/>
+        <Element name="nightmare_fuel_active.tex" u1="0.3447265625" u2="0.6552734375" v1="0.3447265625" v2="0.6552734375"/>
+        <Element name="nightmare_horror_active.tex" u1="0.6728515625" u2="0.9833984375" v1="0.3447265625" v2="0.6552734375"/>
+        <Element name="nightmare_back_torch.tex" u1="0.0166015625" u2="0.3271484375" v1="0.0166015625" v2="0.3271484375"/>
+        <Element name="nightmare_fuel_torch.tex" u1="0.3447265625" u2="0.6552734375" v1="0.0166015625" v2="0.3271484375"/>
+        <Element name="nightmare_horror_torch.tex" u1="0.6728515625" u2="0.9833984375" v1="0.0166015625" v2="0.3271484375"/>
+    </Elements>
+</Atlas>

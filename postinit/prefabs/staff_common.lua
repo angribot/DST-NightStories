@@ -12,12 +12,17 @@ stafffns.orange = function(inst, ...)
 	blinkstaff.onblinkfn = function(staff, pos, caster)
 		-- Vanilla prefabs/staff_common.lua:onblink (762172): uses caster only for the sanity cost
 		if caster ~= nil then
-			if caster.CanShadowpoof ~= nil and caster:CanShadowpoof(staff) then
+			-- Vanilla actions.lua:ACTIONS_MAP_REMAP (765779): caps distancecount at 20, exactly the uses from zero to full corruption
+			-- Too Strong Fixed main/modules/blink_map.lua:BlinkKingCaneOnMap (cd79101): repeats onblinkfn for each uncorrupted use but calls Blink once
+			if staff.prefab == "king_cane" then
+				local boosted = staff:AbsorbCorruption(caster)
+				if boosted then
+					caster = nil
+				end
+			elseif caster.CanShadowpoof ~= nil and caster:CanShadowpoof(staff) then
 				if caster:PayShadowpoof(staff) then
 					return
 				end
-				caster = nil
-			elseif staff.prefab == "king_cane" and caster:HasTag("mio_boosted_task") then
 				caster = nil
 			end
 		end

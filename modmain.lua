@@ -80,6 +80,7 @@ local postinit = {
 	"prefabs/voidcloth_boomerang",
 	"prefabs/world",
 	"screens/playerhud",
+	"stategraphs/SGstalker",
 	-- widgets
 	"widgets/invslot",
 	"widgets/itemtile",

@@ -44,6 +44,16 @@ msgctxt "STRINGS.ACTIONS.LUNARSHADOWSTATE"
 msgid "Switch State"
 msgstr "改变形态"
 
+#. STRINGS.ACTIONS.MIODEVOUR
+msgctxt "STRINGS.ACTIONS.MIODEVOUR"
+msgid "Devour"
+msgstr "吞噬"
+
+#. STRINGS.ACTIONS.MIOPURIFY
+msgctxt "STRINGS.ACTIONS.MIOPURIFY"
+msgid "Purify"
+msgstr "净化"
+
 #. STRINGS.ACTIONS.TOGGLETOTEM.OFF
 msgctxt "STRINGS.ACTIONS.TOGGLETOTEM.OFF"
 msgid "Deactivate"

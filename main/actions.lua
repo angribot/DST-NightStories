@@ -14,18 +14,26 @@ NS_ACTIONS = {
 	LUNARSHADOWCHARGE = Action({ mount_valid = true }),
 	LUNARSHADOWSTATE = Action({ priority = 1, mount_valie = true, rmb = true }),
 	MIOFUEL = Action({ priority = 3, mount_valid = true }),
+	MIOCORRUPT = Action({ priority = 1, rmb = true, mount_valid = true }),
+	MIOPURIFY = Action({ priority = 1, rmb = true, mount_valid = true }),
+	MIODEVOUR = Action({ mount_valid = true }),
 	MIOEATFUEL = Action({ priority = 4, mount_valid = true }),
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
 	TOGGLETOTEM = Action({ mount_valid = true }),
+	MIOBOSSCORRUPT = Action({ priority = -1, distance = 20, mount_valid = true, invalid_hold_action = true, rmb = true }),
 	SPICE = Action({ mount_valid = true }),
 }
 
 NS_ACTIONS.GEMTRADE.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.MIOFUEL.str = STRINGS.ACTIONS.ADDFUEL
+NS_ACTIONS.MIOCORRUPT.str = STRINGS.ACTIONS.CORRUPTNIGHTMARE
+NS_ACTIONS.MIOPURIFY.str = STRINGS.ACTIONS.MIOPURIFY
+NS_ACTIONS.MIODEVOUR.str = STRINGS.ACTIONS.MIODEVOUR
 NS_ACTIONS.MIOEATFUEL.str = STRINGS.ACTIONS.EAT
 NS_ACTIONS.MUTATETOTEM.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.TOGGLETOTEM.str = STRINGS.ACTIONS.TOGGLETOTEM
+NS_ACTIONS.MIOBOSSCORRUPT.str = STRINGS.ACTIONS.CORRUPTNIGHTMARE
 NS_ACTIONS.FUELPOCKETWATCH.str = STRINGS.ACTIONS.FUELPOCKETWATCH
 NS_ACTIONS.LUNARSHADOWCHARGE.str = STRINGS.ACTIONS.LUNARSHADOWCHARGE
 NS_ACTIONS.LUNARSHADOWSTATE.str = STRINGS.ACTIONS.LUNARSHADOWSTATE
@@ -185,6 +193,67 @@ NS_ACTIONS.MIOEATFUEL.fn = function(act)
 		end
 	end
 end
+
+local function can_devour(item, doer)
+	return item.prefab == "shadowheart_infused"
+		and doer.prefab == "miotan"
+		and not doer:HasNightmareHeart()
+		and item.replica.inventoryitem:IsGrandOwner(doer)
+		and doer.replica.inventory:GetActiveItem() ~= item
+end
+
+NS_ACTIONS.MIODEVOUR.fn = function(act)
+	local doer = act.doer
+	if not doer.components.inventory:CanAccessItem(act.invobject) or not can_devour(act.invobject, doer) or not doer:AcquireNightmareHeart() then
+		return false
+	end
+	act.invobject:Remove()
+	local fx = SpawnPrefab("statue_transition")
+	fx.entity:SetParent(doer.entity)
+	doer.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
+	return true
+end
+
+local function get_staff_action(item, doer, staff)
+	if doer.prefab ~= "miotan" or staff.prefab ~= "king_cane" or not item.replica.inventoryitem:IsGrandOwner(doer) then
+		return
+	end
+	local inventoryitem = staff.replica.inventoryitem
+	if not inventoryitem:IsGrandOwner(doer) and (inventoryitem:IsHeld() or staff:HasTag("INLIMBO") or doer.replica.rider:IsRiding()) then
+		return
+	end
+	if item.prefab == "purebrilliance" and staff:CanMioPurify() then
+		return NS_ACTIONS.MIOPURIFY
+	elseif item.prefab == "horrorfuel" and staff:CanMioCorrupt() then
+		return NS_ACTIONS.MIOCORRUPT
+	end
+end
+
+local function use_staff_material(act)
+	local doer, item, staff = act.doer, act.invobject, act.target
+	local inventory = doer.components.inventory
+	if not inventory:CanAccessItem(item) or get_staff_action(item, doer, staff) ~= act.action then
+		return false
+	end
+	if staff.replica.inventoryitem:IsHeld() then
+		if not inventory:CanAccessItem(staff) then
+			return false
+		end
+	elseif not ACTIONS.GIVE.rangecheckfn(doer, staff) then
+		return false
+	end
+	local purify = act.action == NS_ACTIONS.MIOPURIFY
+	local apply = purify and staff.MioPurify or staff.MioCorrupt
+	if not apply(staff, doer) then
+		return false
+	end
+	item.components.stackable:Get():Remove()
+	doer.SoundEmitter:PlaySound(purify and "aqol/new_test/gem" or "dontstarve/common/nightmareAddFuel")
+	return true
+end
+
+NS_ACTIONS.MIOPURIFY.fn = use_staff_material
+NS_ACTIONS.MIOCORRUPT.fn = use_staff_material
 
 -- [[ Totem: Mutate ]] --
 
@@ -375,6 +444,12 @@ AddComponentAction("USEITEM", "fuel", function(inst, doer, target, actions, righ
 	end
 end)
 
+AddComponentAction("INVENTORY", "inventoryitem", function(inst, doer, actions)
+	if can_devour(inst, doer) then
+		table.insert(actions, NS_ACTIONS.MIODEVOUR)
+	end
+end)
+
 AddComponentAction("INVENTORY", "nightfuel", function(inst, doer, actions, right)
 	if
 		doer.replica.inventory
@@ -405,7 +480,10 @@ AddComponentAction("INVENTORY", "fuelpocketwatch", function(inst, doer, actions)
 end)
 
 AddComponentAction("USEITEM", "inventoryitem", function(inst, doer, target, actions, right)
-	if
+	local staff_action = right and get_staff_action(inst, doer, target)
+	if staff_action then
+		table.insert(actions, staff_action)
+	elseif
 		right
 		and target.prefab == "nightpack"
 		and not target:HasTag("nightpack_blighted")
@@ -518,6 +596,255 @@ AddComponentAction("INVENTORY", "lunarshadowstate", function(inst, doer, actions
 	end
 end)
 
+do
+	local action = NS_ACTIONS.MIOBOSSCORRUPT
+	local bosses = { rocky_boss = true, bat_boss = true, worm_boss_head = true }
+	local redirects = { batbosscave = "bat_boss", worm_boss_dirt = "worm_boss_head" }
+
+	local function CanCast(doer)
+		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart() and doer:GetNightmare() >= TUNING.MIOTAN_BOSS_CORRUPTION_COST
+	end
+
+	local function CanTarget(target)
+		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not IsEntityDead(target.worm or target)
+	end
+
+	local function Collect(targets)
+		return function(inst, doer, actions, right)
+			if right and targets[inst.prefab] and CanTarget(inst) and CanCast(doer) then
+				table.insert(actions, action)
+			end
+		end
+	end
+
+	AddComponentAction("SCENE", "lootdropper", Collect(bosses))
+	AddComponentAction("SCENE", "inspectable", Collect(redirects))
+
+	-- Vanilla stategraph.lua:StateGraphInstance:GoToState (765779): every transition creates fresh statemem, even when re-entering the same stun.
+	local function OwnsStun(mem)
+		local boss = mem.boss
+		return boss and boss:IsValid() and boss.sg.statemem == mem.stun and not mem.stun.exitstate
+	end
+
+	local function IsControlledBoss(boss)
+		return boss and boss.sg and boss.sg.statemem.miobosscorrupt
+	end
+
+	function action.IsControlling(target)
+		if not target or not target:IsValid() then
+			return false
+		end
+		-- Vanilla prefabs/batbosscave.lua:RedirectStalkerCorruption (765779): resolving a cave spawns a child, unlike the worm's read-only redirect.
+		if target.prefab == "batbosscave" then
+			return target.components.childspawner:CountChildrenOutside(IsControlledBoss) > 0
+		elseif target.prefab == "worm_boss_dirt" and target.RedirectStalkerCorruption then
+			return IsControlledBoss(target:RedirectStalkerCorruption())
+		end
+		return IsControlledBoss(target)
+	end
+
+	local function Release(mem)
+		if OwnsStun(mem) then
+			mem.boss:PushEventImmediate("interruptcorruption")
+		end
+		mem.boss = nil
+	end
+
+	local function OwnsBoss(target, boss)
+		if target.prefab == "worm_boss_dirt" then
+			return target.worm == boss.worm
+		end
+		local home = boss.components.homeseeker
+		return home ~= nil and home:GetHome() == target and target.components.childspawner:CountChildrenOutside(function(child)
+			return child == boss
+		end) > 0
+	end
+
+	local function ResolveBoss(target, inst)
+		if not target or not CanTarget(target) or not IsStalkerCorruptable(target, inst) then
+			return
+		end
+		local redirect = redirects[target.prefab]
+		if redirect then
+			local boss = target:RedirectStalkerCorruption(inst)
+			if boss and boss:IsValid() and boss.prefab == redirect and OwnsBoss(target, boss) and CanTarget(boss) and IsStalkerCorruptable(boss, inst) then
+				return boss
+			end
+		elseif bosses[target.prefab] then
+			return target
+		end
+	end
+
+	local function TryStunBoss(inst)
+		local mem = inst.sg.statemem
+		local act = mem.cast
+		if inst.bufferedaction ~= act or not act:IsValid() or not CanCast(inst) then
+			return
+		end
+		local boss = ResolveBoss(act.target, inst)
+		if not boss or boss.sg:HasAnyStateTag("stalkercorruptingstun", "stalkercorrupting") then
+			return
+		end
+		boss:PushEventImmediate("stalker_corruption_stun")
+		if boss.sg:HasStateTag("stalkercorruptingstun") then
+			mem.boss = boss
+			mem.target = act.target
+			mem.stun = boss.sg.statemem
+			mem.stun.miobosscorrupt = true
+			mem.release = function()
+				Release(mem)
+			end
+			act:AddFailAction(mem.release)
+			inst:ListenForEvent("onremove", mem.release)
+			inst:ListenForEvent("enterlimbo", mem.release)
+		end
+	end
+
+	local function StillTargets(target, boss, inst)
+		if target == boss then
+			return true
+		elseif not OwnsBoss(target, boss) then
+			return false
+		end
+		-- Vanilla prefabs/batbosscave.lua:OnSpawnChild (765779): spawning the boss removes nightmarecorruptable from the cave.
+		if target.prefab == "batbosscave" then
+			return not target:HasAnyTag("nomagic", "INLIMBO")
+		end
+		return CanTarget(target) and IsStalkerCorruptable(target, inst) and target:RedirectStalkerCorruption() == boss
+	end
+
+	function action.fn(act)
+		local inst = act.doer
+		local mem = inst.sg.statemem
+		local boss = mem.boss
+		if
+			mem.cast ~= act
+			or not OwnsStun(mem)
+			or not CanCast(inst)
+			or not CanTarget(boss)
+			or not IsStalkerCorruptable(boss, inst)
+			or mem.target ~= act.target
+			or not StillTargets(act.target, boss, inst)
+		then
+			return false
+		end
+		boss:PushEventImmediate("startcorruption")
+		if not boss.sg:HasStateTag("stalkercorrupting") then
+			return false
+		end
+		mem.boss = nil
+		boss.sg.statemem.miobosscorrupt = true
+		inst:ChangeNightmare(-TUNING.MIOTAN_BOSS_CORRUPTION_COST)
+		return true
+	end
+
+	local function EnableControl(inst)
+		if inst.components.playercontroller then
+			inst.components.playercontroller:Enable(true)
+		end
+	end
+
+	-- Vanilla stategraphs/SGwilson.lua:mermbuffcastspell (765779): use shadow FX without an item and the King's Staff's 8/53/69 frame timing.
+	local cast = State({
+		name = "miobosscorrupt",
+		tags = { "doing", "busy", "canrotate" },
+		onenter = function(inst)
+			inst.sg.statemem.cast = inst.bufferedaction
+			if inst.components.playercontroller then
+				inst.components.playercontroller:Enable(false)
+			end
+			inst.components.locomotor:Stop()
+			inst.AnimState:PlayAnimation("cointoss_pre")
+			inst.AnimState:PushAnimation("cointoss", false)
+			inst.SoundEmitter:PlaySound("meta4/casting/shadow", "mermcastspellsound")
+		end,
+		timeline = {
+			FrameEvent(7, function(inst)
+				local fx = SpawnPrefab(inst.components.rider:IsRiding() and "horrorfuel_castfx_mount" or "horrorfuel_castfx")
+				fx.entity:SetParent(inst.entity)
+				inst.sg.statemem.spellfx = fx
+			end),
+			FrameEvent(8, TryStunBoss),
+			FrameEvent(15, function(inst)
+				local light = SpawnPrefab("staff_castinglight")
+				light.Transform:SetPosition(inst.Transform:GetWorldPosition())
+				light:SetUp({ 102 / 255, 16 / 255, 16 / 255 }, 1.2, 0.33)
+				inst.sg.statemem.spelllight = light
+			end),
+			FrameEvent(53, function(inst)
+				local mem = inst.sg.statemem
+				if inst.bufferedaction ~= mem.cast or not inst:PerformBufferedAction() then
+					Release(mem)
+				end
+			end),
+			FrameEvent(69, function(inst)
+				inst.sg:RemoveStateTag("busy")
+				EnableControl(inst)
+			end),
+		},
+		events = {
+			EventHandler("animqueueover", function(inst)
+				if inst.AnimState:AnimDone() then
+					inst.sg:GoToState("idle")
+				end
+			end),
+		},
+		onexit = function(inst)
+			EnableControl(inst)
+			local mem = inst.sg.statemem
+			if mem.release then
+				inst:RemoveEventCallback("onremove", mem.release)
+				inst:RemoveEventCallback("enterlimbo", mem.release)
+				Release(mem)
+			end
+			if mem.cast == inst.bufferedaction then
+				inst:ClearBufferedAction()
+			end
+			if mem.spellfx and mem.spellfx:IsValid() then
+				mem.spellfx:Remove()
+			end
+			if mem.spelllight and mem.spelllight:IsValid() then
+				mem.spelllight:Remove()
+			end
+			if inst.sg:HasStateTag("busy") then
+				inst.SoundEmitter:KillSound("mermcastspellsound")
+			end
+		end,
+	})
+
+	-- Vanilla stategraphs/SGwilson_client.lua:mermbuffcastspell (765779): match the dedicated server state for staffless corruption.
+	local preview = State({
+		name = cast.name,
+		tags = { "doing", "busy", "canrotate" },
+		server_states = { cast.name },
+		onenter = function(inst)
+			inst.components.locomotor:Stop()
+			inst.AnimState:PlayAnimation("cointoss_pre")
+			inst.AnimState:PushAnimation("cointoss_lag", false)
+			inst:PerformPreviewBufferedAction()
+			inst.sg:SetTimeout(2)
+		end,
+		onupdate = function(inst)
+			if inst.sg:ServerStateMatches() then
+				if inst.entity:FlattenMovementPrediction() then
+					inst.sg:GoToState("idle", "noanim")
+				end
+			elseif inst.bufferedaction == nil then
+				inst.sg:GoToState("idle")
+			end
+		end,
+		ontimeout = function(inst)
+			inst:ClearBufferedAction()
+			inst.sg:GoToState("idle")
+		end,
+	})
+
+	AddStategraphState("wilson", cast)
+	AddStategraphState("wilson_client", preview)
+	AddStategraphActionHandler("wilson", ActionHandler(action, cast.name, CanCast))
+	AddStategraphActionHandler("wilson_client", ActionHandler(action, preview.name, CanCast))
+end
+
 local lunarshadow_state = State({
 	name = "dostatebuild",
 
@@ -530,6 +857,9 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 	AddStategraphState(sg, lunarshadow_state)
 
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOFUEL, "doshortaction"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOCORRUPT, "dolongaction"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOPURIFY, "dolongaction"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIODEVOUR, "eat"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOEATFUEL, "quickeat"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.GEMTRADE, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.FUELPOCKETWATCH, "pocketwatch_warpback_pre"))
