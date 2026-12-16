@@ -6,38 +6,26 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.98.3"
+version = "1.99.0"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 修复澪和 Civi 的移速加成异常
-- 修复 Civi 复活时生命值过低的问题
-- 水晶共鸣可延长更多模组的增益效果
-- 修复注能光明图腾与部分模组的冲突
-
-最近更新：
-- 修复月影免除耐久消耗时仍扣除强化次数的问题
-- 月影强化攻击的消耗计入全部攻击倍率
-- 澪加速状态下死亡需修复远古大门后才掉落纯粹恐惧
-- 达米在远古大门修复后死亡掉落纯粹恐惧
-- 注能光明图腾使环境理智恢复加倍、损失减半
-- Civi 的等级改为可自由配置的水晶共鸣
+- 澪吞噬附身暗影心房可获得梦魇之心
+- 澪的加速改为消耗储存的梦魇值
+- 澪可以净化和腐化国王魔杖
+- 澪拥有梦魇之心后可以徒手腐化部分 Boss
+- 收获的季节、雨神的眷恋和 THE 潮涌换上新外观
+- 黑洞法杖换上带动画的新外观
 ]],
 	[[
-- Fix incorrect speed bonuses for Mio and Civi
-- Fix Civi reviving with too little health
-- Crystal Resonance extends buffs from more mods
-- Fix conflicts between the Infused Light Totem and other mods
-
-Recent Changes:
-- Fix Lunar Shadow spending buffed attacks on hits that cost no durability
-- Lunar Shadow's buffed attack wear counts every damage multiplier
-- Mio drops Pure Horror on a boosted death only after the Ancient Gateway is repaired
-- Dummy drops Pure Horror on death after the Ancient Gateway is repaired
-- The Infused Light Totem doubles environmental sanity gains and halves losses
-- Civi's levels become configurable Crystal Resonance sockets
+- Mio gains the Nightmare Heart by devouring a Possessed Shadow Atrium
+- Mio's boost runs on stored Nightmare
+- Mio can purify and corrupt the King's Staff
+- Mio with the Nightmare Heart can corrupt some bosses without a staff
+- Season of Harvest, Love of Rain and The Wetness get new art
+- The Blackhole Staff gets new animated art
 ]]
 )
 description = zheng("版本: ", "Version: ")
