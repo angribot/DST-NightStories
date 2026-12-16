@@ -195,11 +195,7 @@ NS_ACTIONS.MIOEATFUEL.fn = function(act)
 end
 
 local function can_devour(item, doer)
-	return item.prefab == "shadowheart_infused"
-		and doer.prefab == "miotan"
-		and not doer:HasNightmareHeart()
-		and item.replica.inventoryitem:IsGrandOwner(doer)
-		and doer.replica.inventory:GetActiveItem() ~= item
+	return item.prefab == "shadowheart_infused" and doer.prefab == "miotan" and not doer:HasNightmareHeart() and doer.replica.inventory:GetActiveItem() ~= item
 end
 
 NS_ACTIONS.MIODEVOUR.fn = function(act)
@@ -218,8 +214,7 @@ local function get_staff_action(item, doer, staff)
 	if doer.prefab ~= "miotan" or staff.prefab ~= "king_cane" or not item.replica.inventoryitem:IsGrandOwner(doer) then
 		return
 	end
-	local inventoryitem = staff.replica.inventoryitem
-	if not inventoryitem:IsGrandOwner(doer) and (inventoryitem:IsHeld() or staff:HasTag("INLIMBO") or doer.replica.rider:IsRiding()) then
+	if doer.replica.rider:IsRiding() and not staff.replica.inventoryitem:IsGrandOwner(doer) then
 		return
 	end
 	if item.prefab == "purebrilliance" and staff:CanMioPurify() then
