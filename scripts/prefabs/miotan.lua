@@ -336,11 +336,15 @@ local function push_nightmare_dirty(inst)
 	inst:PushEvent("nightmaredirty", data)
 end
 
-local function update_nightmare_hud(inst, pulse)
+local function update_nightmare_hud(inst, pulse, snapshot)
 	if pulse then
 		inst.player_classified:PulseNightmare(pulse)
 	end
 	if not TheNet:IsDedicated() then
+		if snapshot then
+			inst:PushEvent("nightmaredirty")
+			return
+		end
 		if not inst._nightmaredirty then
 			inst._nightmaredirty = {}
 			inst:DoStaticTaskInTime(0, push_nightmare_dirty)
@@ -349,7 +353,7 @@ local function update_nightmare_hud(inst, pulse)
 	end
 end
 
-local function set_nightmare(inst, value, covered, heart, active)
+local function set_nightmare(inst, value, covered, heart, feedback)
 	local old = inst:GetNightmare()
 	local tier_changed = heart ~= nil and heart ~= inst:HasNightmareHeart()
 	local classified = inst.player_classified
@@ -370,8 +374,8 @@ local function set_nightmare(inst, value, covered, heart, active)
 	elseif not boosted and inst._dry_task then
 		end_boost(inst)
 	end
-	local pulse = active and value ~= old and (value > old and 1 or -1) or nil
-	update_nightmare_hud(inst, pulse)
+	local pulse = feedback == "pulse" and value ~= old and (value > old and 1 or -1) or nil
+	update_nightmare_hud(inst, pulse, feedback == "snapshot")
 	return boosted
 end
 
@@ -379,16 +383,20 @@ local function acquire_nightmare_heart(inst)
 	if inst:HasNightmareHeart() or IsEntityDeadOrGhost(inst) then
 		return false
 	end
-	set_nightmare(inst, TUNING.MIOTAN_HEART_CAPACITY, FindClosestQueenTorch(inst) ~= nil, true, true)
+	set_nightmare(inst, TUNING.MIOTAN_HEART_CAPACITY, FindClosestQueenTorch(inst) ~= nil, true, "pulse")
 	return true
 end
 
 local function change_nightmare(inst, delta)
-	set_nightmare(inst, inst:GetNightmare() + delta, FindClosestQueenTorch(inst) ~= nil, nil, true)
+	set_nightmare(inst, inst:GetNightmare() + delta, FindClosestQueenTorch(inst) ~= nil, nil, "pulse")
 end
 
 local function refresh_coverage(inst)
 	return set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil)
+end
+
+local function reset_coverage(inst)
+	set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil, nil, "snapshot")
 end
 
 local function on_long_update(inst, dt)
@@ -408,7 +416,7 @@ local function on_save(inst, data)
 end
 
 local function on_load(inst, data)
-	set_nightmare(inst, data and data.nightmare or 0, FindClosestQueenTorch(inst) ~= nil, data ~= nil and data.nightmareheart == true)
+	set_nightmare(inst, data and data.nightmare or 0, FindClosestQueenTorch(inst) ~= nil, data ~= nil and data.nightmareheart == true, "snapshot")
 	set_sanity_dapperness(inst)
 end
 
@@ -486,12 +494,12 @@ local master_postinit = function(inst)
 
 	inst:DoPeriodicTask(1, on_update)
 	inst:DoPeriodicTask(TUNING.MIOTAN_TORCH_CHECK_PERIOD, refresh_coverage)
-	inst:DoTaskInTime(0, refresh_coverage)
+	inst:DoTaskInTime(0, reset_coverage)
 	inst:ListenForEvent("equip", refresh_coverage)
 	inst:ListenForEvent("unequip", refresh_coverage)
 	inst:ListenForEvent("death", on_death)
 	inst:ListenForEvent("ms_becameghost", refresh_coverage)
-	inst:ListenForEvent("ms_respawnedfromghost", refresh_coverage)
+	inst:ListenForEvent("ms_respawnedfromghost", reset_coverage)
 	inst:ListenForEvent("ms_playerreroll", on_reroll)
 	inst.OnLongUpdate = on_long_update
 	inst.OnSave = on_save

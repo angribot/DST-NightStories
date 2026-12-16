@@ -1,5 +1,6 @@
 local Badge = require("widgets/badge")
 local Image = require("widgets/image")
+local SanityBadge = require("widgets/sanitybadge")
 
 local function SetLayer(image, name, state)
 	image:SetTexture("images/hud/nightmarebadge.xml", "nightmare_" .. name .. "_" .. state .. ".tex")
@@ -20,7 +21,7 @@ local NightmareBadge = Class(Badge, function(self, owner)
 		if not self.shown then
 			return
 		end
-		self:Refresh()
+		self:Refresh(data ~= nil)
 		if data and data.pulse == 1 then
 			self:PulseGreen()
 		elseif data and data.pulse == -1 then
@@ -29,7 +30,7 @@ local NightmareBadge = Class(Badge, function(self, owner)
 	end, owner)
 end)
 
-function NightmareBadge:Refresh()
+function NightmareBadge:Refresh(animate)
 	local current = self.owner:GetNightmare()
 	local heart = self.owner:HasNightmareHeart()
 	local covered = self.owner:IsUnderQueenTorch()
@@ -43,6 +44,10 @@ function NightmareBadge:Refresh()
 
 	local state = covered and "torch" or (current > 0 and "active" or "empty")
 	if self.state ~= state or self.heart ~= heart then
+		local torch_changed = (self.state == "torch") ~= covered
+		if animate and (torch_changed or (heart and not self.heart)) and self:IsVisible() and not IsEntityDeadOrGhost(self.owner) then
+			SanityBadge.SpawnTransitionFX(self, covered and "transition_lunacy" or "transition_sanity")
+		end
 		self.state = state
 		self.heart = heart
 		SetLayer(self.background, "back", state)
