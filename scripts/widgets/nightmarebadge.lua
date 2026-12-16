@@ -1,0 +1,60 @@
+local Badge = require("widgets/badge")
+local Image = require("widgets/image")
+
+local function SetLayer(image, name, state)
+	image:SetTexture("images/hud/nightmarebadge.xml", "nightmare_" .. name .. "_" .. state .. ".tex")
+	image:SetSize(96, 96)
+	image:SetPosition(0, 3.84, 0)
+end
+
+local NightmareBadge = Class(Badge, function(self, owner)
+	Badge._ctor(self, nil, owner, nil, nil, true, nil, true)
+	self.backing:Hide()
+	self.anim_bonus:Hide()
+	self.circleframe:Hide()
+	self.background = self:AddChild(Image())
+	self.background:MoveToBack()
+	self.face = self.underNumber:AddChild(Image())
+	self:Refresh()
+	self.inst:ListenForEvent("nightmaredirty", function(_, data)
+		if not self.shown then
+			return
+		end
+		self:Refresh()
+		if data and data.pulse == 1 then
+			self:PulseGreen()
+		elseif data and data.pulse == -1 then
+			self:PulseRed()
+		end
+	end, owner)
+end)
+
+function NightmareBadge:Refresh()
+	local current = self.owner:GetNightmare()
+	local heart = self.owner:HasNightmareHeart()
+	local covered = self.owner:IsUnderQueenTorch()
+	local capacity = heart and TUNING.MIOTAN_HEART_CAPACITY or TUNING.MIOTAN_NIGHTMARE_CAPACITY
+
+	-- Vanilla widgets/badge.lua:Badge:SetPercent (765779): rounding the scaled fraction up displays 29/360 as 30.
+	local meter = self.circular_meter:GetAnimState()
+	self.percent = current / capacity
+	meter:SetPercent("meter", self.percent)
+	self.num:SetString(tostring(current))
+
+	local state = covered and "torch" or (current > 0 and "active" or "empty")
+	if self.state ~= state or self.heart ~= heart then
+		self.state = state
+		self.heart = heart
+		SetLayer(self.background, "back", state)
+		SetLayer(self.face, heart and "horror" or "fuel", state)
+		if covered then
+			meter:SetMultColour(112 / 255, 147 / 255, 31 / 255, 1)
+			meter:SetAddColour(51 / 255, 84 / 255, 224 / 255, 0)
+		else
+			meter:SetMultColour(121 / 255, 95 / 255, 144 / 255, 1)
+			meter:SetAddColour(82 / 255, 32 / 255, 111 / 255, 0)
+		end
+	end
+end
+
+return NightmareBadge
