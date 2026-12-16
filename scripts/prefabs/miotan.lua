@@ -84,7 +84,13 @@ local function consume_fuel(inst, item, amount)
 end
 
 local function can_shadowpoof(inst, staff)
-	return staff ~= nil and staff.prefab == "orangestaff" and inst:HasTag("mio_boosted_task") and staff.replica.inventoryitem ~= nil and staff.replica.inventoryitem:IsHeldBy(inst)
+	if not (staff and staff.prefab == "orangestaff" and staff.replica.inventoryitem and staff.replica.inventoryitem:IsHeldBy(inst)) then
+		return false
+	end
+	if TheWorld.ismastersim then
+		return inst:IsNightmareBoosted()
+	end
+	return inst:HasTag("mio_boosted_task")
 end
 
 -- Island Adventures postinit/prefabs/inventory_classified.lua:Has (1.0.81): adds the boat's cargo to the replica count
@@ -320,12 +326,8 @@ local function is_under_queen_torch(inst)
 	return inst.player_classified ~= nil and inst.player_classified.underqueentorch:value()
 end
 
-local function is_alive(inst)
-	return not inst:HasTag("playerghost") and not inst.components.health:IsDead()
-end
-
-local function is_nightmare_boosted(inst)
-	return is_alive(inst) and (inst:GetNightmare() > 0 or FindClosestQueenTorch(inst) ~= nil)
+local function get_nightmare_capacity(inst)
+	return inst:HasNightmareHeart() and TUNING.MIOTAN_HEART_CAPACITY or TUNING.MIOTAN_NIGHTMARE_CAPACITY
 end
 
 local function push_nightmare_dirty(inst)
@@ -336,10 +338,7 @@ end
 
 local function update_nightmare_hud(inst, pulse)
 	if pulse then
-		local flag = inst.player_classified.nightmarepulse
-		local direction = pulse > 0 and 1 or 2
-		flag:set_local(direction)
-		flag:set(direction)
+		inst.player_classified:PulseNightmare(pulse)
 	end
 	if not TheNet:IsDedicated() then
 		if not inst._nightmaredirty then
@@ -357,9 +356,8 @@ local function set_nightmare(inst, value, covered, heart, active)
 	if tier_changed then
 		classified.nightmareheart:set(heart)
 	end
-	local capacity = inst:HasNightmareHeart() and TUNING.MIOTAN_HEART_CAPACITY or TUNING.MIOTAN_NIGHTMARE_CAPACITY
-	local alive = is_alive(inst)
-	value = alive and math.clamp(value, 0, capacity) or 0
+	local alive = not IsEntityDeadOrGhost(inst)
+	value = alive and math.clamp(value, 0, inst:GetNightmareCapacity()) or 0
 	covered = alive and covered
 	local boosted = value > 0 or covered
 	if old == value and inst:IsUnderQueenTorch() == covered and not tier_changed then
@@ -378,7 +376,7 @@ local function set_nightmare(inst, value, covered, heart, active)
 end
 
 local function acquire_nightmare_heart(inst)
-	if inst:HasNightmareHeart() or not is_alive(inst) then
+	if inst:HasNightmareHeart() or IsEntityDeadOrGhost(inst) then
 		return false
 	end
 	set_nightmare(inst, TUNING.MIOTAN_HEART_CAPACITY, FindClosestQueenTorch(inst) ~= nil, true, true)
@@ -390,7 +388,7 @@ local function change_nightmare(inst, delta)
 end
 
 local function refresh_coverage(inst)
-	set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil)
+	return set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil)
 end
 
 local function on_long_update(inst, dt)
@@ -444,6 +442,7 @@ local common_postinit = function(inst)
 
 	inst.IsUnderQueenTorch = is_under_queen_torch
 	inst.GetNightmare = get_nightmare
+	inst.GetNightmareCapacity = get_nightmare_capacity
 	inst.HasNightmareHeart = has_nightmare_heart
 	inst.CanShadowpoof = can_shadowpoof
 	inst.GetExtraBlinkUses = get_extra_blink_uses
@@ -455,7 +454,7 @@ local master_postinit = function(inst)
 
 	inst.talker_path_override = "nightstories/characters/"
 
-	inst.IsNightmareBoosted = is_nightmare_boosted
+	inst.IsNightmareBoosted = refresh_coverage
 	inst.AcquireNightmareHeart = acquire_nightmare_heart
 	inst.ChangeNightmare = change_nightmare
 

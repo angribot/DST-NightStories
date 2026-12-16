@@ -24,7 +24,7 @@ local FUEL_PREFAB_MULT = {
 
 local SCALE = 0.4
 local function oneaten(food, eater)
-	if eater.prefab == "miotan" and eater.ChangeNightmare then
+	if eater.prefab == "miotan" then
 		eater:ChangeNightmare(TUNING.MIOTAN_NIGHTMARE_PER_FUEL * FUEL_PREFAB_MULT[food.prefab])
 		local fx = SpawnPrefab("statue_transition")
 		if fx then

@@ -29,9 +29,11 @@ local function RefreshOverpurification(inst)
 end
 
 local function AbsorbCorruption(inst, caster)
-	if inst._overpurified:value() and caster.HasNightmareHeart ~= nil and caster:HasNightmareHeart() and caster:IsNightmareBoosted() then
+	local boosted = caster.IsNightmareBoosted ~= nil and caster:IsNightmareBoosted()
+	if boosted and inst._overpurified:value() and caster:HasNightmareHeart() then
 		caster:ChangeNightmare(TUNING.KING_CANE_CORRUPTION[inst.gem])
 	end
+	return boosted
 end
 
 local function OnCast(inst, data)

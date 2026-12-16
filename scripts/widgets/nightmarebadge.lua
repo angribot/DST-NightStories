@@ -33,7 +33,7 @@ function NightmareBadge:Refresh()
 	local current = self.owner:GetNightmare()
 	local heart = self.owner:HasNightmareHeart()
 	local covered = self.owner:IsUnderQueenTorch()
-	local capacity = heart and TUNING.MIOTAN_HEART_CAPACITY or TUNING.MIOTAN_NIGHTMARE_CAPACITY
+	local capacity = self.owner:GetNightmareCapacity()
 
 	-- Vanilla widgets/badge.lua:Badge:SetPercent (765779): rounding the scaled fraction up displays 29/360 as 30.
 	local meter = self.circular_meter:GetAnimState()
