@@ -1,6 +1,6 @@
 local Badge = require("widgets/badge")
 local Image = require("widgets/image")
-local SanityBadge = require("widgets/sanitybadge")
+local UIAnim = require("widgets/uianim")
 
 local function SetLayer(image, name, state)
 	image:SetTexture("images/hud/nightmarebadge.xml", "nightmare_" .. name .. "_" .. state .. ".tex")
@@ -15,6 +15,7 @@ local NightmareBadge = Class(Badge, function(self, owner)
 	self.circleframe:Hide()
 	self.background = self:AddChild(Image())
 	self.background:MoveToBack()
+	self.pulse:MoveToBack()
 	self.face = self.underNumber:AddChild(Image())
 	self:Refresh()
 	self.inst:ListenForEvent("nightmaredirty", function(_, data)
@@ -29,6 +30,23 @@ local NightmareBadge = Class(Badge, function(self, owner)
 		end
 	end, owner)
 end)
+
+-- Vanilla widgets/sanitybadge.lua:SanityBadge:SpawnTransitionFX (765779): hide only frame_circle because the frame layer also carries the crack and spiral.
+function NightmareBadge:SpawnTransitionFX(anim)
+	if self.parent ~= nil then
+		local fx = self.parent:AddChild(UIAnim())
+		fx:SetPosition(self:GetPosition())
+		fx:SetClickable(false)
+		fx.inst:ListenForEvent("animover", function()
+			fx:Kill()
+		end)
+		local state = fx:GetAnimState()
+		state:SetBank("status_sanity")
+		state:SetBuild("status_sanity")
+		state:HideSymbol("frame_circle")
+		state:PlayAnimation(anim)
+	end
+end
 
 function NightmareBadge:Refresh(animate)
 	local current = self.owner:GetNightmare()
@@ -46,7 +64,7 @@ function NightmareBadge:Refresh(animate)
 	if self.state ~= state or self.heart ~= heart then
 		local torch_changed = (self.state == "torch") ~= covered
 		if animate and (torch_changed or (heart and not self.heart)) and self:IsVisible() and not IsEntityDeadOrGhost(self.owner) then
-			SanityBadge.SpawnTransitionFX(self, covered and "transition_lunacy" or "transition_sanity")
+			self:SpawnTransitionFX(covered and "transition_lunacy" or "transition_sanity")
 		end
 		self.state = state
 		self.heart = heart
