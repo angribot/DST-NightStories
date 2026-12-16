@@ -242,11 +242,13 @@ local function use_staff_material(act)
 	elseif not ACTIONS.GIVE.rangecheckfn(doer, staff) then
 		return false
 	end
-	local apply = act.action == NS_ACTIONS.MIOPURIFY and staff.MioPurify or staff.MioCorrupt
+	local purify = act.action == NS_ACTIONS.MIOPURIFY
+	local apply = purify and staff.MioPurify or staff.MioCorrupt
 	if not apply(staff, doer) then
 		return false
 	end
 	item.components.stackable:Get():Remove()
+	doer.SoundEmitter:PlaySound(purify and "aqol/new_test/gem" or "dontstarve/common/nightmareAddFuel")
 	return true
 end
 
