@@ -1,6 +1,8 @@
 Assets = {
 	Asset("ATLAS", "images/crystalpanel.xml"),
 	Asset("IMAGE", "images/crystalpanel.tex"),
+	Asset("ATLAS", "images/hud/nightmarebadge.xml"),
+	Asset("IMAGE", "images/hud/nightmarebadge.tex"),
 	Asset("SOUNDPACKAGE", "sound/nightstories.fev"),
 	Asset("ANIM", "anim/glash_fx.zip"), -- GLASH FX FOR ROD OF GLASS AND RING OF FRIENDSHIP.
 }
