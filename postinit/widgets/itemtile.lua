@@ -73,7 +73,9 @@ local function toggle_shadow_fx(self, show)
 end
 
 local function toggle_king_cane_shadow_fx(self)
-	toggle_shadow_fx(self, self.showequipshadowfx or self.item._corrupted:value())
+	local overpurified = self.item._overpurified:value()
+	update_fx(self, overpurified, FX.LUNAR)
+	toggle_shadow_fx(self, not overpurified and (self.item._corrupted:value() or self.isequip and ThePlayer:HasTag("shadowmagic")))
 end
 
 local function toggle_lunarshadow_shadow_fx(self)
@@ -81,7 +83,7 @@ local function toggle_lunarshadow_shadow_fx(self)
 	toggle_shadow_fx(self, not item.state:value() and (item.buffed:value() or self.isequip and ThePlayer:HasTag("shadowmagic")))
 end
 
-local function set_lunarshadow_is_equip(self, isequip)
+local function set_is_equip(self, isequip)
 	self.isequip = isequip
 	self:ToggleShadowFX()
 end
@@ -95,7 +97,7 @@ end
 AddClassPostConstruct("widgets/itemtile", function(self)
 	if self.item.prefab == "lunarshadow" then
 		self.ToggleShadowFX = toggle_lunarshadow_shadow_fx
-		self.SetIsEquip = set_lunarshadow_is_equip
+		self.SetIsEquip = set_is_equip
 		upadte_lunarshadow(self)
 		self.inst:ListenForEvent("lunarshadow_buffdirty", function()
 			upadte_lunarshadow(self)
@@ -121,6 +123,7 @@ AddClassPostConstruct("widgets/itemtile", function(self)
 		end, self.item)
 	elseif self.item.prefab == "king_cane" then
 		self.ToggleShadowFX = toggle_king_cane_shadow_fx
+		self.SetIsEquip = set_is_equip
 		self:ToggleShadowFX()
 		self.inst:ListenForEvent("king_cane.corrupteddirty", function()
 			self:ToggleShadowFX()

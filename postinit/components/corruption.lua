@@ -38,6 +38,15 @@ AddComponentAction("EQUIPPED", "corruption", function(inst, doer, target, action
 end)
 
 local Corruption = require("components/corruption")
+
+local DoDelta = Corruption.DoDelta
+function Corruption:DoDelta(delta)
+	if self.inst.prefab == "king_cane" and self.inst._overpurified:value() then
+		return
+	end
+	return DoDelta(self, delta)
+end
+
 local CorruptEnt = Corruption.CorruptEnt
 function Corruption:CorruptEnt(target, doer, ...)
 	if target ~= nil and target.prefab == "nightpack" then
