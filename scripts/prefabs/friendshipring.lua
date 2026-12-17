@@ -113,7 +113,9 @@ end
 
 -- Vanilla prefabs/alterguardian_phase3circle.lua:spawn_fx (762172): copy that rings the totem range in the totem's colour
 local RANGE_FX_PERIOD = 3 * FRAMES
-local RANGE_FX_POINT_COUNT = 36
+local RANGE_FX_POINT_COUNT = 72
+local RANGE_FX_SPAWNS_PER_PERIOD = 2
+local RANGE_FX_SCALE = 0.5
 local RANGE_FX_ALPHA = 0.95
 local RANGE_FX_COLOURS = {
 	dark = { 0, 0, 0 },
@@ -138,6 +140,7 @@ local function CreateRangeSmokeFX(color)
 	inst.AnimState:PlayAnimation("idle")
 	inst.AnimState:SetAddColour(r, g, b, 0)
 	inst.AnimState:SetMultColour(r, g, b, RANGE_FX_ALPHA)
+	inst.AnimState:SetScale(RANGE_FX_SCALE, RANGE_FX_SCALE)
 	if color == "light" then
 		inst.AnimState:SetLightOverride(1)
 	end
@@ -148,17 +151,19 @@ local function CreateRangeSmokeFX(color)
 end
 
 local function SpawnRangeSmokeFX(inst)
-	if #inst.rangefx_angles <= 0 then
-		for i = 1, RANGE_FX_POINT_COUNT do
-			inst.rangefx_angles[i] = (i - 1) * TWOPI / RANGE_FX_POINT_COUNT
-		end
-		shuffleArray(inst.rangefx_angles)
-	end
-
-	local angle = table.remove(inst.rangefx_angles)
 	local x, _, z = inst.Transform:GetWorldPosition()
 	local radius = TUNING.TOTEM_BUFF_RANGE
-	CreateRangeSmokeFX(inst.color).Transform:SetPosition(x + radius * math.cos(angle), 0, z + radius * math.sin(angle))
+	for _ = 1, RANGE_FX_SPAWNS_PER_PERIOD do
+		if #inst.rangefx_angles <= 0 then
+			for i = 1, RANGE_FX_POINT_COUNT do
+				inst.rangefx_angles[i] = (i - 1) * TWOPI / RANGE_FX_POINT_COUNT
+			end
+			shuffleArray(inst.rangefx_angles)
+		end
+
+		local angle = table.remove(inst.rangefx_angles)
+		CreateRangeSmokeFX(inst.color).Transform:SetPosition(x + radius * math.cos(angle), 0, z + radius * math.sin(angle))
+	end
 end
 
 local function CLIENT_OnRangeFxDirty(inst)
