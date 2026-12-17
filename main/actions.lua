@@ -279,6 +279,11 @@ NS_ACTIONS.MUTATETOTEM.fn = function(act)
 			fx.Transform:SetPosition(container.inst.Transform:GetWorldPosition())
 		else
 			totem.Transform:SetPosition(x, y, z)
+			if ShouldEntitySink(totem, totem.components.inventoryitem.sinks) then
+				SinkEntity(totem)
+			else
+				totem:TurnOn()
+			end
 			fx.Transform:SetPosition(x, y, z)
 		end
 		return true
