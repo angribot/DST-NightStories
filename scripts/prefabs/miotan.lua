@@ -84,7 +84,7 @@ local function consume_fuel(inst, item, amount)
 end
 
 local function can_shadowpoof(inst, staff)
-	if not (staff and staff.prefab == "orangestaff" and staff.replica.inventoryitem and staff.replica.inventoryitem:IsHeldBy(inst)) then
+	if not (staff and (staff.prefab == "orangestaff" or staff.prefab == "king_cane") and staff.replica.inventoryitem and staff.replica.inventoryitem:IsHeldBy(inst)) then
 		return false
 	end
 	if TheWorld.ismastersim then
@@ -108,7 +108,7 @@ end
 
 -- Too Strong Fixed main/modules/blink_map.lua:GetExtraBlinkUses (776a4fd): reads this on clients and the server
 local function get_extra_blink_uses(inst, staff)
-	if not can_shadowpoof(inst, staff) then
+	if not can_shadowpoof(inst, staff) or staff.prefab ~= "orangestaff" then
 		return 0
 	end
 	-- Count only the fuels pay_shadowpoof spends, or map blinks could pass with uses it cannot pay.
