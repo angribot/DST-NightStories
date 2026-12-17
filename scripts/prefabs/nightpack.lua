@@ -324,6 +324,10 @@ local StateFns = {
 	end,
 }
 
+local function UpdateOrbLight(inst)
+	inst.AnimState:SetSymbolLightOverride("orb", inst:GetState() ~= nil and 1 or 0)
+end
+
 local function ApplyState(inst, override_state)
 	local state = override_state or inst:GetState()
 	if not state then
@@ -334,6 +338,7 @@ local function ApplyState(inst, override_state)
 	inst.components.inventoryitem:ChangeImageName("nightpack_" .. image_state)
 	inst.MiniMapEntity:SetIcon("nightpack_" .. image_state .. ".tex")
 	inst.AnimState:PlayAnimation(image_state)
+	UpdateOrbLight(inst)
 
 	local state_fn = StateFns[state]
 	if state_fn then
@@ -554,9 +559,11 @@ end
 
 local function OnEntityReplicated(inst)
 	inst.replica.container:WidgetSetup("backpack")
+	UpdateOrbLight(inst)
 end
 
 local function OnStateDirty(inst)
+	UpdateOrbLight(inst)
 	if inst:GetState() == "green" then
 		if not inst.is_greenpack then
 			inst.replica.container:WidgetSetup("piggyback")
@@ -587,6 +594,7 @@ local function fn()
 	inst.AnimState:SetBank("nightpack")
 	inst.AnimState:SetBuild("nightpack")
 	inst.AnimState:PlayAnimation("anim")
+	inst.AnimState:SetSymbolMultColour("shadow", 1, 1, 1, 0.75)
 
 	inst.MiniMapEntity:SetIcon("nightpack.tex")
 
