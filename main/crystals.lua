@@ -24,7 +24,7 @@ end
 
 local function available(inst, action)
 	local c = TheWorld.ismastersim and inst.components or inst.replica
-	if not cancontrol(inst) or c.inventory:IsHeavyLifting() or c.rider:IsRiding() then
+	if not cancontrol(inst) or c.inventory:IsHeavyLifting() or c.rider:IsRiding() or inst.components.playeractionpicker:IsBlockingAllActions() then
 		return false
 	end
 	if action == toggle then
@@ -62,6 +62,13 @@ AddStategraphState(
 		onexit = function(inst)
 			inst.adjustingcrystals:set(false)
 		end,
+		events = {
+			EventHandler("blockallactions", function(inst, blocking)
+				if blocking then
+					inst.sg:GoToState("idle")
+				end
+			end),
+		},
 	})
 )
 
