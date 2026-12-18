@@ -4,7 +4,8 @@ local function spawn_fx(inst)
 	local SCALE = 1.1
 	local fx = SpawnPrefab("shadow_teleport_out")
 	fx.Transform:SetScale(SCALE, SCALE, SCALE)
-	inst:AddChild(fx)
+	-- Vanilla prefabs/fx.lua:TrySpawnServerPooledFx (768513): reuses the effect after a second, which AddChild would keep in the target's children
+	fx.entity:SetParent(inst.entity)
 end
 
 local function expire(inst)
