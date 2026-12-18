@@ -48,15 +48,14 @@ STRINGS.NAMES.CIVI_LIGHTCRYSTAL = STRINGS.NAMES.LIGHTCRYSTAL
 ------- Civi -------
 --------------------
 -- 红宝石 --
-AddRecipe2("civi_redgem", { Ingredient("bluegem", 1), Ingredient("nightmarefuel", 1) }, CIVITECH_ONE, {
-	nounlock = true,
+AddCharacterRecipe("civi_redgem", { Ingredient("bluegem", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, {
 	builder_tag = "ns_builder_civi",
 	product = "redgem",
 })
+SortBefore("civi_redgem", "purplegem")
 
 -- 蓝宝石 --
-AddRecipe2("civi_bluegem", { Ingredient("redgem", 1), Ingredient("nightmarefuel", 1) }, CIVITECH_ONE, {
-	nounlock = true,
+AddCharacterRecipe("civi_bluegem", { Ingredient("redgem", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, {
 	builder_tag = "ns_builder_civi",
 	product = "bluegem",
 })
@@ -114,7 +113,6 @@ AddRecipe2("nightpack", { Ingredient("darkcrystal", 1), Ingredient("lightcrystal
 		return inst:HasTag("nightpack_blighted")
 	end,
 })
-SortAfter("nightpack", "civi_bluegem")
 
 -- 友爱戒指
 AddRecipe2(
