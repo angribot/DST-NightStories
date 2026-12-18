@@ -21,7 +21,7 @@ NS_ACTIONS = {
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
 	TOGGLETOTEM = Action({ mount_valid = true }),
-	MIOBOSSCORRUPT = Action({ priority = -1, distance = 20, mount_valid = true, invalid_hold_action = true, rmb = true }),
+	MIOHEARTCORRUPT = Action({ priority = -1, distance = 20, mount_valid = true, invalid_hold_action = true, rmb = true }),
 	SPICE = Action({ mount_valid = true }),
 }
 
@@ -33,7 +33,7 @@ NS_ACTIONS.MIODEVOUR.str = STRINGS.ACTIONS.MIODEVOUR
 NS_ACTIONS.MIOEATFUEL.str = STRINGS.ACTIONS.EAT
 NS_ACTIONS.MUTATETOTEM.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.TOGGLETOTEM.str = STRINGS.ACTIONS.TOGGLETOTEM
-NS_ACTIONS.MIOBOSSCORRUPT.str = STRINGS.ACTIONS.CORRUPTNIGHTMARE
+NS_ACTIONS.MIOHEARTCORRUPT.str = STRINGS.ACTIONS.CORRUPTNIGHTMARE
 NS_ACTIONS.FUELPOCKETWATCH.str = STRINGS.ACTIONS.FUELPOCKETWATCH
 NS_ACTIONS.LUNARSHADOWCHARGE.str = STRINGS.ACTIONS.LUNARSHADOWCHARGE
 NS_ACTIONS.LUNARSHADOWSTATE.str = STRINGS.ACTIONS.LUNARSHADOWSTATE
@@ -599,12 +599,12 @@ AddComponentAction("INVENTORY", "lunarshadowstate", function(inst, doer, actions
 end)
 
 do
-	local action = NS_ACTIONS.MIOBOSSCORRUPT
+	local action = NS_ACTIONS.MIOHEARTCORRUPT
 	local bosses = { rocky_boss = true, bat_boss = true, worm_boss_head = true }
 	local redirects = { batbosscave = "bat_boss", worm_boss_dirt = "worm_boss_head" }
 
 	local function CanCast(doer)
-		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart() and doer:GetNightmare() >= TUNING.MIOTAN_BOSS_CORRUPTION_COST
+		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart() and doer:GetNightmare() >= TUNING.MIOTAN_HEART_CORRUPTION_COST
 	end
 
 	local function CanTarget(target)
@@ -629,7 +629,7 @@ do
 	end
 
 	local function IsControlledBoss(boss)
-		return boss and boss.sg and boss.sg.statemem.miobosscorrupt
+		return boss and boss.sg and boss.sg.statemem.mioheartcorrupt
 	end
 
 	function action.IsControlling(target)
@@ -692,7 +692,7 @@ do
 			mem.boss = boss
 			mem.target = act.target
 			mem.stun = boss.sg.statemem
-			mem.stun.miobosscorrupt = true
+			mem.stun.mioheartcorrupt = true
 			mem.release = function()
 				Release(mem)
 			end
@@ -735,8 +735,8 @@ do
 			return false
 		end
 		mem.boss = nil
-		boss.sg.statemem.miobosscorrupt = true
-		inst:ChangeNightmare(-TUNING.MIOTAN_BOSS_CORRUPTION_COST)
+		boss.sg.statemem.mioheartcorrupt = true
+		inst:ChangeNightmare(-TUNING.MIOTAN_HEART_CORRUPTION_COST)
 		return true
 	end
 
@@ -748,7 +748,7 @@ do
 
 	-- Vanilla stategraphs/SGwilson.lua:mermbuffcastspell (768513): use shadow FX without an item and the King's Staff's 8/53/69 frame timing.
 	local cast = State({
-		name = "miobosscorrupt",
+		name = "mioheartcorrupt",
 		tags = { "doing", "busy", "canrotate" },
 		onenter = function(inst)
 			inst.sg.statemem.cast = inst.bufferedaction
