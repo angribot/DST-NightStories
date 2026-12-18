@@ -605,17 +605,17 @@ do
 		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not IsEntityDead(target.worm or target)
 	end
 
-	local organs = { "atrium_ritual_organ_rocky", "atrium_ritual_organ_bat", "atrium_ritual_organ_worm" }
-	local next_organs = {}
-	for i, organ in ipairs(organs) do
-		next_organs[organ] = organs[i % #organs + 1]
+	local organ_names = { "rocky", "bat", "worm" }
+	local organs = {}
+	for i, name in ipairs(organ_names) do
+		organs["atrium_ritual_organ_" .. name] = { name = name, next = "atrium_ritual_organ_" .. organ_names[i % #organ_names + 1] }
 	end
 
 	-- Vanilla prefabs/atrium_ritual_organs.lua:SetInRitual (768513): keeps the ritual in the server-only marking field; clients see only the animations
 	local ritual_anims = { "_rise", "_rise_idle", "_consume" }
 
 	local function IsInRitual(organ)
-		local name = organ.prefab:sub(#"atrium_ritual_organ_" + 1)
+		local name = organs[organ.prefab].name
 		for _, anim in ipairs(ritual_anims) do
 			if organ.AnimState:IsCurrentAnimation(name .. anim) then
 				return true
@@ -625,7 +625,7 @@ do
 	end
 
 	local function CanTransmute(organ)
-		return next_organs[organ.prefab] ~= nil and TheWorld:IsCharlieDefeated() and not IsInRitual(organ)
+		return organs[organ.prefab] ~= nil and TheWorld:IsCharlieDefeated() and not IsInRitual(organ)
 	end
 
 	local function Collect(test)
@@ -650,6 +650,7 @@ do
 			return redirects[inst.prefab] and CanTarget(inst) or CanTransmute(inst)
 		end)
 	)
+	-- Vanilla componentactions.lua:AddComponentAction (768513): a mod's second collector for the same action type and component replaces its first
 	AddComponentAction("INVENTORY", "inventoryitem", function(inst, doer, actions)
 		if can_devour(inst, doer) then
 			table.insert(actions, NS_ACTIONS.MIODEVOUR)
@@ -758,8 +759,8 @@ do
 			inst.sg.statemem.cast ~= act
 			or not CanCast(inst)
 			or not CanTransmute(organ)
-			-- Vanilla prefabs/atrium_ritual_organs.lua:Consume (768513): clears marking but keeps the organ until its consume animation ends
 			or organ.marking ~= nil
+			-- Vanilla prefabs/atrium_ritual_organs.lua:Consume (768513): clears marking but keeps the organ until its consume animation ends
 			or not organ.persists
 		then
 			return false
@@ -774,7 +775,7 @@ do
 			return false
 		end
 
-		local replacement = SpawnPrefab(next_organs[organ.prefab])
+		local replacement = SpawnPrefab(organs[organ.prefab].next)
 		if owner then
 			local slot = owner:GetItemSlot(organ)
 			organ:Remove()
@@ -784,7 +785,6 @@ do
 			replacement.Transform:SetPosition(x, y, z)
 			organ:Remove()
 			replacement.components.inventoryitem:SetLanded(false, true)
-			-- Vanilla prefabs/rabbit.lua:DoShadowFx (768513): the transition FX of a small creature turning into its shadow form
 			local fx = SpawnPrefab("statue_transition_2")
 			fx.Transform:SetPosition(x, y, z)
 			fx.Transform:SetScale(0.5, 0.5, 0.5)
@@ -797,7 +797,7 @@ do
 
 	function action.fn(act)
 		local target = act.target or act.invobject
-		if target and next_organs[target.prefab] then
+		if target and organs[target.prefab] then
 			return Transmute(act)
 		end
 		local inst = act.doer
