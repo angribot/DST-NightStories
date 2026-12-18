@@ -51,12 +51,23 @@ local function SetCelestialScionDefeated(inst)
 	SyncCelestialScionProgress(inst)
 end
 
+local function GetNetFlag(inst, name)
+	local flag = inst.net ~= nil and inst.net[name] or nil
+	return flag ~= nil and flag:value()
+end
+
 local function IsCelestialScionDefeated(inst)
 	if inst.ismastersim then
 		return inst._celestialscion_defeated == true
 	end
-	local defeated = inst.net ~= nil and inst.net._celestialscion_defeated or nil
-	return defeated ~= nil and defeated:value()
+	return GetNetFlag(inst, "_celestialscion_defeated")
+end
+
+local function IsCharlieDefeated(inst)
+	if inst.ismastersim then
+		return inst.components.charlie_tracker:IsCharlieDefeated()
+	end
+	return GetNetFlag(inst, "_charlie_defeated")
 end
 
 AddShardModRPCHandler("nightstories", "celestialscionprogress", function(shardid, defeated)
@@ -112,6 +123,7 @@ end)
 
 AddPrefabPostInit("world", function(inst)
 	inst.IsCelestialScionDefeated = IsCelestialScionDefeated
+	inst.IsCharlieDefeated = IsCharlieDefeated
 
 	if not inst.ismastersim then
 		return
@@ -144,12 +156,19 @@ AddPrefabPostInit("world", function(inst)
 	inst:DoTaskInTime(0, SyncCelestialScionProgress)
 end)
 
-local function AddCelestialScionNetvar(inst)
+local function AddDefeatNetvars(inst)
 	inst._celestialscion_defeated = net_bool(inst.GUID, "world_network.celestialscion_defeated")
+	-- Vanilla prefabs/shard_network.lua:fn (768513): spawns only on servers, so clients never receive shard_charlieinfo
+	inst._charlie_defeated = net_bool(inst.GUID, "world_network.charlie_defeated")
 	if TheWorld.ismastersim then
 		inst._celestialscion_defeated:set(TheWorld._celestialscion_defeated == true)
+		local function SyncCharlieDefeated(_, data)
+			inst._charlie_defeated:set(data.isdefeated == true)
+		end
+		inst:ListenForEvent("master_charlieinfoupdate", SyncCharlieDefeated, TheWorld)
+		inst:ListenForEvent("secondary_charlieinfoupdate", SyncCharlieDefeated, TheWorld)
 	end
 end
 
-AddPrefabPostInit("forest_network", AddCelestialScionNetvar)
-AddPrefabPostInit("cave_network", AddCelestialScionNetvar)
+AddPrefabPostInit("forest_network", AddDefeatNetvars)
+AddPrefabPostInit("cave_network", AddDefeatNetvars)
