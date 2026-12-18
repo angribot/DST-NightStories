@@ -597,8 +597,26 @@ do
 	local bosses = { rocky_boss = true, bat_boss = true, worm_boss_head = true }
 	local redirects = { batbosscave = "bat_boss", worm_boss_dirt = "worm_boss_head" }
 
+	local OCCUPY_FRAME = 8
+	local PERFORM_FRAME = 53
+	local DECAY_MARGIN = math.ceil((PERFORM_FRAME - OCCUPY_FRAME) * FRAMES)
+
+	local corruptions, transmutation
+
+	local function IsReady(doer)
+		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart()
+	end
+
+	local function GetCheapestCost()
+		local cheapest = TUNING[transmutation.cost]
+		for _, corruption in ipairs(corruptions) do
+			cheapest = math.min(cheapest, TUNING[corruption.cost])
+		end
+		return cheapest
+	end
+
 	local function CanCast(doer)
-		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart() and doer:GetNightmare() >= TUNING.MIOTAN_HEART_CORRUPTION_COST
+		return IsReady(doer) and doer:GetNightmare() > GetCheapestCost() + DECAY_MARGIN
 	end
 
 	local function CanTarget(target)
@@ -636,13 +654,7 @@ do
 		end
 	end
 
-	AddComponentAction(
-		"SCENE",
-		"lootdropper",
-		Collect(function(inst)
-			return bosses[inst.prefab] and CanTarget(inst)
-		end)
-	)
+	AddComponentAction("SCENE", "lootdropper", Collect(CanTarget))
 	AddComponentAction(
 		"SCENE",
 		"inspectable",
@@ -687,6 +699,10 @@ do
 			mem.boss:PushEventImmediate("interruptcorruption")
 		end
 		mem.boss = nil
+		if mem.figure and mem.figure:IsValid() then
+			mem.figure:PushEvent("forcechessstruggle", false)
+		end
+		mem.figure = nil
 	end
 
 	local function OwnsBoss(target, boss)
@@ -714,29 +730,27 @@ do
 		end
 	end
 
-	local function TryStunBoss(inst)
-		local mem = inst.sg.statemem
-		local act = mem.cast
-		if inst.bufferedaction ~= act or not act:IsValid() or not CanCast(inst) then
-			return
-		end
-		local boss = ResolveBoss(act.target, inst)
+	local function StunBoss(target, inst, mem)
+		local boss = ResolveBoss(target, inst)
 		if not boss or boss.sg:HasAnyStateTag("stalkercorruptingstun", "stalkercorrupting") then
-			return
+			return false
 		end
 		boss:PushEventImmediate("stalker_corruption_stun")
-		if boss.sg:HasStateTag("stalkercorruptingstun") then
-			mem.boss = boss
-			mem.target = act.target
-			mem.stun = boss.sg.statemem
-			mem.stun.mioheartcorrupt = true
-			mem.release = function()
-				Release(mem)
-			end
-			act:AddFailAction(mem.release)
-			inst:ListenForEvent("onremove", mem.release)
-			inst:ListenForEvent("enterlimbo", mem.release)
+		if not boss.sg:HasStateTag("stalkercorruptingstun") then
+			return false
 		end
+		mem.boss = boss
+		mem.target = target
+		mem.stun = boss.sg.statemem
+		mem.stun.mioheartcorrupt = true
+		return true
+	end
+
+	-- Vanilla components/corruption.lua:Corruption:OnTargetCorruptable (768513): makes a moon-event figure struggle while the King's Staff casts
+	local function Struggle(figure, inst, mem)
+		figure:PushEvent("forcechessstruggle", true)
+		mem.figure = figure
+		return true
 	end
 
 	local function StillTargets(target, boss, inst)
@@ -756,9 +770,7 @@ do
 		local inst, organ = act.doer, act.target or act.invobject
 		local inventory = inst.components.inventory
 		if
-			inst.sg.statemem.cast ~= act
-			or not CanCast(inst)
-			or not CanTransmute(organ)
+			not CanTransmute(organ)
 			or organ.marking ~= nil
 			-- Vanilla prefabs/atrium_ritual_organs.lua:Consume (768513): clears marking but keeps the organ until its consume animation ends
 			or not organ.persists
@@ -791,27 +803,14 @@ do
 			replacement.components.inventoryitem:SetLanded(false, true)
 		end
 		replacement:PushEvent("on_loot_dropped", { dropper = inst })
-		inst:ChangeNightmare(-TUNING.MIOTAN_HEART_CORRUPTION_COST)
 		return true
 	end
 
-	function action.fn(act)
-		local target = act.target or act.invobject
-		if target and organs[target.prefab] then
-			return Transmute(act)
-		end
+	local function CorruptBoss(act)
 		local inst = act.doer
 		local mem = inst.sg.statemem
 		local boss = mem.boss
-		if
-			mem.cast ~= act
-			or not OwnsStun(mem)
-			or not CanCast(inst)
-			or not CanTarget(boss)
-			or not IsStalkerCorruptable(boss, inst)
-			or mem.target ~= act.target
-			or not StillTargets(act.target, boss, inst)
-		then
+		if not OwnsStun(mem) or not CanTarget(boss) or not IsStalkerCorruptable(boss, inst) or mem.target ~= act.target or not StillTargets(act.target, boss, inst) then
 			return false
 		end
 		boss:PushEventImmediate("startcorruption")
@@ -820,7 +819,109 @@ do
 		end
 		mem.boss = nil
 		boss.sg.statemem.mioheartcorrupt = true
-		inst:ChangeNightmare(-TUNING.MIOTAN_HEART_CORRUPTION_COST)
+		return true
+	end
+
+	-- Vanilla components/corruption.lua:DURATION (768513): forces the nightmare state for 99999 seconds instead of math.huge
+	local NIGHTMARE_DURATION = 99999
+
+	local function Corruption(cost, test, effect, occupy)
+		return {
+			cost = cost,
+			test = test,
+			occupy = occupy,
+			fn = function(act)
+				local target = act.target
+				local match = CanTarget(target) and test(target, act.doer)
+				return match and effect(target, match)
+			end,
+		}
+	end
+
+	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (768513): picks its effect in this order but never reports which one applies, which Mio's cost needs
+	corruptions = {
+		{ cost = "KING_CANE_CORRUPT_BLIGHTED_COOLDOWN", test = IsStalkerCorruptable, occupy = StunBoss, fn = CorruptBoss },
+		Corruption("KING_CANE_CORRUPT_NIGHTMARE_COOLDOWN", function(target)
+			return target.has_nightmare_state
+		end, function(target)
+			target:PushEvent("ms_forcenightmarestate", { duration = NIGHTMARE_DURATION })
+			return true
+		end),
+		Corruption("KING_CANE_CORRUPT_FISSURE_COOLDOWN", function(target)
+			local manager = TheWorld.components.shadowthrallmanager
+			return manager and manager:IsRegisteredFissure(target) and manager
+		end, function(target, manager)
+			if not manager:ControlFissure(target) then
+				return false
+			end
+			manager:OnDreadstoneMineCooldown()
+			return true
+		end),
+		Corruption("KING_CANE_CORRUPT_CHESSPIECE_COOLDOWN", function(target)
+			return target:HasTag("chess_moonevent")
+		end, function(target)
+			target:PushEvent("shadowchessroar")
+			return true
+		end, Struggle),
+		Corruption("KING_CANE_CORRUPT_CHESSPIECE_COOLDOWN", function(target)
+			return target:HasTag("chess")
+		end, function(target)
+			target:PushEvent("ms_becomeshadowchess")
+			return true
+		end),
+	}
+
+	transmutation = { cost = "KING_CANE_CORRUPT_BLIGHTED_COOLDOWN", fn = Transmute }
+
+	local function FindCorruption(target, inst)
+		if organs[target.prefab] then
+			return transmutation
+		end
+		if CanTarget(target) then
+			for _, corruption in ipairs(corruptions) do
+				if corruption.test(target, inst) then
+					return corruption
+				end
+			end
+		end
+	end
+
+	local function CanAfford(inst, corruption, margin)
+		return IsReady(inst) and inst:GetNightmare() >= TUNING[corruption.cost] + margin
+	end
+
+	local function Occupy(inst)
+		local mem = inst.sg.statemem
+		local act = mem.cast
+		if inst.bufferedaction ~= act or not act:IsValid() then
+			return
+		end
+		local target = act.target or act.invobject
+		local corruption = FindCorruption(target, inst)
+		if not corruption or not CanAfford(inst, corruption, DECAY_MARGIN) then
+			inst:PushEvent("actionfailed", { action = act })
+			inst.sg:GoToState("idle")
+			return
+		end
+		mem.corruption = corruption
+		if corruption.occupy and corruption.occupy(target, inst, mem) then
+			mem.release = function()
+				Release(mem)
+			end
+			act:AddFailAction(mem.release)
+			inst:ListenForEvent("onremove", mem.release)
+			inst:ListenForEvent("enterlimbo", mem.release)
+		end
+	end
+
+	function action.fn(act)
+		local inst = act.doer
+		local mem = inst.sg.statemem
+		local corruption = mem.corruption
+		if mem.cast ~= act or not corruption or not CanAfford(inst, corruption, 0) or not corruption.fn(act) then
+			return false
+		end
+		inst:ChangeNightmare(-TUNING[corruption.cost])
 		return true
 	end
 
@@ -850,14 +951,14 @@ do
 				fx.entity:SetParent(inst.entity)
 				inst.sg.statemem.spellfx = fx
 			end),
-			FrameEvent(8, TryStunBoss),
+			FrameEvent(OCCUPY_FRAME, Occupy),
 			FrameEvent(15, function(inst)
 				local light = SpawnPrefab("staff_castinglight")
 				light.Transform:SetPosition(inst.Transform:GetWorldPosition())
 				light:SetUp({ 102 / 255, 16 / 255, 16 / 255 }, 1.2, 0.33)
 				inst.sg.statemem.spelllight = light
 			end),
-			FrameEvent(53, function(inst)
+			FrameEvent(PERFORM_FRAME, function(inst)
 				local mem = inst.sg.statemem
 				if inst.bufferedaction ~= mem.cast or not inst:PerformBufferedAction() then
 					Release(mem)
