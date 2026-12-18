@@ -144,12 +144,31 @@ AddPrefabPostInit("world", function(inst)
 	inst:DoTaskInTime(0, SyncCelestialScionProgress)
 end)
 
-local function AddCelestialScionNetvar(inst)
+local function IsCharlieDefeated(inst)
+	if inst.ismastersim then
+		return inst.components.charlie_tracker:IsCharlieDefeated()
+	end
+	local defeated = inst.net ~= nil and inst.net._charlie_defeated or nil
+	return defeated ~= nil and defeated:value()
+end
+
+AddPrefabPostInit("world", function(inst)
+	inst.IsCharlieDefeated = IsCharlieDefeated
+end)
+
+local function AddNetvars(inst)
 	inst._celestialscion_defeated = net_bool(inst.GUID, "world_network.celestialscion_defeated")
+	-- Vanilla prefabs/shard_network.lua:fn (768513): spawns only on servers, so clients never receive shard_charlieinfo
+	inst._charlie_defeated = net_bool(inst.GUID, "world_network.charlie_defeated")
 	if TheWorld.ismastersim then
 		inst._celestialscion_defeated:set(TheWorld._celestialscion_defeated == true)
+		local function SyncCharlieDefeated(_, data)
+			inst._charlie_defeated:set(data.isdefeated == true)
+		end
+		inst:ListenForEvent("master_charlieinfoupdate", SyncCharlieDefeated, TheWorld)
+		inst:ListenForEvent("secondary_charlieinfoupdate", SyncCharlieDefeated, TheWorld)
 	end
 end
 
-AddPrefabPostInit("forest_network", AddCelestialScionNetvar)
-AddPrefabPostInit("cave_network", AddCelestialScionNetvar)
+AddPrefabPostInit("forest_network", AddNetvars)
+AddPrefabPostInit("cave_network", AddNetvars)

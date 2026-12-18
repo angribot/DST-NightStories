@@ -21,7 +21,7 @@ NS_ACTIONS = {
 	FUELPOCKETWATCH = Action({ priority = 3, rmb = true }),
 	MUTATETOTEM = Action({ priority = 3, rmb = true }),
 	TOGGLETOTEM = Action({ mount_valid = true }),
-	MIOHEARTCORRUPT = Action({ priority = -1, distance = 20, mount_valid = true, invalid_hold_action = true, rmb = true }),
+	MIOHEARTCORRUPT = Action({ priority = 2, distance = 20, mount_valid = true, invalid_hold_action = true, rmb = true }),
 	SPICE = Action({ mount_valid = true }),
 }
 
@@ -446,12 +446,6 @@ AddComponentAction("USEITEM", "fuel", function(inst, doer, target, actions, righ
 	end
 end)
 
-AddComponentAction("INVENTORY", "inventoryitem", function(inst, doer, actions)
-	if can_devour(inst, doer) then
-		table.insert(actions, NS_ACTIONS.MIODEVOUR)
-	end
-end)
-
 AddComponentAction("INVENTORY", "nightfuel", function(inst, doer, actions, right)
 	if
 		doer.replica.inventory
@@ -611,16 +605,58 @@ do
 		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not IsEntityDead(target.worm or target)
 	end
 
-	local function Collect(targets)
+	local organs = { "atrium_ritual_organ_rocky", "atrium_ritual_organ_bat", "atrium_ritual_organ_worm" }
+	local next_organs = {}
+	for i, organ in ipairs(organs) do
+		next_organs[organ] = organs[i % #organs + 1]
+	end
+
+	-- Vanilla prefabs/atrium_ritual_organs.lua:SetInRitual (768513): keeps the ritual in the server-only marking field; clients see only the animations
+	local ritual_anims = { "_rise", "_rise_idle", "_consume" }
+
+	local function IsInRitual(organ)
+		local name = organ.prefab:sub(#"atrium_ritual_organ_" + 1)
+		for _, anim in ipairs(ritual_anims) do
+			if organ.AnimState:IsCurrentAnimation(name .. anim) then
+				return true
+			end
+		end
+		return false
+	end
+
+	local function CanTransmute(organ)
+		return next_organs[organ.prefab] ~= nil and TheWorld:IsCharlieDefeated() and not IsInRitual(organ)
+	end
+
+	local function Collect(test)
 		return function(inst, doer, actions, right)
-			if right and targets[inst.prefab] and CanTarget(inst) and CanCast(doer) then
+			if right and test(inst) and CanCast(doer) then
 				table.insert(actions, action)
 			end
 		end
 	end
 
-	AddComponentAction("SCENE", "lootdropper", Collect(bosses))
-	AddComponentAction("SCENE", "inspectable", Collect(redirects))
+	AddComponentAction(
+		"SCENE",
+		"lootdropper",
+		Collect(function(inst)
+			return bosses[inst.prefab] and CanTarget(inst)
+		end)
+	)
+	AddComponentAction(
+		"SCENE",
+		"inspectable",
+		Collect(function(inst)
+			return redirects[inst.prefab] and CanTarget(inst) or CanTransmute(inst)
+		end)
+	)
+	AddComponentAction("INVENTORY", "inventoryitem", function(inst, doer, actions)
+		if can_devour(inst, doer) then
+			table.insert(actions, NS_ACTIONS.MIODEVOUR)
+		elseif CanTransmute(inst) and CanCast(doer) and doer.replica.inventory:GetActiveItem() ~= inst then
+			table.insert(actions, action)
+		end
+	end)
 
 	-- Vanilla stategraph.lua:StateGraphInstance:GoToState (765779): every transition creates fresh statemem, even when re-entering the same stun.
 	local function OwnsStun(mem)
@@ -715,7 +751,49 @@ do
 		return CanTarget(target) and IsStalkerCorruptable(target, inst) and target:RedirectStalkerCorruption() == boss
 	end
 
+	local function Transmute(act)
+		local inst, organ = act.doer, act.target or act.invobject
+		local inventory = inst.components.inventory
+		if
+			inst.sg.statemem.cast ~= act
+			or not CanCast(inst)
+			or not CanTransmute(organ)
+			-- Vanilla prefabs/atrium_ritual_organs.lua:Consume (768513): clears marking but keeps the organ until its consume animation ends
+			or organ.marking ~= nil
+			or not organ.persists
+		then
+			return false
+		end
+		local owner
+		if act.invobject then
+			if not inventory:CanAccessItem(organ) or inventory:GetActiveItem() == organ then
+				return false
+			end
+			owner = organ.components.inventoryitem:GetContainer()
+		elseif organ.components.inventoryitem:IsHeld() then
+			return false
+		end
+
+		local replacement = SpawnPrefab(next_organs[organ.prefab])
+		if owner then
+			local slot = owner:GetItemSlot(organ)
+			organ:Remove()
+			owner:GiveItem(replacement, slot)
+		else
+			replacement.Transform:SetPosition(organ.Transform:GetWorldPosition())
+			organ:Remove()
+			replacement.components.inventoryitem:SetLanded(false, true)
+		end
+		replacement:PushEvent("on_loot_dropped", { dropper = inst })
+		inst:ChangeNightmare(-TUNING.MIOTAN_HEART_CORRUPTION_COST)
+		return true
+	end
+
 	function action.fn(act)
+		local target = act.target or act.invobject
+		if target and next_organs[target.prefab] then
+			return Transmute(act)
+		end
 		local inst = act.doer
 		local mem = inst.sg.statemem
 		local boss = mem.boss
