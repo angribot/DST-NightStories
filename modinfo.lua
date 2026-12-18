@@ -6,18 +6,20 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.3"
+version = "1.99.4"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- Civi 滑冰时不能使用水晶共鸣
+- 达米和澪的部分台词更贴合角色
+
+最近更新：
 - 注能黑暗图腾和注能光明图腾的范围特效更细密
 - 影背包换上新外观
 - 修复友爱戒指注能出的图腾不生效的问题
 - 澪加速时国王魔杖显示暗影传送
-
-最近更新：
 - 友爱戒指、注能黑暗图腾和注能光明图腾换上新外观
 - 澪可以从打开的容器里净化、腐化国王魔杖和吞噬附身暗影心房
 - 澪吞噬附身暗影心房可获得梦魇之心
@@ -28,12 +30,14 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
+- Civi can't use Crystal Resonance while ice skating
+- Some of Dummy's and Mio's lines fit their characters better
+
+Recent Changes:
 - The Infused Dark Totem and Infused Light Totem show a finer range ring
 - The Night Pack gets new art
 - Fix totems infused from a Ring of Friendship staying inactive
 - The King's Staff shows Shadowpoof for a boosted Mio
-
-Recent Changes:
 - The Ring of Friendship, Infused Dark Totem and Infused Light Totem get new art
 - Mio can purify and corrupt the King's Staff and devour a Possessed Shadow Atrium from open containers
 - Mio gains the Nightmare Heart by devouring a Possessed Shadow Atrium
