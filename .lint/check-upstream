@@ -17,6 +17,8 @@ mainfunctions.lua, and a mod is the entry whose modinfo.lua name starts with
 the source name. Comments whose source is not listed there are reported as
 unchecked without failing the run, unless an entry matches no source, which
 usually means a mod was renamed.
+
+<symbol> names a function, or a stategraph state by its name field.
 EOF
 }
 
@@ -87,6 +89,28 @@ function_range() {
             if (at > 0) return 1
             at = index(line, symbol " = function")
             return at == 1 || (at > 1 && substr(line, at - 1, 1) ~ /[ \t]/)
+        }
+        function width(line, i, w, c) {
+            for (i = 1; i <= length(line); i++) {
+                c = substr(line, i, 1)
+                if (c == "\t") w += 4
+                else if (c == " ") w++
+                else break
+            }
+            return w
+        }
+        !start && index($0, "name = \"" symbol "\"") {
+            start = NR
+            state = 1
+            indent = width($0)
+            next
+        }
+        state && /[^ \t]/ {
+            if (width($0) < indent) {
+                print start "," NR
+                exit
+            }
+            next
         }
         !start && defines($0) {
             start = NR

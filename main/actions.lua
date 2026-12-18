@@ -61,7 +61,7 @@ end
 local blink_map_stroverridefn = ACTIONS.BLINK_MAP.stroverridefn
 ACTIONS.BLINK_MAP.stroverridefn = function(act)
 	if is_shadowpoof(act) then
-		-- Too Strong Fixed main/modules/blink_map.lua:BLINK_MAP.stroverridefn (cd79101): shows one use for a corrupted King's Staff
+		-- Too Strong Fixed main/modules/blink_map.lua:ACTIONS.BLINK_MAP.stroverridefn (cd79101): shows one use for a corrupted King's Staff
 		local uses = act.invobject:HasTag("corrupted") and 1 or act.distancecount
 		return subfmt(STRINGS.ACTIONS.BLINK_MAP.FUEL, { uses = uses })
 	end
@@ -746,7 +746,7 @@ do
 		end
 	end
 
-	-- Vanilla stategraphs/SGwilson.lua:mermbuffcastspell (765779): use shadow FX without an item and the King's Staff's 8/53/69 frame timing.
+	-- Vanilla stategraphs/SGwilson.lua:mermbuffcastspell (768513): use shadow FX without an item and the King's Staff's 8/53/69 frame timing.
 	local cast = State({
 		name = "miobosscorrupt",
 		tags = { "doing", "busy", "canrotate" },
@@ -814,7 +814,7 @@ do
 		end,
 	})
 
-	-- Vanilla stategraphs/SGwilson_client.lua:mermbuffcastspell (765779): match the dedicated server state for staffless corruption.
+	-- Vanilla stategraphs/SGwilson_client.lua:mermbuffcastspell (768513): match the dedicated server state for staffless corruption.
 	local preview = State({
 		name = cast.name,
 		tags = { "doing", "busy", "canrotate" },

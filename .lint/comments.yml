@@ -8,5 +8,5 @@ rule:
     any:
       - regex: '^---@'
       - all:
-          - regex: '^-- (Vanilla|Glassic API|Too Strong Fixed|Island Adventures) [\w./-]+\.lua:[\w.:]+ \([\w.]+\): \S'
+          - regex: '^-- (Vanilla|Glassic API|Too Strong Fixed|Island Adventures) [\w./-]+\.lua:[\w.:\[\]]+ \([\w.]+\): \S'
           - regex: '^.{1,160}$'

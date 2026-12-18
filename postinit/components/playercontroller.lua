@@ -13,7 +13,7 @@ AddComponentPostInit("playercontroller", function(pc)
 	end
 	local pressed = pc.IsControlPressed
 	function pc:IsControlPressed(control)
-		-- Vanilla components/playercontroller.lua:PlayerController:OnUpdate (765779): attack polls IsControlPressed, action polls TheInput and calls OnControl.
+		-- Vanilla components/playercontroller.lua:PlayerController:OnUpdate (768513): attack polls IsControlPressed, action polls TheInput and calls OnControl.
 		if control == CONTROL_CONTROLLER_ATTACK and heldByPanel(self, control) then
 			return false
 		end
