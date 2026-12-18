@@ -780,9 +780,15 @@ do
 			organ:Remove()
 			owner:GiveItem(replacement, slot)
 		else
-			replacement.Transform:SetPosition(organ.Transform:GetWorldPosition())
+			local x, y, z = organ.Transform:GetWorldPosition()
+			replacement.Transform:SetPosition(x, y, z)
 			organ:Remove()
 			replacement.components.inventoryitem:SetLanded(false, true)
+			-- Vanilla prefabs/rabbit.lua:DoShadowFx (768513): the transition FX of a small creature turning into its shadow form
+			local fx = SpawnPrefab("statue_transition_2")
+			fx.Transform:SetPosition(x, y, z)
+			fx.Transform:SetScale(0.5, 0.5, 0.5)
+			SpawnPrefab("shadow_despawn").Transform:SetPosition(x, y, z)
 		end
 		replacement:PushEvent("on_loot_dropped", { dropper = inst })
 		inst:ChangeNightmare(-TUNING.MIOTAN_HEART_CORRUPTION_COST)
