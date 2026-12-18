@@ -781,14 +781,14 @@ do
 			organ:Remove()
 			owner:GiveItem(replacement, slot)
 		else
-			local x, y, z = organ.Transform:GetWorldPosition()
-			replacement.Transform:SetPosition(x, y, z)
+			replacement.Transform:SetPosition(organ.Transform:GetWorldPosition())
+			-- Vanilla prefabs/rabbit.lua:fn (768513): reaches the local DoShadowFx only through its OnForceNightmareState listener
+			local DoShadowFx = devassert(UpvalueUtil.GetUpvalue(Prefabs.rabbit.fn, "OnForceNightmareState.DoShadowFx"), "Could not find the rabbit's shadow FX")
+			if DoShadowFx then
+				DoShadowFx(organ, false)
+			end
 			organ:Remove()
 			replacement.components.inventoryitem:SetLanded(false, true)
-			local fx = SpawnPrefab("statue_transition_2")
-			fx.Transform:SetPosition(x, y, z)
-			fx.Transform:SetScale(0.5, 0.5, 0.5)
-			SpawnPrefab("shadow_despawn").Transform:SetPosition(x, y, z)
 		end
 		replacement:PushEvent("on_loot_dropped", { dropper = inst })
 		inst:ChangeNightmare(-TUNING.MIOTAN_HEART_CORRUPTION_COST)
