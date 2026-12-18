@@ -6,15 +6,17 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.5"
+version = "1.99.6"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 澪可以转化枯萎钳爪、枯萎喉头和枯萎内脏
+- 澪可以徒手腐化更多目标
+- Civi 随时可以转化红宝石和蓝宝石
 
 最近更新：
+- 澪可以转化枯萎钳爪、枯萎喉头和枯萎内脏
 - Civi 滑冰时不能使用水晶共鸣
 - 达米和澪的部分台词更贴合角色
 - 注能黑暗图腾和注能光明图腾的范围特效更细密
@@ -31,9 +33,11 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
-- Mio can transmute the Blighted Claw, Blighted Larynx and Blighted Guts
+- Mio can corrupt more targets bare-handed
+- Civi can convert Red and Blue Gems anywhere
 
 Recent Changes:
+- Mio can transmute the Blighted Claw, Blighted Larynx and Blighted Guts
 - Civi can't use Crystal Resonance while ice skating
 - Some of Dummy's and Mio's lines fit their characters better
 - The Infused Dark Totem and Infused Light Totem show a finer range ring
