@@ -943,6 +943,7 @@ do
 			inst.components.locomotor:Stop()
 			inst.AnimState:PlayAnimation("cointoss_pre")
 			inst.AnimState:PushAnimation("cointoss", false)
+			inst.SoundEmitter:KillSound("mermcastspellsound")
 			inst.SoundEmitter:PlaySound("meta4/casting/shadow", "mermcastspellsound")
 		end,
 		timeline = {
