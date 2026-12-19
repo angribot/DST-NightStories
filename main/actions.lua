@@ -822,7 +822,7 @@ do
 		return true
 	end
 
-	-- Vanilla components/corruption.lua:DURATION (768513): forces the nightmare state for 99999 seconds instead of math.huge
+	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (768736): forces the nightmare state for 99999 seconds instead of math.huge
 	local NIGHTMARE_DURATION = 99999
 
 	local function Corruption(cost, test, effect, occupy)
