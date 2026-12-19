@@ -6,16 +6,18 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.7"
+version = "1.99.8"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 修复澪腐化时有时没有音效的问题
-- 优化澪腐化技能施法判定
+- 澪受到芜猴诅咒时保留梦魇之心
+- 澪换人时暗影心房像身上物品一样掉出
 
 最近更新：
+- 修复澪腐化时有时没有音效的问题
+- 优化澪腐化技能施法判定
 - 澪可以徒手腐化更多目标
 - Civi 随时可以转化红宝石和蓝宝石
 - 澪可以转化枯萎钳爪、枯萎喉头和枯萎内脏
@@ -35,10 +37,12 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
-- Fix Mio's corruption sometimes playing no sound
-- Improve the cast checks for Mio's corruption
+- Mio keeps the Nightmare Heart through the Wonkey curse
+- Mio's Shadow Atrium drops like carried items when she changes characters
 
 Recent Changes:
+- Fix Mio's corruption sometimes playing no sound
+- Improve the cast checks for Mio's corruption
 - Mio can corrupt more targets bare-handed
 - Civi can convert Red and Blue Gems anywhere
 - Mio can transmute the Blighted Claw, Blighted Larynx and Blighted Guts
