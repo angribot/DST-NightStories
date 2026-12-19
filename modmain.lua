@@ -78,6 +78,7 @@ local postinit = {
 	"prefabs/shadow_container",
 	"prefabs/staff_common",
 	"prefabs/voidcloth_boomerang",
+	"prefabs/wonkey",
 	"prefabs/world",
 	"screens/playerhud",
 	"stategraphs/SGstalker",

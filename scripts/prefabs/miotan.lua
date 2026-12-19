@@ -455,9 +455,24 @@ local function on_death(inst, data)
 end
 
 local function on_reroll(inst)
-	if inst:HasNightmareHeart() then
+	local heart = inst:HasNightmareHeart()
+	local swapper = inst.components.seamlessplayerswapper
+	-- Vanilla components/seamlessplayerswapper.lua:SeamlessPlayerSwapper:_StartSwap (768736): records the main character only before swapping to Wonkey
+	local cursed = swapper.main_data.prefab == inst.prefab
+	swapper.swap_data.miotan = cursed and heart and { nightmareheart = true } or nil
+	if heart then
 		set_nightmare(inst, 0, false, false)
-		SpawnPrefab("shadowheart").Transform:SetPosition(inst.Transform:GetWorldPosition())
+		if not cursed then
+			inst.components.inventory:DropItem(SpawnPrefab("shadowheart"), true, true)
+		end
+	end
+end
+
+local function on_seamless_swapped(inst)
+	local swap_data = inst.components.seamlessplayerswapper.swap_data
+	if swap_data.miotan then
+		swap_data.miotan = nil
+		set_nightmare(inst, 0, FindClosestQueenTorch(inst) ~= nil, true, "snapshot")
 	end
 end
 
@@ -527,6 +542,7 @@ local master_postinit = function(inst)
 	inst:ListenForEvent("ms_becameghost", refresh_coverage)
 	inst:ListenForEvent("ms_respawnedfromghost", reset_coverage)
 	inst:ListenForEvent("ms_playerreroll", on_reroll)
+	inst:ListenForEvent("ms_playerseamlessswaped", on_seamless_swapped)
 	inst.OnLongUpdate = on_long_update
 	inst.OnSave = on_save
 	inst.OnLoad = on_load
