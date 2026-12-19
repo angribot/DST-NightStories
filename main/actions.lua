@@ -599,7 +599,6 @@ do
 
 	local OCCUPY_FRAME = 8
 	local PERFORM_FRAME = 53
-	local DECAY_MARGIN = math.ceil((PERFORM_FRAME - OCCUPY_FRAME) * FRAMES)
 
 	local corruptions, transmutation
 
@@ -616,7 +615,7 @@ do
 	end
 
 	local function CanCast(doer)
-		return IsReady(doer) and doer:GetNightmare() > GetCheapestCost() + DECAY_MARGIN
+		return IsReady(doer) and doer:GetNightmare() >= GetCheapestCost()
 	end
 
 	local function CanTarget(target)
@@ -886,8 +885,8 @@ do
 		end
 	end
 
-	local function CanAfford(inst, corruption, margin)
-		return IsReady(inst) and inst:GetNightmare() >= TUNING[corruption.cost] + margin
+	local function CanAfford(inst, corruption)
+		return IsReady(inst) and inst:GetNightmare() >= TUNING[corruption.cost]
 	end
 
 	local function Occupy(inst)
@@ -898,7 +897,7 @@ do
 		end
 		local target = act.target or act.invobject
 		local corruption = FindCorruption(target, inst)
-		if not corruption or not CanAfford(inst, corruption, DECAY_MARGIN) then
+		if not corruption or not CanAfford(inst, corruption) then
 			inst:PushEvent("actionfailed", { action = act })
 			inst.sg:GoToState("idle")
 			return
@@ -918,7 +917,7 @@ do
 		local inst = act.doer
 		local mem = inst.sg.statemem
 		local corruption = mem.corruption
-		if mem.cast ~= act or not corruption or not CanAfford(inst, corruption, 0) or not corruption.fn(act) then
+		if mem.cast ~= act or not corruption or not IsReady(inst) or not corruption.fn(act) then
 			return false
 		end
 		inst:ChangeNightmare(-TUNING[corruption.cost])
