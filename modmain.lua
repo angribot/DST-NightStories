@@ -58,6 +58,7 @@ local postinit = {
 	"prefabs/antlion",
 	"prefabs/beargerfur_sack",
 	"prefabs/birdcage",
+	"prefabs/brilliance_projectile_fx",
 	"prefabs/charlie_boss",
 	"prefabs/dragonflychest",
 	"prefabs/dreadstone",
