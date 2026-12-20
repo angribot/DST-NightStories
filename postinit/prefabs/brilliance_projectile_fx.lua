@@ -6,24 +6,25 @@ GLOBAL.setfenv(1, GLOBAL)
 local patched = false
 
 local function IsShadowSubmissiveTo(target, attacker)
-	-- Vanilla components/playercontroller.lua:ValidateAttackTarget (768736): skips shadowsubmissive targets whose HostileToPlayerTest fails
+	-- Vanilla prefabs/willow_flame_fx.lua:settarget (768736): mimics player attack targeting by skipping shadowsubmissive targets whose HostileToPlayerTest fails
 	return target.HostileToPlayerTest ~= nil and target.components.shadowsubmissive ~= nil and not target:HostileToPlayerTest(attacker)
 end
 
 local function WrapTryBounce(trybounce)
-	return function(inst, x, z, attacker, target, ...)
+	return function(inst, x, z, attacker, target)
 		local combat = attacker.components.combat
 		if combat == nil or not attacker:IsValid() or attacker.prefab ~= "civi" or not attacker:HasTag("inherentshadowdominance") then
-			return trybounce(inst, x, z, attacker, target, ...)
+			trybounce(inst, x, z, attacker, target)
+			return
 		end
 		-- Vanilla prefabs/brilliance_projectile_fx.lua:TryBounce (768736): picks the next target only from those the attacker's combat:CanTarget accepts
-		local own = rawget(combat, "CanTarget")
-		local cantarget = combat.CanTarget
-		combat.CanTarget = function(self, v, ...)
-			return cantarget(self, v, ...) and not IsShadowSubmissiveTo(v, attacker)
+		local instance_can_target = rawget(combat, "CanTarget")
+		local can_target = combat.CanTarget
+		combat.CanTarget = function(self, v)
+			return can_target(self, v) and not IsShadowSubmissiveTo(v, attacker)
 		end
-		trybounce(inst, x, z, attacker, target, ...)
-		combat.CanTarget = own
+		trybounce(inst, x, z, attacker, target)
+		combat.CanTarget = instance_can_target
 	end
 end
 
