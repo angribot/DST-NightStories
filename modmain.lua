@@ -56,6 +56,7 @@ local postinit = {
 	-- prefabs
 	"prefabs/alterguardianhat",
 	"prefabs/antlion",
+	"prefabs/atrium_ritual_organs",
 	"prefabs/beargerfur_sack",
 	"prefabs/birdcage",
 	"prefabs/brilliance_projectile_fx",
@@ -77,6 +78,7 @@ local postinit = {
 	"prefabs/queen_torch",
 	"prefabs/sculptingtable",
 	"prefabs/shadow_container",
+	"prefabs/shadowheart",
 	"prefabs/staff_common",
 	"prefabs/voidcloth_boomerang",
 	"prefabs/wonkey",

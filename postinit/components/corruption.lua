@@ -1,6 +1,8 @@
 local AddComponentAction = AddComponentAction
 GLOBAL.setfenv(1, GLOBAL)
 
+local CorruptionUtil = require("nightstories/corruptionutil")
+
 local GEM_STATES = {
 	redgem = "red",
 	bluegem = "blue",
@@ -77,6 +79,10 @@ function Corruption:CorruptEnt(target, doer, ...)
 			return false
 		end
 		self.inst.components.rechargeable:Discharge(TUNING.KING_CANE_CORRUPT_CHESSPIECE_COOLDOWN)
+		return true
+	elseif target.prefab == "shadowheart" then
+		CorruptionUtil.PossessShadowHeart(target)
+		self.inst.components.rechargeable:Discharge(TUNING.KING_CANE_CORRUPT_SHADOWHEART_COOLDOWN)
 		return true
 	end
 	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (765779): resolves the proxy again at execution, after OnTargetCorruptable.
