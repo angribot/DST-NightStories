@@ -779,7 +779,7 @@ do
 		if organ.marking ~= nil or not organ.persists then
 			return false
 		end
-		local replacement = CorruptionUtil.Replace(organ, organs[organ.prefab].next)
+		local replacement = CorruptionUtil.CorruptInto(organ, organs[organ.prefab].next)
 		replacement:PushEvent("on_loot_dropped", { dropper = inst })
 		return true
 	end

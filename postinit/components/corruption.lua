@@ -80,7 +80,7 @@ function Corruption:CorruptEnt(target, doer, ...)
 		end
 		self.inst.components.rechargeable:Discharge(TUNING.KING_CANE_CORRUPT_CHESSPIECE_COOLDOWN)
 		return true
-	elseif target ~= nil and target.prefab == "shadowheart" then
+	elseif target.prefab == "shadowheart" then
 		CorruptionUtil.PossessShadowHeart(target)
 		self.inst.components.rechargeable:Discharge(TUNING.KING_CANE_CORRUPT_FISSURE_COOLDOWN)
 		return true

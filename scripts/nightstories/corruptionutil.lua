@@ -7,7 +7,7 @@ local function PlayCorruptionFx(inst)
 	inst.SoundEmitter:PlaySoundWithParams("dontstarve/wilson/use_kingcane", CORRUPTED_CAST_SOUND_PARAMS)
 end
 
-local function Replace(item, prefab)
+local function CorruptInto(item, prefab)
 	local container = item.components.inventoryitem:GetContainer()
 	local replacement = SpawnPrefab(prefab)
 	if container then
@@ -25,7 +25,7 @@ local function Replace(item, prefab)
 end
 
 local function PossessShadowHeart(heart)
-	local possessed = Replace(heart, "shadowheart_infused")
+	local possessed = CorruptInto(heart, "shadowheart_infused")
 	if not possessed.components.inventoryitem:IsHeld() then
 		possessed.sg:GoToState("stunned", GetRandomWithVariance(TUNING.SHADOWHEART_INFUSED_STUN_TIME, TUNING.SHADOWHEART_INFUSED_STUN_VARIANCE))
 	end
@@ -34,6 +34,6 @@ end
 
 return {
 	PlayCorruptionFx = PlayCorruptionFx,
-	Replace = Replace,
+	CorruptInto = CorruptInto,
 	PossessShadowHeart = PossessShadowHeart,
 }
