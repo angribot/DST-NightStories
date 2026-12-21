@@ -84,7 +84,7 @@ local function refresh(inst, paused)
 	local absorption = s.max / TUNING.CIVI_BASE_STATUS
 	c.eater:SetAbsorptionModifiers(absorption, absorption, absorption)
 	c.hunger:SetRate(s.hunger * TUNING.WILSON_HUNGER_RATE)
-	for _, food in ipairs(TUNING.CIVI_FAVOURITES) do
+	for _, food in ipairs(Crystals.favourites) do
 		c.foodaffinity:RemovePrefabAffinity(food[1])
 	end
 	if not paused then

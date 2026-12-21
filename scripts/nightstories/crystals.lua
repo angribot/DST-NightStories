@@ -1,4 +1,5 @@
 local Crystals = { items = { [2] = "darkcrystal", [3] = "lightcrystal", [4] = "horrorfuel", [5] = "purebrilliance" } }
+Crystals.favourites = { { "bonesoup", 1.1 }, { "meatballs", 1.24 }, { "voltgoatjelly", TUNING.AFFINITY_15_CALORIES_LARGE } }
 
 function Crystals.ItemId(item)
 	for id, prefab in pairs(Crystals.items) do
@@ -42,7 +43,7 @@ function Crystals.Stats(inst, paused)
 		load = n,
 		max = TUNING.CIVI_BASE_STATUS - n * TUNING.CIVI_LOAD_COST,
 		hunger = 1 - n * TUNING.CIVI_HUNGER_DISCOUNT,
-		favourite = TUNING.CIVI_FAVOURITES[1 + math.floor(n / 2)],
+		favourite = Crystals.favourites[1 + math.floor(n / 2)],
 		speed = TUNING.WILSON_RUN_SPEED + light * mult * TUNING.CIVI_SPEED,
 		attack = 1 + dark * mult * TUNING.CIVI_ATTACK,
 		duration = 1 + light * mult * TUNING.CIVI_DURATION,

@@ -235,6 +235,42 @@ local function on_king_cane_discharged(inst, staff)
 	end
 end
 
+local AUTO_REFUEL_TABLE = {
+	FUELED = {
+		player = {
+			armorskeleton = { trigger = 1 },
+			lantern = { trigger = 1 },
+			lighter = { trigger = 1 },
+			minerhat = { trigger = 1 },
+			molehat = { trigger = 2, bonus = 2, cost = 2 },
+			nightstick = { trigger = 1 },
+			thurible = { trigger = 1 },
+			yellowamulet = { trigger = 1 },
+			purpleamulet = { trigger = 1 },
+			blueamulet = { trigger = 1 },
+			tophat = { trigger = 1 },
+			nightpack = { trigger = 1 },
+			darkamulet = { trigger = 1 },
+			lightamulet = { trigger = 1 },
+			bottlelantern = { trigger = 1 },
+		},
+		boat = {
+			boat_lantern = { trigger = 1 },
+			ironwind = { trigger = 2, cost = 2 },
+		},
+	},
+	FINITEUSES = {
+		player = {
+			orangestaff = { trigger = 1 },
+			orangeamulet = { trigger = 50, bonus = 50 },
+			horrorchain = { trigger = 100, bonus = 100, override_fuel = "horrorfuel" },
+			voidcloth_scythe = { trigger = 100, bonus = 100, override_fuel = "horrorfuel" },
+			sword_lunarplant = { trigger = 100, bonus = 100, override_fuel = "purebrilliance" },
+			staff_lunarplant = { trigger = 25, bonus = 25, override_fuel = "purebrilliance" },
+		},
+	},
+}
+
 local function auto_refuel(inst)
 	local inventory = inst.components.inventory
 	local staff = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
@@ -248,8 +284,8 @@ local function auto_refuel(inst)
 	local boat_container = get_boat_container(inst)
 	local boatequipslots = boat_container and boat_container.boatequipslots
 
-	local fueled_table = TUNING.MIOTAN_AUTO_REFUEL_TABLE.FUELED
-	local finiteuses_table = TUNING.MIOTAN_AUTO_REFUEL_TABLE.FINITEUSES
+	local fueled_table = AUTO_REFUEL_TABLE.FUELED
+	local finiteuses_table = AUTO_REFUEL_TABLE.FINITEUSES
 
 	for source, eslots in pairs({ player = player_eslots, boat = boatequipslots }) do
 		for _, target in pairs(eslots) do
