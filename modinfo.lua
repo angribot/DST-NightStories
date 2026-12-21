@@ -6,15 +6,18 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.9"
+version = "1.99.10"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- Civi 达到暗影亲和 3 以上时，亮茄魔杖弹射不再主动打向暗影生物
+- 包锅和厨师礼物包锅总能装下烹饪出的所有料理
+- 暗影心房可以被腐化成附身暗影心房
+- 澪转化枯萎器官和腐化影背包换上国王魔杖传送特效
 
 最近更新：
+- Civi 达到暗影亲和 3 以上时，亮茄魔杖弹射不再主动打向暗影生物
 - 澪受到芜猴诅咒时保留梦魇之心
 - 澪换人时暗影心房像身上物品一样掉出
 - 修复澪腐化时有时没有音效的问题
@@ -38,9 +41,12 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
-- Civi's Brightshade Staff bounces no longer seek out shadow creatures at Shadow Affinity 3 or higher
+- The Cooker's Bundling Wrap and Cooker's Gift Wrap always fit everything they cook
+- Shadow Atriums can be corrupted into Possessed Shadow Atriums
+- Mio's Blighted organ transmutation and Night Pack corruption use the King's Staff teleport effect
 
 Recent Changes:
+- Civi's Brightshade Staff bounces no longer seek out shadow creatures at Shadow Affinity 3 or higher
 - Mio keeps the Nightmare Heart through the Wonkey curse
 - Mio's Shadow Atrium drops like carried items when she changes characters
 - Fix Mio's corruption sometimes playing no sound
