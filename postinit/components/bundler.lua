@@ -32,14 +32,11 @@ local function handle_cook_gift(self)
 		product_spoilage = (spoilage_n <= 0 and 1) or (keepspoilage and spoilage_total / spoilage_n) or 1 - (1 - spoilage_total / spoilage_n) * 0.5
 	end
 
-	local lowest_stack, emptied_slots
+	local lowest_stack
 	for slot, item in pairs(self.bundlinginst.components.container.slots) do
 		local stack = item.components.stackable and item.components.stackable:StackSize() or 1
 		if lowest_stack == nil or stack < lowest_stack then
 			lowest_stack = stack
-			emptied_slots = 1
-		elseif stack == lowest_stack then
-			emptied_slots = emptied_slots + 1
 		end
 	end
 
@@ -47,10 +44,6 @@ local function handle_cook_gift(self)
 	local product_count = lowest_stack * (recipe.stacksize or 1)
 	local product = SpawnPrefab(product_prefab)
 	local product_maxsize = product.components.stackable.maxsize
-	if math.ceil(product_count / product_maxsize) > emptied_slots then
-		product:Remove()
-		return
-	end
 
 	for slot, item in pairs(self.bundlinginst.components.container.slots) do
 		if item.components.stackable then
@@ -59,6 +52,14 @@ local function handle_cook_gift(self)
 			item:Remove()
 		end
 	end
+
+	local container = self.bundlinginst.components.container
+	-- Vanilla components/bundler.lua:Bundler:OnFinishBundling (768736): wraps only the items in the container's first GetNumSlots() slots
+	local numslots = math.max(container:GetNumSlots(), GetTableSize(container.slots) + math.ceil(product_count / product_maxsize))
+	-- Vanilla components/container.lua:Container:WidgetSetup (768736): makes numslots read-only, lifting it only around its own SetNumSlots call
+	removesetter(container, "numslots")
+	container:SetNumSlots(numslots)
+	makereadonly(container, "numslots")
 
 	-- Not the best, but good enough
 	self.bundlinginst.components.container.finishing_bundling = true
