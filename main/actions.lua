@@ -8,6 +8,7 @@ GLOBAL.setfenv(1, GLOBAL)
 
 local UpvalueUtil = GlassicAPI.UpvalueUtil
 local cooking = require("cooking")
+local CorruptionUtil = require("nightstories/corruptionutil")
 
 NS_ACTIONS = {
 	GEMTRADE = Action({ priority = 3, mount_valid = true }),
@@ -600,16 +601,19 @@ do
 	local OCCUPY_FRAME = 8
 	local PERFORM_FRAME = 53
 
-	local corruptions, transmutation
+	local corruptions, transmutations
 
 	local function IsReady(doer)
 		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart()
 	end
 
 	local function GetCheapestCost()
-		local cheapest = TUNING[transmutation.cost]
+		local cheapest = math.huge
 		for _, corruption in ipairs(corruptions) do
 			cheapest = math.min(cheapest, TUNING[corruption.cost])
+		end
+		for _, transmutation in pairs(transmutations) do
+			cheapest = math.min(cheapest, TUNING[transmutation.cost])
 		end
 		return cheapest
 	end
@@ -641,8 +645,13 @@ do
 		return false
 	end
 
-	local function CanTransmute(organ)
-		return organs[organ.prefab] ~= nil and TheWorld:IsCharlieDefeated() and not IsInRitual(organ)
+	local function CanTransmuteOrgan(organ)
+		return TheWorld:IsCharlieDefeated() and not IsInRitual(organ)
+	end
+
+	local function CanTransmute(item)
+		local transmutation = transmutations[item.prefab]
+		return transmutation ~= nil and transmutation.test(item)
 	end
 
 	local function Collect(test)
@@ -765,44 +774,36 @@ do
 		return CanTarget(target) and IsStalkerCorruptable(target, inst) and target:RedirectStalkerCorruption() == boss
 	end
 
-	local function Transmute(act)
-		local inst, organ = act.doer, act.target or act.invobject
-		local inventory = inst.components.inventory
-		if
-			not CanTransmute(organ)
-			or organ.marking ~= nil
-			-- Vanilla prefabs/atrium_ritual_organs.lua:Consume (768513): clears marking but keeps the organ until its consume animation ends
-			or not organ.persists
-		then
+	local function TransmuteOrgan(organ, inst)
+		-- Vanilla prefabs/atrium_ritual_organs.lua:Consume (768513): clears marking but keeps the organ until its consume animation ends
+		if organ.marking ~= nil or not organ.persists then
 			return false
 		end
-		local owner
-		if act.invobject then
-			if not inventory:CanAccessItem(organ) or inventory:GetActiveItem() == organ then
-				return false
-			end
-			owner = organ.components.inventoryitem:GetContainer()
-		elseif organ.components.inventoryitem:IsHeld() then
-			return false
-		end
-
-		local replacement = SpawnPrefab(organs[organ.prefab].next)
-		if owner then
-			local slot = owner:GetItemSlot(organ)
-			organ:Remove()
-			owner:GiveItem(replacement, slot)
-		else
-			replacement.Transform:SetPosition(organ.Transform:GetWorldPosition())
-			-- Vanilla prefabs/rabbit.lua:fn (768513): reaches the local DoShadowFx only through its OnForceNightmareState listener
-			local DoShadowFx = devassert(UpvalueUtil.GetUpvalue(Prefabs.rabbit.fn, "OnForceNightmareState.DoShadowFx"), "Could not find the rabbit's shadow FX")
-			if DoShadowFx then
-				DoShadowFx(organ, false)
-			end
-			organ:Remove()
-			replacement.components.inventoryitem:SetLanded(false, true)
-		end
+		local replacement = CorruptionUtil.Replace(organ, organs[organ.prefab].next)
 		replacement:PushEvent("on_loot_dropped", { dropper = inst })
 		return true
+	end
+
+	local function Transmutation(cost, test, apply)
+		return {
+			cost = cost,
+			test = test,
+			fn = function(act)
+				local inst, item = act.doer, act.target or act.invobject
+				local inventory = inst.components.inventory
+				if not test(item) then
+					return false
+				end
+				if act.invobject then
+					if not inventory:CanAccessItem(item) or inventory:GetActiveItem() == item then
+						return false
+					end
+				elseif item.components.inventoryitem:IsHeld() then
+					return false
+				end
+				return apply(item, inst)
+			end,
+		}
 	end
 
 	local function CorruptBoss(act)
@@ -870,10 +871,19 @@ do
 		end),
 	}
 
-	transmutation = { cost = "KING_CANE_CORRUPT_BLIGHTED_COOLDOWN", fn = Transmute }
+	transmutations = {
+		shadowheart = Transmutation("KING_CANE_CORRUPT_FISSURE_COOLDOWN", function()
+			return true
+		end, CorruptionUtil.PossessShadowHeart),
+	}
+	local organ_transmutation = Transmutation("KING_CANE_CORRUPT_BLIGHTED_COOLDOWN", CanTransmuteOrgan, TransmuteOrgan)
+	for prefab in pairs(organs) do
+		transmutations[prefab] = organ_transmutation
+	end
 
 	local function FindCorruption(target, inst)
-		if organs[target.prefab] then
+		local transmutation = transmutations[target.prefab]
+		if transmutation then
 			return transmutation
 		end
 		if CanTarget(target) then
