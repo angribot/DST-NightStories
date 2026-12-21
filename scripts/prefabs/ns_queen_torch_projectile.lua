@@ -3,6 +3,7 @@ local assets = {
 	Asset("ANIM", "anim/ns_queen_torch_burst.zip"),
 }
 
+local AOE_RANGE_PADDING = 3
 local MUST_TAGS = { "_combat" }
 local NO_TAGS = { "INLIMBO", "wall", "notarget", "player", "companion", "flight", "invisible", "noattack", "hiding" }
 
@@ -56,7 +57,7 @@ local function Hit(self, target)
 	if inst:IsValid() then
 		local fx = SpawnPrefab("ns_queen_torch_burst")
 		fx.Transform:SetPosition(pos:Get())
-		for _, ent in ipairs(TheSim:FindEntities(pos.x, pos.y, pos.z, TUNING.QUEEN_TORCH_AOE_RADIUS + TUNING.QUEEN_TORCH_AOE_RANGE_PADDING, MUST_TAGS, NO_TAGS)) do
+		for _, ent in ipairs(TheSim:FindEntities(pos.x, pos.y, pos.z, TUNING.QUEEN_TORCH_AOE_RADIUS + AOE_RANGE_PADDING, MUST_TAGS, NO_TAGS)) do
 			if not IsAlive(attacker) or not weapon:IsValid() or weapon.components.weapon == nil then
 				break
 			end

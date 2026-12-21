@@ -1,6 +1,15 @@
+local EXCLUDE_DEBUFFS = {
+	buff_friendshiptotem_dark = true,
+	buff_friendshiptotem_light = true,
+	yoth_princesscooldown_buff = true,
+	wurt_terraform_cast_debuff = true,
+	buff_medal_suckingblood = true,
+	buff_medal_mermcurse = true,
+}
+
 local function Scale(buff, mult, previous)
 	local timer = buff.components.timer
-	if not timer or TUNING.CIVI_EXCLUDE_DEBUFFS[buff.prefab] then
+	if not timer or EXCLUDE_DEBUFFS[buff.prefab] then
 		return
 	end
 	local key = timer:TimerExists("buffover") and "buffover" or "regenover"

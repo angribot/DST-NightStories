@@ -534,7 +534,7 @@ local master_postinit = function(inst)
 	end
 
 	inst._maintenance_task = inst:DoPeriodicTask(1, on_update)
-	inst:DoPeriodicTask(TUNING.MIOTAN_TORCH_CHECK_PERIOD, refresh_coverage)
+	inst:DoPeriodicTask(0.2, refresh_coverage)
 	inst:DoTaskInTime(0, reset_coverage)
 	inst:ListenForEvent("equip", refresh_coverage)
 	inst:ListenForEvent("unequip", refresh_coverage)
