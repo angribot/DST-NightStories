@@ -872,7 +872,7 @@ do
 	}
 
 	transmutations = {
-		shadowheart = Transmutation("KING_CANE_CORRUPT_FISSURE_COOLDOWN", function()
+		shadowheart = Transmutation("KING_CANE_CORRUPT_SHADOWHEART_COOLDOWN", function()
 			return true
 		end, CorruptionUtil.PossessShadowHeart),
 	}
