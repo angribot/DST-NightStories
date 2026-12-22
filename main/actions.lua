@@ -668,6 +668,19 @@ do
 			return redirects[inst.prefab] and CanTarget(inst) or CanTransmute(inst)
 		end)
 	)
+
+	local function HandItemTakesRightClick(doer, target)
+		local item = doer.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
+		return item ~= nil and item:IsValid() and #doer.components.playeractionpicker:GetEquippedItemActions(target, item, true) > 0
+	end
+
+	-- Vanilla componentactions.lua:inventoryitem (768736): offers carrying a heavy item only on right click unless it has heavylift_lmb
+	AddComponentAction("SCENE", "inventoryitem", function(inst, doer, actions, right)
+		if not right and inst:HasTag("heavy") and CanTarget(inst) and CanCast(doer) and not HandItemTakesRightClick(doer, inst) then
+			table.insert(actions, ACTIONS.PICKUP)
+		end
+	end)
+
 	-- Vanilla componentactions.lua:AddComponentAction (768513): a mod's second collector for the same action type and component replaces its first
 	AddComponentAction("INVENTORY", "inventoryitem", function(inst, doer, actions)
 		if can_devour(inst, doer) then
