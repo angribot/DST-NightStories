@@ -215,6 +215,7 @@ local common_postinit = function(inst)
 	inst:AddTag("reader")
 	inst:AddTag("nightstorychar")
 	inst:AddTag("nightmare_twins")
+	inst:AddTag("player_shadow_aligned")
 	-- Minimap icon
 	inst.MiniMapEntity:SetIcon("dummy.tex")
 
