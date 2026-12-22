@@ -242,9 +242,7 @@ local function use_staff_material(act)
 	end
 	local purify = act.action == NS_ACTIONS.MIOPURIFY
 	local apply = purify and staff.MioPurify or staff.MioCorrupt
-	if not apply(staff, doer) then
-		return false
-	end
+	apply(staff, doer)
 	item.components.stackable:Get():Remove()
 	doer.SoundEmitter:PlaySound(purify and "aqol/new_test/gem" or "dontstarve/common/nightmareAddFuel")
 	return true
@@ -596,7 +594,7 @@ end)
 do
 	local action = NS_ACTIONS.MIOHEARTCORRUPT
 	local bosses = { rocky_boss = true, bat_boss = true, worm_boss_head = true }
-	local redirects = { batbosscave = "bat_boss", worm_boss_dirt = "worm_boss_head" }
+	local redirects = { batbosscave = true, worm_boss_dirt = true }
 
 	local OCCUPY_FRAME = 8
 	local PERFORM_FRAME = 53
@@ -717,20 +715,16 @@ do
 		if target.prefab == "worm_boss_dirt" then
 			return target.worm == boss.worm
 		end
-		local home = boss.components.homeseeker
-		return home ~= nil and home:GetHome() == target and target.components.childspawner:CountChildrenOutside(function(child)
-			return child == boss
-		end) > 0
+		return target.components.childspawner.childrenoutside[boss] ~= nil
 	end
 
 	local function ResolveBoss(target, inst)
 		if not target or not CanTarget(target) or not IsStalkerCorruptable(target, inst) then
 			return
 		end
-		local redirect = redirects[target.prefab]
-		if redirect then
+		if redirects[target.prefab] then
 			local boss = target:RedirectStalkerCorruption(inst)
-			if boss and boss:IsValid() and boss.prefab == redirect and OwnsBoss(target, boss) and CanTarget(boss) and IsStalkerCorruptable(boss, inst) then
+			if boss and boss:IsValid() and CanTarget(boss) and IsStalkerCorruptable(boss, inst) then
 				return boss
 			end
 		elseif bosses[target.prefab] then
@@ -748,7 +742,6 @@ do
 			return false
 		end
 		mem.boss = boss
-		mem.target = target
 		mem.stun = boss.sg.statemem
 		mem.stun.mioheartcorrupt = true
 		return true
@@ -810,7 +803,7 @@ do
 		local inst = act.doer
 		local mem = inst.sg.statemem
 		local boss = mem.boss
-		if not OwnsStun(mem) or not CanTarget(boss) or not IsStalkerCorruptable(boss, inst) or mem.target ~= act.target or not StillTargets(act.target, boss, inst) then
+		if not OwnsStun(mem) or not CanTarget(boss) or not IsStalkerCorruptable(boss, inst) or not StillTargets(act.target, boss, inst) then
 			return false
 		end
 		boss:PushEventImmediate("startcorruption")
@@ -969,9 +962,8 @@ do
 				inst.sg.statemem.spelllight = light
 			end),
 			FrameEvent(PERFORM_FRAME, function(inst)
-				local mem = inst.sg.statemem
-				if inst.bufferedaction ~= mem.cast or not inst:PerformBufferedAction() then
-					Release(mem)
+				if inst.bufferedaction == inst.sg.statemem.cast then
+					inst:PerformBufferedAction()
 				end
 			end),
 			FrameEvent(69, function(inst)

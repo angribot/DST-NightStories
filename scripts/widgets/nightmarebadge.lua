@@ -25,7 +25,7 @@ local NightmareBadge = Class(Badge, function(self, owner)
 		self:Refresh(data ~= nil)
 		if data and data.pulse == 1 then
 			self:PulseGreen()
-		elseif data and data.pulse == -1 then
+		elseif data and data.pulse == 2 then
 			self:PulseRed()
 		end
 	end, owner)

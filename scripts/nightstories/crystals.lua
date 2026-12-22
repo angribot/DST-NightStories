@@ -55,7 +55,7 @@ end
 
 function Crystals.TryFreeUse(inst, eslot)
 	local c = inst.components
-	if c.forgerepairable == nil or c.inventoryitem == nil then
+	if c.forgerepairable == nil then
 		return false
 	end
 	local owner = c.inventoryitem.owner

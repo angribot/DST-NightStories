@@ -43,7 +43,7 @@ local Corruption = require("components/corruption")
 
 local DoDelta = Corruption.DoDelta
 function Corruption:DoDelta(delta)
-	if self.inst.prefab == "king_cane" and self.inst._overpurified:value() then
+	if self.inst._overpurified:value() then
 		return
 	end
 	return DoDelta(self, delta)

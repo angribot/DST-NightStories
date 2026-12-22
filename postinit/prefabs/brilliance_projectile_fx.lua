@@ -12,12 +12,12 @@ end
 
 local function WrapTryBounce(trybounce)
 	return function(inst, x, z, attacker, target)
-		local combat = attacker.components.combat
-		if combat == nil or not attacker:IsValid() or attacker.prefab ~= "civi" or not attacker:HasTag("inherentshadowdominance") then
+		if attacker.prefab ~= "civi" or not attacker:IsValid() or not attacker:HasTag("inherentshadowdominance") then
 			trybounce(inst, x, z, attacker, target)
 			return
 		end
 		-- Vanilla prefabs/brilliance_projectile_fx.lua:TryBounce (768736): picks the next target only from those the attacker's combat:CanTarget accepts
+		local combat = attacker.components.combat
 		local instance_can_target = rawget(combat, "CanTarget")
 		local can_target = combat.CanTarget
 		combat.CanTarget = function(self, v)

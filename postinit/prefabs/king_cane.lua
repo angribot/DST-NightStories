@@ -41,30 +41,20 @@ local function OnCast(inst, data)
 end
 
 local function MioPurify(inst, doer)
-	if not inst:CanMioPurify() then
-		return false
-	end
-	local heart = doer:HasNightmareHeart()
-	local overpurify = heart and doer:IsNightmareBoosted()
 	inst.components.corruption:MakeUncorrupted()
-	if overpurify then
-		inst.components.timer:StartTimer("overpurified", TUNING.KING_CANE_OVERPURIFY_DURATION)
-		RefreshOverpurification(inst)
-	end
-	if heart then
+	if doer:HasNightmareHeart() then
+		if doer:IsNightmareBoosted() then
+			inst.components.timer:StartTimer("overpurified", TUNING.KING_CANE_OVERPURIFY_DURATION)
+			RefreshOverpurification(inst)
+		end
 		doer:ChangeNightmare(TUNING.KING_CANE_PURIFY_NIGHTMARE)
 	end
-	return true
 end
 
-local function MioCorrupt(inst, doer)
-	if not inst:CanMioCorrupt() then
-		return false
-	end
+local function MioCorrupt(inst)
 	inst.components.timer:StopTimer("overpurified")
 	RefreshOverpurification(inst)
 	inst.components.corruption:MakeCorrupted()
-	return true
 end
 
 AddPrefabPostInit("king_cane", function(inst)

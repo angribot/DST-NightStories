@@ -409,10 +409,10 @@ local function RenewState(inst, gemtype, isdummy, blighted, force)
 	end
 
 	if blighted then
+		CorruptionUtil.PlayCorruptionFx(newpack)
 		-- Set the destination capacity before moving items, including green-to-green corruption.
-		newpack:OnGemTrade(gemtype, isdummy, true, true)
+		newpack:OnChangeState(gemtype)
 		newpack:AddTag("nightpack_blighted")
-		newpack.components.timer:StopTimer("state_change")
 		newpack.drawnameoverride = nil
 	end
 
@@ -480,7 +480,7 @@ local GEM_DURATIONS = {
 	opal = 12 * days,
 }
 
-local function OnGemTrade(inst, gemtype, isdummy, from_renew, blighted)
+local function OnGemTrade(inst, gemtype, isdummy, from_renew)
 	if inst:HasTag("nightpack_blighted") then
 		return
 	end
@@ -494,18 +494,14 @@ local function OnGemTrade(inst, gemtype, isdummy, from_renew, blighted)
 		end
 	end
 
-	if blighted then
-		CorruptionUtil.PlayCorruptionFx(inst)
+	local fx = SpawnPrefab("pandorachest_reset")
+	if fx ~= nil then
+		fx.entity:SetParent((owner or inst).entity)
+	end
+	if gemtype == "nightmare" or gemtype == "horror" then
+		inst.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
 	else
-		local fx = SpawnPrefab("pandorachest_reset")
-		if fx ~= nil then
-			fx.entity:SetParent((owner or inst).entity)
-		end
-		if gemtype == "nightmare" or gemtype == "horror" then
-			inst.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
-		else
-			inst.SoundEmitter:PlaySound("dontstarve/common/telebase_gemplace")
-		end
+		inst.SoundEmitter:PlaySound("dontstarve/common/telebase_gemplace")
 	end
 	inst:OnChangeState(gemtype, GEM_DURATIONS[gemtype] and GEM_DURATIONS[gemtype] * (isdummy and 1.5 or 1))
 end

@@ -4,19 +4,16 @@ GLOBAL.setfenv(1, GLOBAL)
 local Feedback = require("nightstories/dummyhealthfeedback")
 AddPrefabPostInit("player_classified", Feedback.InitializeClassified)
 
-local PULSE_UP, PULSE_DOWN = 1, 2
-
 local function pulse_nightmare(inst, pulse)
-	local direction = pulse > 0 and PULSE_UP or PULSE_DOWN
-	inst.nightmarepulse:set_local(direction)
-	inst.nightmarepulse:set(direction)
+	inst.nightmarepulse:set_local(pulse)
+	inst.nightmarepulse:set(pulse)
 end
 
 local function on_nightmare_dirty(inst)
 	local pulse = inst.nightmarepulse:value()
 	inst.nightmarepulse:set_local(0)
 	if inst._parent ~= nil then
-		inst._parent:PushEvent("nightmaredirty", { pulse = pulse == PULSE_UP and 1 or pulse == PULSE_DOWN and -1 or nil })
+		inst._parent:PushEvent("nightmaredirty", { pulse = pulse })
 	end
 end
 

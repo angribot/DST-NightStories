@@ -55,7 +55,7 @@ local function OnTimerDone(inst, data)
 	end
 end
 
-local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration, priority, prefabs)
+local function MakeBuff(name, onattachedfn, ondetachedfn, duration)
 	local function OnAttached(inst, target)
 		inst.entity:SetParent(target.entity)
 		inst.Transform:SetPosition(0, 0, 0) --in case of loading
@@ -63,7 +63,6 @@ local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration
 			inst.components.debuff:Stop()
 		end, target)
 
-		-- target:PushEvent("foodbuffattached", { buff = "ANNOUNCE_ATTACH_BUFF_"..string.upper(name), priority = priority })
 		if onattachedfn ~= nil then
 			onattachedfn(inst, target)
 		end
@@ -72,11 +71,6 @@ local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration
 	local function OnExtended(inst, target)
 		inst.components.timer:StopTimer("buffover")
 		inst.components.timer:StartTimer("buffover", duration)
-
-		-- target:PushEvent("foodbuffattached", { buff = "ANNOUNCE_ATTACH_BUFF_"..string.upper(name), priority = priority })
-		if onextendedfn ~= nil then
-			onextendedfn(inst, target)
-		end
 	end
 
 	local function OnDetached(inst, target)
@@ -84,7 +78,6 @@ local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration
 			ondetachedfn(inst, target)
 		end
 
-		-- target:PushEvent("foodbuffdetached", { buff = "ANNOUNCE_DETACH_BUFF_"..string.upper(name), priority = priority })
 		inst:Remove()
 	end
 
@@ -119,7 +112,7 @@ local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration
 		return inst
 	end
 
-	return Prefab("buff_" .. name, fn, nil, prefabs)
+	return Prefab("buff_" .. name, fn)
 end
 
-return MakeBuff("friendshiptotem_dark", attack_attach, nil, attack_detach, 1, 1), MakeBuff("friendshiptotem_light", nil, nil, nil, 1, 1)
+return MakeBuff("friendshiptotem_dark", attack_attach, attack_detach, 1), MakeBuff("friendshiptotem_light", nil, nil, 1)

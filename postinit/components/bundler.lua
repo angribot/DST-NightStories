@@ -33,12 +33,10 @@ local function handle_cook_gift(self)
 		product_spoilage = (spoilage_n <= 0 and 1) or (keepspoilage and spoilage_total / spoilage_n) or 1 - (1 - spoilage_total / spoilage_n) * 0.5
 	end
 
-	local lowest_stack
+	local lowest_stack = math.huge
 	for slot, item in pairs(container.slots) do
 		local stack = item.components.stackable and item.components.stackable:StackSize() or 1
-		if lowest_stack == nil or stack < lowest_stack then
-			lowest_stack = stack
-		end
+		lowest_stack = math.min(lowest_stack, stack)
 	end
 
 	-- Vanilla components/stewer.lua:Stewer:Harvest (762172): yields recipe.stacksize products per cook

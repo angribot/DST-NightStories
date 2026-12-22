@@ -435,29 +435,33 @@ local function set_nightmare(inst, value, covered, heart, feedback)
 	elseif not boosted and inst._dry_task then
 		end_boost(inst)
 	end
-	local pulse = feedback == "pulse" and value ~= old and (value > old and 1 or -1) or nil
+	local pulse = feedback == "pulse" and value ~= old and (value > old and 1 or 2) or nil
 	update_nightmare_hud(inst, pulse, feedback == "snapshot")
 	return boosted
 end
 
+local function update_nightmare(inst, value, heart, feedback)
+	return set_nightmare(inst, value, FindClosestQueenTorch(inst) ~= nil, heart, feedback)
+end
+
 local function acquire_nightmare_heart(inst)
-	if inst:HasNightmareHeart() or IsEntityDeadOrGhost(inst) then
+	if IsEntityDeadOrGhost(inst) then
 		return false
 	end
-	set_nightmare(inst, TUNING.MIOTAN_HEART_CAPACITY, FindClosestQueenTorch(inst) ~= nil, true, "pulse")
+	update_nightmare(inst, TUNING.MIOTAN_HEART_CAPACITY, true, "pulse")
 	return true
 end
 
 local function change_nightmare(inst, delta)
-	set_nightmare(inst, inst:GetNightmare() + delta, FindClosestQueenTorch(inst) ~= nil, nil, "pulse")
+	update_nightmare(inst, inst:GetNightmare() + delta, nil, "pulse")
 end
 
 local function refresh_coverage(inst)
-	return set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil)
+	return update_nightmare(inst, inst:GetNightmare())
 end
 
 local function reset_coverage(inst)
-	set_nightmare(inst, inst:GetNightmare(), FindClosestQueenTorch(inst) ~= nil, nil, "snapshot")
+	update_nightmare(inst, inst:GetNightmare(), nil, "snapshot")
 end
 
 local function on_long_update(inst, dt)
@@ -477,7 +481,7 @@ local function on_save(inst, data)
 end
 
 local function on_load(inst, data)
-	set_nightmare(inst, data and data.nightmare or 0, FindClosestQueenTorch(inst) ~= nil, data ~= nil and data.nightmareheart == true, "snapshot")
+	update_nightmare(inst, data and data.nightmare or 0, data ~= nil and data.nightmareheart == true, "snapshot")
 	set_sanity_dapperness(inst)
 end
 
@@ -508,7 +512,7 @@ local function on_seamless_swapped(inst)
 	local swap_data = inst.components.seamlessplayerswapper.swap_data
 	if swap_data.miotan then
 		swap_data.miotan = nil
-		set_nightmare(inst, 0, FindClosestQueenTorch(inst) ~= nil, true, "snapshot")
+		update_nightmare(inst, 0, true, "snapshot")
 	end
 end
 
