@@ -55,7 +55,8 @@ local function OnTimerDone(inst, data)
 	end
 end
 
-local function MakeBuff(name, onattachedfn, ondetachedfn, duration)
+-- Vanilla prefabs/foodbuffs.lua:MakeBuff (768736): copy without food buff announcements for totem effects
+local function MakeBuff(name, onattachedfn, ondetachedfn)
 	local function OnAttached(inst, target)
 		inst.entity:SetParent(target.entity)
 		inst.Transform:SetPosition(0, 0, 0) --in case of loading
@@ -70,7 +71,7 @@ local function MakeBuff(name, onattachedfn, ondetachedfn, duration)
 
 	local function OnExtended(inst, target)
 		inst.components.timer:StopTimer("buffover")
-		inst.components.timer:StartTimer("buffover", duration)
+		inst.components.timer:StartTimer("buffover", TUNING.TOTEM_BUFF_DURATION)
 	end
 
 	local function OnDetached(inst, target)
@@ -106,7 +107,7 @@ local function MakeBuff(name, onattachedfn, ondetachedfn, duration)
 		inst.components.debuff.keepondespawn = true
 
 		inst:AddComponent("timer")
-		inst.components.timer:StartTimer("buffover", duration)
+		inst.components.timer:StartTimer("buffover", TUNING.TOTEM_BUFF_DURATION)
 		inst:ListenForEvent("timerdone", OnTimerDone)
 
 		return inst
@@ -115,4 +116,4 @@ local function MakeBuff(name, onattachedfn, ondetachedfn, duration)
 	return Prefab("buff_" .. name, fn)
 end
 
-return MakeBuff("friendshiptotem_dark", attack_attach, attack_detach, 1), MakeBuff("friendshiptotem_light", nil, nil, 1)
+return MakeBuff("friendshiptotem_dark", attack_attach, attack_detach), MakeBuff("friendshiptotem_light")
