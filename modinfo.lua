@@ -6,15 +6,17 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.11"
+version = "1.99.12"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 提升代码质量
+- 澪和达米能看到部分暗影生物的真名
+- 澪和达米能听懂暗影收割者的低语
 
 最近更新：
+- 提升代码质量
 - 包锅和厨师礼物包锅总能装下烹饪出的所有料理
 - 暗影心房可以被腐化成附身暗影心房
 - 澪转化枯萎器官和腐化影背包换上国王魔杖传送特效
@@ -42,9 +44,11 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
-- Improve code quality
+- Mio and Dummy can see the true names of some shadow creatures
+- Mio and Dummy can understand the Shadow Reaper's whispers
 
 Recent Changes:
+- Improve code quality
 - The Cooker's Bundling Wrap and Cooker's Gift Wrap always fit everything they cook
 - Shadow Atriums can be corrupted into Possessed Shadow Atriums
 - Mio's Blighted organ transmutation and Night Pack corruption use the King's Staff teleport effect
