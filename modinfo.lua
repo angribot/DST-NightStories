@@ -6,15 +6,16 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.99.13"
+version = "1.99.14"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 澪能腐化雕塑时可以左键搬运
+- 澪无需击败藏影女王即可转化枯萎器官
 
 最近更新：
+- 澪能腐化雕塑时可以左键搬运
 - 澪和达米能看到部分暗影生物的真名
 - 澪和达米能听懂暗影收割者的低语
 - 提升代码质量
@@ -45,9 +46,10 @@ changelog = zheng(
 - 黑洞法杖换上带动画的新外观
 ]],
 	[[
-- Mio can carry figures with left click while she can corrupt them
+- Mio can transmute Blighted organs without defeating the Shrouded Queen
 
 Recent Changes:
+- Mio can carry figures with left click while she can corrupt them
 - Mio and Dummy can see the true names of some shadow creatures
 - Mio and Dummy can understand the Shadow Reaper's whispers
 - Improve code quality
