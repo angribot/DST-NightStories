@@ -644,7 +644,7 @@ do
 	end
 
 	local function CanTransmuteOrgan(organ)
-		return TheWorld:IsCharlieDefeated() and not IsInRitual(organ)
+		return not IsInRitual(organ)
 	end
 
 	local function CanTransmute(item)
