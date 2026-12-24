@@ -434,7 +434,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/glasspickaxe_northern.zip"),
 			Asset("PKGREF", "anim/dynamic/glasspickaxe_northern.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = moonglasspickaxe_northern_init_fn,
 		build_name_override = "glasspickaxe_northern",
 		skin_tags = { "MOONGLASSPICKAXE", "GLASSIC" },
 		release_group = 87,
