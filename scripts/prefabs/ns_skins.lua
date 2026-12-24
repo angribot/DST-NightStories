@@ -33,6 +33,8 @@ table.insert(
 		skins = { normal_skin = "miotan", ghost_skin = "ghost_miotan_build" },
 		bigportrait = { build = "bigportrait/miotan_none.xml", symbol = "miotan_none_oval.tex" },
 		skin_tags = { "MIOTAN", "BASE" },
+		one_piece_skirt_builds = { "miotan" },
+		has_alternate_for_body = { "miotan" },
 		build_name_override = "miotan",
 		rarity = "Character",
 	})
@@ -52,6 +54,8 @@ table.insert(
 		skins = { normal_skin = "dummy", ghost_skin = "ghost_dummy_build" },
 		skin_tags = { "DUMMY", "BASE" },
 		bigportrait = { build = "bigportrait/dummy_none.xml", symbol = "dummy_none_oval.tex" },
+		one_piece_skirt_builds = { "dummy" },
+		has_alternate_for_body = { "dummy" },
 		build_name_override = "dummy",
 		rarity = "Character",
 	})
@@ -72,6 +76,8 @@ table.insert(
 		skins = { normal_skin = "miotan_classic", ghost_skin = "ghost_miotan_classic_build" },
 		bigportrait = { build = "bigportrait/miotan_classic.xml", symbol = "miotan_classic_oval.tex" },
 		skin_tags = { "MIOTAN", "BASE" },
+		one_piece_skirt_builds = { "miotan_classic" },
+		has_alternate_for_body = { "miotan_classic" },
 		build_name_override = "miotan_classic",
 		rarity = "Glassic",
 	})
