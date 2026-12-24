@@ -48,7 +48,27 @@ moonglasshammer_clear_fn = function(inst)
 end
 
 -- Moon Glass Pickaxe
+local function set_moonglasspickaxe_bank(inst, bank)
+	local floater = inst.components.floater
+	floater:SetSwapData({ sym_build = "glasspickaxe", sym_name = "swap_glasspickaxe", bank = bank })
+	if not floater:IsFloating() then
+		inst.AnimState:SetBankAndPlayAnimation(bank, "idle")
+	end
+end
+
+moonglasspickaxe_northern_init_fn = function(inst)
+	if not TheWorld.ismastersim then
+		return
+	end
+	set_moonglasspickaxe_bank(inst, "glasspickaxe_northern")
+	GlassicAPI.BasicInitFn(inst)
+end
+
 moonglasspickaxe_clear_fn = function(inst)
+	if not TheWorld.ismastersim then
+		return
+	end
+	set_moonglasspickaxe_bank(inst, "glasspickaxe")
 	basic_clear_fn(inst, "glasspickaxe")
 end
 
