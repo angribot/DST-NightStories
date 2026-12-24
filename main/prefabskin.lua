@@ -132,12 +132,26 @@ function ns_dreadstonehat_init_fn(inst)
 	return unpack(ret)
 end
 
+local function set_dreadstonehat_bank(inst, bank)
+	inst.components.floater:SetSwapData({ bank = bank, anim = "anim" })
+	inst.AnimState:SetBankAndPlayAnimation(bank, "anim")
+end
+
+function dreadstonehat_scrap_init_fn(inst)
+	if not TheWorld.ismastersim then
+		return
+	end
+	set_dreadstonehat_bank(inst, "scraphat")
+	GlassicAPI.BasicInitFn(inst)
+end
+
 local _dreadstonehat_clear_fn = dreadstonehat_clear_fn
 function dreadstonehat_clear_fn(inst)
 	if not TheWorld.ismastersim then
 		return
 	end
 
+	set_dreadstonehat_bank(inst, "dreadstonehat")
 	local ret = { _dreadstonehat_clear_fn(inst) }
 
 	inst:RemoveEventCallback("equipped", dreadstonehat_onequip)

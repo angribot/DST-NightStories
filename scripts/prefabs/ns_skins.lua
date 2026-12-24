@@ -501,10 +501,11 @@ table.insert(
 		type = "item",
 		rarity = "Glassic",
 		assets = {
+			Asset("ANIM", "anim/hat_scrap.zip"),
 			Asset("DYNAMIC_ANIM", "anim/dynamic/dreadstonehat_scrap.zip"),
 			Asset("PKGREF", "anim/dynamic/dreadstonehat_scrap.dyn"),
 		},
-		init_fn = ns_dreadstonehat_init_fn,
+		init_fn = dreadstonehat_scrap_init_fn,
 		skin_tags = { "DREADSTONEHAT" },
 	})
 )
