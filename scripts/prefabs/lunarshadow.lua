@@ -267,11 +267,11 @@ local function set_buffed_atks(inst, amount)
 	if inst.buffed_atks > 0 then
 		inst.buffed:set(true)
 		inst.base_damage = TUNING.LUNARSHADOW.BUFFED_DAMAGE
-		inst:AddTag("ignore_planar_entity")
+		inst.components.planardamage:AddBonus(inst, TUNING.LUNARSHADOW.BUFFED_PLANAR_DAMAGE, "buffed")
 	else
 		inst.buffed:set(false)
 		inst.base_damage = TUNING.LUNARSHADOW.BASE_DAMAGE
-		inst:RemoveTag("ignore_planar_entity")
+		inst.components.planardamage:RemoveBonus(inst, "buffed")
 	end
 	inst.components.weapon:SetDamage(inst._bonusenabled and inst.base_damage * TUNING.LUNARSHADOW.SETBONUS_DAMAGE_MULT or inst.base_damage)
 end
@@ -295,27 +295,19 @@ local function try_consume_battery(inst)
 	end
 end
 
-local function calc_consume_mult(attacker, target)
-	local combat = attacker.components.combat
-	local damagemult = math.max((combat.damagemultiplier or 1) * combat.externaldamagemultipliers:Get(), 1)
-	local electricmult = attacker.components.electricattacks ~= nil and target ~= nil and target:IsValid() and not IsEntityElectricImmune(target) and 0.5 or 0
-	return 0.5 * (damagemult + 1) + electricmult
-end
-
-local function do_consume(inst, attacker, target)
-	local mult = calc_consume_mult(attacker, target)
+local function do_consume(inst)
 	local finiteuses = inst.components.finiteuses
 	local uses = finiteuses:GetUses()
-	finiteuses:Use(inst.buffed:value() and mult or 1)
+	finiteuses:Use(1)
 	if finiteuses:GetUses() < uses then
-		set_buffed_atks(inst, inst.buffed_atks - mult)
+		set_buffed_atks(inst, inst.buffed_atks - 1)
 		try_consume_battery(inst)
 	end
 end
 
 local target_testfn = Utils.TargetTestFn
 local function onattack(inst, attacker, target)
-	do_consume(inst, attacker, target)
+	do_consume(inst)
 	if target and target:IsValid() then
 		local spark = SpawnPrefab("hitsparks_fx")
 		if inst.state:value() then
