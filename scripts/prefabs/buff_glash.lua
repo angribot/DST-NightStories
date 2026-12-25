@@ -1,3 +1,4 @@
+local SpDamageUtil = require("components/spdamageutil")
 local Utils = require("nightstories/utils")
 
 -------------------------------------------------------------------------
@@ -9,10 +10,6 @@ local TARGET_NOT_TAGS = { "balloon", "smashable", "deck_of_cards" }
 local function owner_testfn(owner)
 	return owner ~= nil and (owner.components.health == nil or not owner.components.health:IsDead())
 end
-
-local GLASH_MELEE_TARGETS = {
-	charlie_boss = true,
-}
 
 local function get_glash(attacker, glash_prefab, enhanced)
 	local tick = GetTick()
@@ -42,17 +39,65 @@ local function get_glash(attacker, glash_prefab, enhanced)
 	return glash
 end
 
+local function get_damagemultiplier(attacker)
+	local combat = attacker.components.combat
+	local mult = math.max(1, combat.damagemultiplier or 1)
+	local mightiness = attacker.components.mightiness
+	if mightiness ~= nil and mightiness:IsWimpy() then
+		-- Vanilla components/mightiness.lua:Mightiness:BecomeState (768999): stores the wimpy multiplier under its owner with the default key
+		mult = mult / combat.externaldamagemultipliers:CalculateModifierFromSource(attacker, "key")
+	end
+	return mult
+end
+
+local function get_lunarseed_bonus(attacker)
+	local inventory = attacker.components.inventory
+	local hat = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HEAD)
+	-- Vanilla prefabs/hats.lua:alterguardianhat_updatelight (768999): sets the Gestalts' bonus damage from the slots holding Celestial Jewels
+	return hat and hat.prefab == "alterguardianhat" and hat._is_active and hat.lunarseedbonusbasephysicaldamage or 0
+end
+
+local function hit_with_glash(attacker, target, glash)
+	local combat = attacker.components.combat
+	glash.components.planardamage:AddBonus(glash, get_lunarseed_bonus(attacker), "lunarseeds")
+	combat.damagemultiplier = get_damagemultiplier(attacker)
+	combat:DoAttack(target, glash, glash)
+end
+
+local function hit_with_shadowglash(attacker, target, glash)
+	local combat = attacker.components.combat
+	if not combat:CanHitTarget(target, glash) then
+		return
+	end
+	local weapon = glash.components.weapon
+	local damage, spdamage = weapon:GetDamage(attacker, target)
+	target.components.combat:GetAttacked(
+		attacker,
+		PlayerDamageMod(target, damage, combat.pvp_damagemod),
+		glash,
+		nil,
+		SpDamageUtil.ApplyMult(spdamage, PlayerDamageMod(target, 1, combat.pvp_damagemod))
+	)
+	weapon:OnAttack(attacker, target, glash)
+end
+
+local HIT_FNS = {
+	glash = hit_with_glash,
+	shadowglash = hit_with_shadowglash,
+}
+
 local function do_glash_attack(attacker, target, glash_prefab, enhanced)
 	local glash = get_glash(attacker, glash_prefab, enhanced)
-	glash:AddOrRemoveTag("pseudorangedweapon", not GLASH_MELEE_TARGETS[target.prefab])
-
 	local combat = attacker.components.combat
+	local targetcombat = target.components.combat
 	local damagemultiplier = combat.damagemultiplier
-	combat.damagemultiplier = math.max(1, (damagemultiplier or 1))
+	local lastattacktype, laststimuli = targetcombat.lastattacktype, targetcombat.laststimuli
 	glash._ns_in_attack = true
-	local ok, err = pcall(combat.DoAttack, combat, target, glash, glash)
+	local ok, err = pcall(HIT_FNS[glash_prefab], attacker, target, glash)
 	glash._ns_in_attack = nil
 	combat.damagemultiplier = damagemultiplier
+	-- Vanilla stategraphs/commonstates.lua:hit_recovery_delay (768999): picks the delay between hit reactions from the last hit
+	targetcombat.lastattacktype, targetcombat.laststimuli = lastattacktype, laststimuli
 	if not ok then
 		error(err, 0)
 	end
@@ -72,7 +117,8 @@ local function base_onhitother(owner, data, glash_prefab, enhanced)
 	if weapon and weapon:HasTag("glash") then
 		return
 	end
-	if owner_testfn(owner) and target and target ~= owner and target_testfn(target) then
+	-- Vanilla prefabs/archive_centipede.lua:OnHealthDelta (768999): removes the combat component when a hit leaves only a husk
+	if owner_testfn(owner) and target and target ~= owner and target_testfn(target) and target.components.combat ~= nil then
 		do_glash_attack(owner, target, glash_prefab, enhanced)
 	end
 end

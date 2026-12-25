@@ -1,31 +1,57 @@
 local HorrorChainUtil = require("nightstories/horrorchainutil")
 
-local function setup_fx(attacker, target, is_shadow)
-	if is_shadow then
-		local tick = GetTick()
-		if target._ns_shadowglash_fx_tick == tick then
-			return
-		end
-		target._ns_shadowglash_fx_tick = tick
-		local spark = SpawnPrefab("hitsparks_fx")
-		spark:Setup(attacker, target, nil, { 1, 0, 0 })
-		spark.black:set(true)
-	else
-		local fx = SpawnPrefab("planar_hit_fx")
-		fx.Transform:SetScale(0.7, 0.7, 0.7)
-		fx.entity:SetParent(target.entity)
+local PUREBRILLIANCE_FLASH = { 0.05, 0.14, 0.24 }
+local FLASH_STEPS = { 0.5, 1, 0.5 }
+
+local HORRORFUEL_FLASH = { 1, 0, 0 }
+local NO_FLASH = { 0, 0, 0 }
+
+local function stop_flash(target)
+	target._glash_flash_task:Cancel()
+	target._glash_flash_task = nil
+end
+
+local function start_flash(target)
+	if target._glash_flash_task ~= nil then
+		stop_flash(target)
 	end
+	local colouradder = target.components.colouradder or target:AddComponent("colouradder")
+	local r, g, b = unpack(PUREBRILLIANCE_FLASH)
+	local step = 0
+	local function update()
+		step = step + 1
+		local value = FLASH_STEPS[step]
+		if value ~= nil then
+			colouradder:PushColour("glash", r * value, g * value, b * value, 0)
+		else
+			colouradder:PopColour("glash")
+			stop_flash(target)
+		end
+	end
+	target._glash_flash_task = target:DoPeriodicTask(FRAMES, update)
+	update()
+end
+
+local function spawn_shadow_sparks(attacker, target, enhanced)
+	local tick = GetTick()
+	if target._ns_shadowglash_fx_tick == tick then
+		return
+	end
+	target._ns_shadowglash_fx_tick = tick
+	local spark = SpawnPrefab("hitsparks_fx")
+	spark:Setup(attacker, target, nil, enhanced and HORRORFUEL_FLASH or NO_FLASH)
+	spark.black:set(true)
 end
 
 local function on_attack(inst, attacker, target)
-	if attacker and target and target:IsValid() then
-		setup_fx(attacker, target)
+	if target and target:IsValid() then
+		start_flash(target)
 	end
 end
 
 local function on_attack_shadow(inst, attacker, target)
 	if attacker and target and target:IsValid() then
-		setup_fx(attacker, target, true)
+		spawn_shadow_sparks(attacker, target, inst.enhanced)
 		if inst.enhanced then
 			HorrorChainUtil.AddMember(target, TUNING.SHADOWGLASH_CHAIN_DURATION)
 		end
@@ -38,6 +64,7 @@ local function common_fn()
 	inst.entity:AddTransform()
 
 	inst:AddTag("glash")
+	inst:AddTag("pseudorangedweapon")
 	inst:AddTag("CLASSIFIED")
 
 	inst.persists = false
@@ -56,8 +83,6 @@ end
 local function fn()
 	local inst = common_fn()
 
-	inst:AddTag("ignore_planar_entity")
-
 	if not TheWorld.ismastersim then
 		return inst
 	end
@@ -65,12 +90,23 @@ local function fn()
 	inst.components.weapon:SetDamage(TUNING.GLASH_BASE_DAMAGE)
 	inst.components.weapon:SetOnAttack(on_attack)
 
+	inst:AddComponent("planardamage")
+	inst.components.planardamage:SetBaseDamage(TUNING.GLASH_PLANAR_DAMAGE)
+
+	inst:AddComponent("damagetypebonus")
+	inst.components.damagetypebonus:AddBonus("shadow_aligned", inst, TUNING.GLASH_VS_SHADOW_BONUS)
+
 	return inst
 end
 
 local function set_enhanced(inst, enhanced)
 	inst.enhanced = enhanced == true
-	inst.components.planardamage:SetBaseDamage(inst.enhanced and TUNING.SHADOWGLASH_ENHANCED_PLANAR_DAMAGE or TUNING.SHADOWGLASH_PLANAR_DAMAGE)
+	inst.components.planardamage:SetBaseDamage(inst.enhanced and TUNING.SHADOWGLASH_ENHANCED_PLANAR_DAMAGE or 0)
+	if inst.enhanced then
+		inst.components.damagetypebonus:AddBonus("lunar_aligned", inst, TUNING.SHADOWGLASH_ENHANCED_VS_LUNAR_BONUS)
+	else
+		inst.components.damagetypebonus:RemoveBonus("lunar_aligned", inst)
+	end
 end
 
 local function fn_shadow()
@@ -80,10 +116,11 @@ local function fn_shadow()
 		return inst
 	end
 
-	inst.components.weapon:SetDamage(0)
+	inst.components.weapon:SetDamage(TUNING.SHADOWGLASH_DAMAGE)
 	inst.components.weapon:SetOnAttack(on_attack_shadow)
 
 	inst:AddComponent("planardamage")
+	inst:AddComponent("damagetypebonus")
 	inst.SetEnhanced = set_enhanced
 	inst:SetEnhanced(false)
 
@@ -217,7 +254,7 @@ local glash_big_fx = {
 	end,
 }
 
-return Prefab("glash", fn, nil, { "planar_hit_fx" }),
+return Prefab("glash", fn),
 	Prefab("shadowglash", fn_shadow, nil, { "hitsparks_fx" }),
 	Prefab("shadowglash_builder", fn_builder, nil, { "shadowglash" }),
 	MakeFx(glash_fx),
