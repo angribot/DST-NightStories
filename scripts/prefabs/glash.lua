@@ -38,6 +38,7 @@ local function common_fn()
 	inst.entity:AddTransform()
 
 	inst:AddTag("glash")
+	inst:AddTag("pseudorangedweapon")
 	inst:AddTag("CLASSIFIED")
 
 	inst.persists = false

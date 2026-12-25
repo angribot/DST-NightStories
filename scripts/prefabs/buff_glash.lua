@@ -86,11 +86,8 @@ local HIT_FNS = {
 	shadowglash = hit_with_shadowglash,
 }
 
-local function do_glash_attack(attacker, target, weapon, glash_prefab, enhanced)
+local function do_glash_attack(attacker, target, glash_prefab, enhanced)
 	local glash = get_glash(attacker, glash_prefab, enhanced)
-	-- Vanilla stategraphs/SGcharlie_boss.lua:ShouldVineCounter (768999): counters melee hits from farther away than ranged ones
-	glash:AddOrRemoveTag("pseudorangedweapon", target.prefab ~= "charlie_boss" or IsRangedWeapon(weapon))
-
 	local combat = attacker.components.combat
 	local targetcombat = target.components.combat
 	local damagemultiplier = combat.damagemultiplier
@@ -122,7 +119,7 @@ local function base_onhitother(owner, data, glash_prefab, enhanced)
 	end
 	-- Vanilla prefabs/archive_centipede.lua:OnHealthDelta (768999): removes the combat component when a hit leaves only a husk
 	if owner_testfn(owner) and target and target ~= owner and target_testfn(target) and target.components.combat ~= nil then
-		do_glash_attack(owner, target, weapon, glash_prefab, enhanced)
+		do_glash_attack(owner, target, glash_prefab, enhanced)
 	end
 end
 
