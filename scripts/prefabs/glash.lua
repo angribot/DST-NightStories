@@ -102,6 +102,11 @@ end
 local function set_enhanced(inst, enhanced)
 	inst.enhanced = enhanced == true
 	inst.components.planardamage:SetBaseDamage(inst.enhanced and TUNING.SHADOWGLASH_ENHANCED_PLANAR_DAMAGE or 0)
+	if inst.enhanced then
+		inst.components.damagetypebonus:AddBonus("lunar_aligned", inst, TUNING.SHADOWGLASH_ENHANCED_VS_LUNAR_BONUS)
+	else
+		inst.components.damagetypebonus:RemoveBonus("lunar_aligned", inst)
+	end
 end
 
 local function fn_shadow()
@@ -115,6 +120,7 @@ local function fn_shadow()
 	inst.components.weapon:SetOnAttack(on_attack_shadow)
 
 	inst:AddComponent("planardamage")
+	inst:AddComponent("damagetypebonus")
 	inst.SetEnhanced = set_enhanced
 	inst:SetEnhanced(false)
 
