@@ -28,16 +28,10 @@ local MERGE_TABLES = {
 		MOON_ALTAR_FULL = 2,
 		OBSIDIAN_BENCH = 2,
 	},
-	DUMMY = {
-		ANCIENTALTAR_HIGH = 1,
-		OBSIDIAN_BENCH = 1,
-	},
 }
 add_tech("CIVITECH", MERGE_TABLES.CIVI, true, true)
-add_tech("DUMMYTECH", MERGE_TABLES.DUMMY, true, true)
 local CIVITECH_ONE = { CIVITECH = 1 }
 local CIVITECH_TWO = { CIVITECH = 2 }
-local DUMMYTECH_ONE = { DUMMYTECH = 1 }
 
 STRINGS.NAMES.CIVI_REDGEM = STRINGS.NAMES.REDGEM
 STRINGS.NAMES.CIVI_BLUEGEM = STRINGS.NAMES.BLUEGEM
@@ -193,11 +187,11 @@ AddCharacterRecipe(
 -- 黑洞法杖 --
 AddRecipe2(
 	"blackholestaff",
-	{ Ingredient("livinglog", 2), Ingredient("orangegem", 2), Ingredient("nightmarefuel", 4) },
-	DUMMYTECH_ONE,
-	{ nounlock = true, builder_tag = "ns_builder_dummy" }
+	{ Ingredient("horrorfuel", 4), Ingredient("voidcloth", 2), Ingredient("orangegem", 2) },
+	TECH.SHADOWFORGING_TWO,
+	{ nounlock = true, station_tag = "shadow_forge", builder_tag = "ns_builder_dummy" }
 )
-SortAfter("blackholestaff", "greenstaff")
+SortAfter("blackholestaff", "voidcloth_boomerang")
 ---------------------
 ------- Other -------
 ---------------------

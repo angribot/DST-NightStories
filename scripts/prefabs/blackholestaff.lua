@@ -119,7 +119,9 @@ local function SetFxOwner(inst, owner)
 end
 
 local function PushIdleLoop(inst)
-	inst.AnimState:PushAnimation("idle")
+	if inst.components.finiteuses:GetUses() > 0 then
+		inst.AnimState:PushAnimation("idle")
+	end
 end
 
 -- Vanilla components/floater.lua:Floater:SwitchToDefaultAnim (765779): plays the idle anim once after floating
@@ -141,9 +143,13 @@ local function onunequip(inst, owner)
 	SetFxOwner(inst, nil)
 end
 
+local GLOW_SYMBOLS = { "horizon", "silkfire", "ember", "cinder" }
 local function SetupFxAnim(inst)
-	inst.AnimState:SetSymbolBloom("blackhole")
-	inst.AnimState:SetSymbolLightOverride("blackhole", 0.5)
+	for _, symbol in ipairs(GLOW_SYMBOLS) do
+		inst.AnimState:SetSymbolBloom(symbol)
+		inst.AnimState:SetSymbolLightOverride(symbol, 0.5)
+	end
+	inst.AnimState:SetSymbolLightOverride("halo", 0.25)
 end
 
 local function onunequip_skinned(inst, owner)
@@ -152,6 +158,80 @@ local function onunequip_skinned(inst, owner)
 	end
 
 	onunequip(inst, owner)
+end
+
+local function SetupComponents(inst)
+	inst:AddComponent("equippable")
+	inst.components.equippable:SetOnEquip(onequip)
+	inst.components.equippable:SetOnUnequip(onunequip)
+
+	inst:AddComponent("spellcaster")
+	inst.components.spellcaster.canuseonpoint = true
+	inst.components.spellcaster.canuseonpoint_water = true
+	inst.components.spellcaster.canuseontargets = false
+	inst.components.spellcaster.canusefrominventory = true
+	inst.components.spellcaster:SetSpellFn(pickup)
+end
+
+local function DisableComponents(inst)
+	inst:RemoveComponent("equippable")
+	inst:RemoveComponent("spellcaster")
+end
+
+local FLOAT_SCALE_BROKEN = { 0.7, 0.5, 0.7 }
+local FLOAT_SCALE = { 0.9, 0.4, 0.9 }
+
+local function OnIsBrokenDirty(inst)
+	if inst.isbroken:value() then
+		inst.components.floater:SetVerticalOffset(0.15)
+		inst.components.floater:SetScale(FLOAT_SCALE_BROKEN)
+	else
+		inst.components.floater:SetVerticalOffset(0.1)
+		inst.components.floater:SetScale(FLOAT_SCALE)
+	end
+end
+
+local SWAP_DATA_BROKEN = { sym_build = "blackholestaff", sym_name = "swap_blackholestaff_broken_float", bank = "blackholestaff", anim = "broken" }
+local SWAP_DATA = { sym_build = "blackholestaff", sym_name = "swap_blackholestaff" }
+
+-- Vanilla prefabs/staff_lunarplant.lua:SetIsBroken (768999): copied, local there; the swap data names the art of this staff
+local function SetIsBroken(inst, isbroken)
+	if isbroken then
+		inst.components.floater:SetBankSwapOnFloat(true, -5, SWAP_DATA_BROKEN)
+		if inst.fx ~= nil then
+			inst.fx:Hide()
+		end
+	else
+		inst.components.floater:SetBankSwapOnFloat(true, -13, SWAP_DATA)
+		if inst.fx ~= nil then
+			inst.fx:Show()
+		end
+	end
+	inst.isbroken:set(isbroken)
+	OnIsBrokenDirty(inst)
+end
+
+-- Vanilla prefabs/staff_lunarplant.lua:OnBroken (768999): copied, local there; it disables the spellcaster instead of the weapon
+local function OnBroken(inst)
+	if inst.components.equippable ~= nil then
+		DisableComponents(inst)
+		inst.AnimState:PlayAnimation("broken")
+		SetIsBroken(inst, true)
+		inst:AddTag("broken")
+		inst.components.inspectable.nameoverride = "BROKEN_FORGEDITEM"
+	end
+end
+
+-- Vanilla prefabs/staff_lunarplant.lua:OnRepaired (768999): copied, local there; it restores the spellcaster instead of the weapon
+local function OnRepaired(inst)
+	if inst.components.equippable == nil then
+		SetupComponents(inst)
+		inst.fx.AnimState:SetFrame(0)
+		inst.AnimState:PlayAnimation("idle", true)
+		SetIsBroken(inst, false)
+		inst:RemoveTag("broken")
+		inst.components.inspectable.nameoverride = nil
+	end
 end
 
 ---------- SPECIFIC FUNC ----------
@@ -172,15 +252,19 @@ local function blackhole()
 
 	inst:AddTag("nopunch")
 	inst:AddTag("allow_action_on_impassable")
+	inst:AddTag("show_broken_ui")
 
-	local swap_data = { sym_build = "blackholestaff", sym_name = "swap_blackholestaff" }
-	MakeInventoryFloatable(inst, "med", 0.1, { 0.9, 0.4, 0.9 }, true, -13, swap_data)
+	MakeInventoryFloatable(inst, "med")
+	inst.isbroken = net_bool(inst.GUID, "blackholestaff.isbroken", "isbrokendirty")
+	SetIsBroken(inst, false)
 
 	-- inst.drawatlasoverride = "images/inventoryimages/blackholestaff.xml"
 	-- inst.drawimageoverride = "blackholestaff"
 
 	inst.entity:SetPristine()
 	if not TheWorld.ismastersim then
+		inst:ListenForEvent("isbrokendirty", OnIsBrokenDirty)
+
 		return inst
 	end
 
@@ -192,10 +276,8 @@ local function blackhole()
 	inst:ListenForEvent("floater_stopfloating", OnStopFloating)
 
 	inst:AddComponent("finiteuses")
-	inst.components.finiteuses:SetOnFinished(function(inst)
-		inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
-		inst:Remove()
-	end)
+	inst.components.finiteuses:SetMaxUses(TUNING.BLACKHOLESTAFF_USES)
+	inst.components.finiteuses:SetUses(TUNING.BLACKHOLESTAFF_USES)
 
 	inst:AddComponent("inspectable")
 
@@ -205,25 +287,11 @@ local function blackhole()
 
 	inst:AddComponent("tradable")
 
-	inst:AddComponent("equippable")
-	inst.components.equippable:SetOnEquip(onequip)
-
-	inst.components.equippable:SetOnUnequip(onunequip)
+	SetupComponents(inst)
 
 	inst.fxcolour = { 1 / 255, 1 / 255, 1 / 255 }
 
-	-- inst.spellfn = pickup
-	inst:AddComponent("spellcaster")
-	inst.components.spellcaster.canuseonpoint = true
-	inst.components.spellcaster.canuseonpoint_water = true
-	inst.components.spellcaster.canuseontargets = false
-	inst.components.spellcaster.canusefrominventory = true
-	inst.components.spellcaster:SetSpellFn(pickup)
-	-- inst.components.spellcaster:SetCanCastFn(can_cast_fn)
-
-	inst.components.finiteuses:SetMaxUses(TUNING.BLACKHOLESTAFF_USES)
-	inst.components.finiteuses:SetUses(TUNING.BLACKHOLESTAFF_USES)
-
+	MakeForgeRepairable(inst, FORGEMATERIALS.VOIDCLOTH, OnBroken, OnRepaired)
 	MakeHauntableLaunch(inst)
 
 	return inst
