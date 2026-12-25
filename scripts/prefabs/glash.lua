@@ -1,9 +1,9 @@
 local HorrorChainUtil = require("nightstories/horrorchainutil")
 
-local PUREBRILLIANCE_FLASH = { 0.075, 0.21, 0.36 }
+local PUREBRILLIANCE_FLASH = { 0.05, 0.14, 0.24 }
 local FLASH_STEPS = { 0.5, 1, 0.5 }
 
-local HORRORFUEL_FLASH = { 2, 0, 0 }
+local HORRORFUEL_FLASH = { 1, 0, 0 }
 local NO_FLASH = { 0, 0, 0 }
 
 local function stop_flash(target)
