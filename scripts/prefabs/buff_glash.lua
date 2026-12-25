@@ -11,10 +11,6 @@ local function owner_testfn(owner)
 	return owner ~= nil and (owner.components.health == nil or not owner.components.health:IsDead())
 end
 
-local GLASH_MELEE_TARGETS = {
-	charlie_boss = true,
-}
-
 local function get_glash(attacker, glash_prefab, enhanced)
 	local tick = GetTick()
 	local cache = attacker._ns_glash_cache
@@ -90,16 +86,21 @@ local HIT_FNS = {
 	shadowglash = hit_with_shadowglash,
 }
 
-local function do_glash_attack(attacker, target, glash_prefab, enhanced)
+local function do_glash_attack(attacker, target, weapon, glash_prefab, enhanced)
 	local glash = get_glash(attacker, glash_prefab, enhanced)
-	glash:AddOrRemoveTag("pseudorangedweapon", not GLASH_MELEE_TARGETS[target.prefab])
+	-- Vanilla stategraphs/SGcharlie_boss.lua:ShouldVineCounter (768999): counters melee hits from farther away than ranged ones
+	glash:AddOrRemoveTag("pseudorangedweapon", target.prefab ~= "charlie_boss" or IsRangedWeapon(weapon))
 
 	local combat = attacker.components.combat
+	local targetcombat = target.components.combat
 	local damagemultiplier = combat.damagemultiplier
+	local lastattacktype, laststimuli = targetcombat.lastattacktype, targetcombat.laststimuli
 	glash._ns_in_attack = true
 	local ok, err = pcall(HIT_FNS[glash_prefab], attacker, target, glash)
 	glash._ns_in_attack = nil
 	combat.damagemultiplier = damagemultiplier
+	-- Vanilla stategraphs/commonstates.lua:hit_recovery_delay (768999): picks the delay between hit reactions from the last hit
+	targetcombat.lastattacktype, targetcombat.laststimuli = lastattacktype, laststimuli
 	if not ok then
 		error(err, 0)
 	end
@@ -119,8 +120,9 @@ local function base_onhitother(owner, data, glash_prefab, enhanced)
 	if weapon and weapon:HasTag("glash") then
 		return
 	end
-	if owner_testfn(owner) and target and target ~= owner and target_testfn(target) then
-		do_glash_attack(owner, target, glash_prefab, enhanced)
+	-- Vanilla prefabs/archive_centipede.lua:OnHealthDelta (768999): removes the combat component when a hit leaves only a husk
+	if owner_testfn(owner) and target and target ~= owner and target_testfn(target) and target.components.combat ~= nil then
+		do_glash_attack(owner, target, weapon, glash_prefab, enhanced)
 	end
 end
 
