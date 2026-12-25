@@ -250,7 +250,6 @@ GlassicAPI.SkinHandler.AddModSkins({
 	},
 	-- Common
 	dragonflychest = { "dragonflychest_gingerbread" },
-	-- meatrack = { "meatrack_hermit_red", "meatrack_hermit_white" },
 	hivehat = { "hivehat_pigcrown", "hivehat_pigcrown_willow" },
 	alterguardianhat = {
 		"alterguardianhat_finger",

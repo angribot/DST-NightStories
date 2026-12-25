@@ -250,8 +250,6 @@ local AUTO_REFUEL_TABLE = {
 			blueamulet = { trigger = 1 },
 			tophat = { trigger = 1 },
 			nightpack = { trigger = 1 },
-			darkamulet = { trigger = 1 },
-			lightamulet = { trigger = 1 },
 			bottlelantern = { trigger = 1 },
 		},
 		boat = {

@@ -1011,7 +1011,6 @@ return {
 		-- BATNOSE = "It won't be bothering us anymore.",
 		-- BATNOSEHAT = "This feels silly.",
 		-- BATNOSE_COOKED = "It doesn't look more appetizing now.",
-		BATTLERUINSHAT = "A crown. It stops the hits.",
 		-- BATTLESONG_CONTAINER = "A hollow container.",
 		-- BATTLESONG_DURABILITY = "My heart has no desire to sing.",
 		-- BATTLESONG_FIRERESISTANCE = "My heart has no desire to sing.",
@@ -1031,7 +1030,6 @@ return {
 		},
 		-- BAT_BOSSCORPSEHAT = "I sure hope it's dead.",
 		-- BAT_BOSS_SHADOW = "Truly a creature of the night.",
-		BAT_LUNARPLANT = "It's made to hurt my kind. Careful.",
 		-- BEARDHAIR = "That's just nasty.",
 		BEARGER = "It could crush me. It won't catch me.",
 		BEARGERCORPSE = {
@@ -2117,9 +2115,6 @@ return {
 		-- GINGERBREADWARG = "Horrible evil in a festive coating.",
 		-- GLASSBLOCK = "A moment frozen in time.",
 		-- GLASSCUTTER = "It visits death upon all who face it.",
-		GLASSICCUTTER = {
-			MOONGLASS = "A blade for cutting the light.",
-		},
 		-- GLASSSPIKE = "My warped reflection stares back at me with malice.",
 		GLOMMER = {
 			-- GENERIC = "Well aren't you a happy little fuzzball. Die.",

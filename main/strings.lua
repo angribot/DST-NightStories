@@ -40,8 +40,6 @@ local strings = {
 	},
 	NAMES = {
 		CIVI = "Civi",
-		LIGHTAMULET = "Light Amulet",
-		DARKAMULET = "Dark Amulet",
 		NIGHTPACK = "Night Pack",
 		NIGHTPACK_BLIGHTED = "Blighted {backpack}",
 		NIGHTPACK_RED = "Red Night Pack",
@@ -56,10 +54,6 @@ local strings = {
 		NIGHTPACK_FUEL = "Night Pack",
 		DARKCRYSTAL = "Dark Crystal",
 		LIGHTCRYSTAL = "Light Crystal",
-		DARKGEM = "Dark Gem",
-		LIGHTGEM = "Light Gem",
-		DARKMAGATAMA = "Dark Magatama",
-		LIGHTMAGATAMA = "Light Magatama",
 
 		FRIENDSHIPRING = "Ring of Friendship",
 		FRIENDSHIPTOTEM_DARK = "Infused Dark Totem",
@@ -77,10 +71,7 @@ local strings = {
 		BLACKHOLESTAFF = "Blackhole Staff",
 		BOOK_HARVEST = "Season of Harvest",
 		BOOK_TOGGLEDOWNFALL = "Love of Rain",
-		-- NIGHTMARE_SPEAR = "Nightmare Spear",
 		SHADOWGLASH_BUILDER = "Power of Nightmare",
-
-		BATTLERUINSHAT = "Battle Crown",
 
 		SPICE_CACTUS = "Cactus Powder",
 		SPICE_CACTUS_FOOD = "Cactus {food}",
@@ -99,18 +90,11 @@ local strings = {
 		SKILLTREE_RESPEC_TOOL = STRINGS.SKILLTREE.RESPEC,
 		-- Glassic items
 
-		GLASSICCUTTER = "Glassic Cutter",
-		GLASSICCUTTER_MOONGLASS = "Gestalt Cutter",
-		GLASSICCUTTER_MOONROCK = "Frost Cutter",
-		GLASSICCUTTER_DREAM = "Musou Isshin",
-		GLASSICCUTTER_FROST = "Frost Mourning",
 		MOONGLASSHAMMER = "Moon Glass Hammer",
 		MOONGLASSPICKAXE = "Moon Glass Pickaxe",
 		MOONLIGHT_SHADOW = "Moonlight Shadow",
 		LUNARSHADOW = "Lunar Shadow",
 
-		-- Lunarplant items
-		BAT_LUNARPLANT = "Brightshade Spike Bat",
 		-- Voidcloth items
 		HORRORCHAIN = "Horror Chain",
 
@@ -135,15 +119,12 @@ local strings = {
 		BOOK_HARVEST = "Should help you harvest!",
 		BOOK_TOGGLEDOWNFALL = "/toggledownfall",
 		BOOK_WETNESS = "The mystery of weather.",
-		-- NIGHTMARE_SPEAR = "Disappear in a moment.",
 		SHADOWGLASH_BUILDER = "Disappear in a moment.",
 		DUMMY_SOULSPLIT_1 = "Split off a piece of your life as Nightmare Fuel.",
 		DUMMY_SOULSPLIT_2 = "Split off a larger piece of your life as Pure Horror.",
 
-		BATTLERUINSHAT = "Complete with ancient force field!",
 		SKILLTREE_RESPEC_TOOL = "Quick way to reset insight.",
 
-		BAT_LUNARPLANT = "Deadly food deals deadly damage.",
 		LUNARSHADOW = "A sword with super power of both lunar light and nightmare.",
 		HORRORCHAIN = "Spread horror.",
 
@@ -165,17 +146,13 @@ local strings = {
 		miotan_none = "Mio",
 		miotan_classic = "Classic",
 		lantern_mio = "Camping Lamp",
-		-- yellowamulet_heart = "Glowing Heart",
 
 		dummy_none = "Dummy",
-		-- greenamulet_heart = "Green Heart",
 		raincoat_peggy = "Peggy's Raincoat",
 
 		wx78_potato = "Crop",
 
 		dragonflychest_gingerbread = STRINGS.SKIN_NAMES.treasurechest_gingerbread,
-		meatrack_hermit_red = "Hermit's Meat Rack",
-		meatrack_hermit_white = "Hermit's Meat Rack",
 		hivehat_pigcrown = "Royal Crown",
 		hivehat_pigcrown_willow = "Dark Crown",
 
@@ -189,7 +166,6 @@ local strings = {
 		-- Glassic items
 		cane_glass = "Gane",
 		cane_mossling = "Mosling Cane",
-		glassiccutter_dream = "Musou Isshin",
 		goldenaxe_victorian = "Fanciful Luxury Axe",
 		moonglassaxe_northern = "Moon Nordic Axe",
 		moonglassaxe_victorian = "Fanciful Moon Glass Axe",
@@ -215,14 +191,10 @@ local strings = {
 		nightsword_lotus = "She's back.",
 
 		lantern_mio = "A lamp that is fit for camping.",
-		-- yellowamulet_heart = "Glowing Heart",
 
-		-- greenamulet_heart = "Green Heart",
 		raincoat_peggy = "Wow! There are lots of Peggy...s!",
 
 		dragonflychest_gingerbread = STRINGS.SKIN_DESCRIPTIONS.treasurechest_gingerbread,
-		meatrack_hermit_red = "Mimic HD meatrack by Hermit.",
-		meatrack_hermit_white = "Mimic HD meatrack by Hermit.",
 		hivehat_pigcrown = "Pig Queen likes it.",
 		hivehat_pigcrown_willow = "Pig Queen and Willow like it.",
 
@@ -237,7 +209,6 @@ local strings = {
 		-- Glassic items
 		cane_glass = "It's a glassic joke, I assume.",
 		cane_mossling = "Mossia!",
-		glassiccutter_dream = "Inazuma shines eternal!",
 		goldenaxe_victorian = "An elegantly engraved golden axe.",
 		moonglassaxe_northern = "A resplendent moon axe, its design reminiscent of days of yore.",
 		moonglassaxe_victorian = "An elegantly engraved moon axe.",
@@ -269,14 +240,6 @@ local strings = {
 			ANNOUNCE_DETACH_BUFF_GLASH = "The moon power has gone.",
 			ANNOUNCE_DETACH_BUFF_SHADOWGLASH = "The nightmare power has gone.",
 			DESCRIBE = {
-				-- GLASSICCUTTER =
-				-- {
-				--	 GENERIC = "Sharp but probably get broken.",
-				--	 MOONGLASS = "Sword with gestalt flash.",
-				--	 MOONROCK = "Sword with frost energy.",
-				--	 DREAM = "Inazuma shines eternal!",
-				--	 FROST = "ao?",
-				-- },
 				MOONLIGHT_SHADOW = "Secret power comes from the moon.",
 				LUNARSHADOW = {
 					LUNAR = "I can feel the secret power from the moon.",
@@ -300,24 +263,12 @@ local strings = {
 				FRIENDSHIPTOTEM_DARK = "Darkness will be wide-range spread.",
 				FRIENDSHIPTOTEM_LIGHT = "Pureness will be wide-range spread.",
 
-				DARKAMULET = "I can feel the darkness coming.",
-				LIGHTAMULET = "I can feel the darkness away.",
-
 				DARKCRYSTAL = "Get closer to dark!",
 				LIGHTCRYSTAL = "Get closer to light!",
-
-				DARKGEM = "It seems no use.",
-				LIGHTGEM = "It seems no use.",
-
-				DARKMAGATAMA = "It seems no use.",
-				LIGHTMAGATAMA = "It seems no use.",
 
 				BLACKHOLESTAFF = "???",
 				BOOK_HARVEST = "H-A-R-V-E-S-T!",
 				BOOK_TOGGLEDOWNFALL = "/toggledownfall",
-				NIGHTMARE_SPEAR = "It looks like breaking.",
-
-				BATTLERUINSHAT = "For The King!",
 
 				SPICE_CACTUS = "Make sanity great again.",
 				SPICE_MOONGLASS = "Grant the power of the moon.",
@@ -329,7 +280,6 @@ local strings = {
 				CHESSPIECE_HEADUCK = "󰂷",
 				BOOK_WETNESS = "We would be able to see a wet world.",
 
-				BAT_LUNARPLANT = STRINGS.CHARACTERS.GENERIC.DESCRIBE.HAMBAT,
 				HORRORCHAIN = "We never now how it spreads horror.",
 
 				COOKPACKAGEWRAP = "Wrapping things up and cook them together.",

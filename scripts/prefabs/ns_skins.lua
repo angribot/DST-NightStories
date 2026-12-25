@@ -174,36 +174,6 @@ table.insert(
 
 table.insert(
 	prefabs,
-	CreatePrefabSkin("yellowamulet_heart", {
-		base_prefab = "yellowamulet",
-		type = "item",
-		rarity = "Glassic",
-		assets = {
-			Asset("DYNAMIC_ANIM", "anim/dynamic/yellowamulet_heart.zip"),
-			Asset("PKGREF", "anim/dynamic/yellowamulet_heart.dyn"),
-		},
-		init_fn = GlassicAPI.BasicInitFn,
-		skin_tags = { "YELLOWAMULET" },
-	})
-)
-
-table.insert(
-	prefabs,
-	CreatePrefabSkin("greenamulet_heart", {
-		base_prefab = "greenamulet",
-		type = "item",
-		rarity = "Glassic",
-		assets = {
-			Asset("DYNAMIC_ANIM", "anim/dynamic/greenamulet_heart.zip"),
-			Asset("PKGREF", "anim/dynamic/greenamulet_heart.dyn"),
-		},
-		init_fn = GlassicAPI.BasicInitFn,
-		skin_tags = { "GREENAMULET" },
-	})
-)
-
-table.insert(
-	prefabs,
 	CreatePrefabSkin("raincoat_peggy", {
 		base_prefab = "raincoat",
 		type = "item",
@@ -233,42 +203,6 @@ table.insert(
 		init_fn = dragonflychest_gingerbread_init_fn,
 		build_name_override = "dragonflychest_gingerbread",
 		skin_tags = { "DRAGONFLYCHEST" },
-	})
-)
-
-table.insert(
-	prefabs,
-	CreatePrefabSkin("meatrack_hermit_red", {
-		base_prefab = "meatrack",
-		type = "item",
-		rarity = "Glassic",
-		assets = {
-			Asset("DYNAMIC_ANIM", "anim/dynamic/meatrack_hermit_red.zip"),
-			Asset("PKGREF", "anim/dynamic/meatrack_hermit_red.dyn"),
-		},
-		init_fn = function(inst)
-			inst.AnimState:SetBank("meatrack_hermit")
-			GlassicAPI.BasicInitFn(inst)
-		end,
-		skin_tags = { "MEATRACK" },
-	})
-)
-
-table.insert(
-	prefabs,
-	CreatePrefabSkin("meatrack_hermit_white", {
-		base_prefab = "meatrack",
-		type = "item",
-		rarity = "Glassic",
-		assets = {
-			Asset("DYNAMIC_ANIM", "anim/dynamic/meatrack_hermit_white.zip"),
-			Asset("PKGREF", "anim/dynamic/meatrack_hermit_white.dyn"),
-		},
-		init_fn = function(inst)
-			inst.AnimState:SetBank("meatrack_hermit")
-			GlassicAPI.BasicInitFn(inst)
-		end,
-		skin_tags = { "MEATRACK" },
 	})
 )
 
@@ -446,19 +380,6 @@ table.insert(
 		release_group = 87,
 	})
 )
-
--- table.insert(prefabs, CreatePrefabSkin("glassiccutter_dream", {
---	 base_prefab = "glassiccutter",
---	 type = "item",
---	 rarity = "Glassic",
---	 assets = {
---		 Asset( "DYNAMIC_ANIM", "anim/dynamic/glassiccutter_dream.zip" ),
---		 Asset( "PKGREF", "anim/dynamic/glassiccutter_dream.dyn" ),
---	 },
---	 init_fn = function(inst) glassiccutter_init_fn(inst, "glassiccutter_dream") end,
---	 skin_tags = { "GLASSICCUTTER", "GLASSIC" },
-
--- }))
 
 table.insert(
 	prefabs,
