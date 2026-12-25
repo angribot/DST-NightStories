@@ -264,7 +264,6 @@ local function blackhole()
 	inst.entity:SetPristine()
 	if not TheWorld.ismastersim then
 		inst:ListenForEvent("isbrokendirty", OnIsBrokenDirty)
-
 		return inst
 	end
 

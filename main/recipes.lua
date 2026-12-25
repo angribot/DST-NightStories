@@ -187,7 +187,7 @@ AddCharacterRecipe(
 -- 黑洞法杖 --
 AddRecipe2(
 	"blackholestaff",
-	{ Ingredient("horrorfuel", 4), Ingredient("voidcloth", 2), Ingredient("orangegem", 2) },
+	{ Ingredient("horrorfuel", 4), Ingredient("orangegem", 2), Ingredient("voidcloth", 2) },
 	TECH.SHADOWFORGING_TWO,
 	{ nounlock = true, station_tag = "shadow_forge", builder_tag = "ns_builder_dummy" }
 )
