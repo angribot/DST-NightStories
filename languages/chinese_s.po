@@ -3064,11 +3064,6 @@ msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONGLASSPICKAXE"
 msgid "I've made it extra effective."
 msgstr ""
 
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONLIGHT_SHADOW
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONLIGHT_SHADOW"
-msgid "Secret power comes from the moon."
-msgstr "神秘的力量从月亮而来。"
-
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.NIGHTPACK.BLUE
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.NIGHTPACK.BLUE"
 msgid "It shines blue."
@@ -9124,11 +9119,6 @@ msgstr "月光玻璃锤"
 msgctxt "STRINGS.NAMES.MOONGLASSPICKAXE"
 msgid "Moon Glass Pickaxe"
 msgstr "月光玻璃镐"
-
-#. STRINGS.NAMES.MOONLIGHT_SHADOW
-msgctxt "STRINGS.NAMES.MOONLIGHT_SHADOW"
-msgid "Moonlight Shadow"
-msgstr "月影"
 
 #. STRINGS.NAMES.NIGHTPACK
 msgctxt "STRINGS.NAMES.NIGHTPACK"

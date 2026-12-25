@@ -92,7 +92,6 @@ local strings = {
 
 		MOONGLASSHAMMER = "Moon Glass Hammer",
 		MOONGLASSPICKAXE = "Moon Glass Pickaxe",
-		MOONLIGHT_SHADOW = "Moonlight Shadow",
 		LUNARSHADOW = "Lunar Shadow",
 
 		-- Voidcloth items
@@ -240,7 +239,6 @@ local strings = {
 			ANNOUNCE_DETACH_BUFF_GLASH = "The moon power has gone.",
 			ANNOUNCE_DETACH_BUFF_SHADOWGLASH = "The nightmare power has gone.",
 			DESCRIBE = {
-				MOONLIGHT_SHADOW = "Secret power comes from the moon.",
 				LUNARSHADOW = {
 					LUNAR = "I can feel the secret power from the moon.",
 					SHADOW = "I can feel the secret power from the nightmare.",

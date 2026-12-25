@@ -2368,7 +2368,6 @@ return {
 		-- MOONGLASS_CHARGED = "I should put this to scientific use before the energy fades!",
 		-- MOONGLASS_ROCK = "I can practically see my reflection in it.",
 		-- MOONGLASS_WOBSTER_DEN = "It's a chunk of moonglass with Lunar Wobsters in it.",
-		-- MOONLIGHT_SHADOW = "Secret power comes from the moon.",
 		-- MOONROCKCRATER = "I should stick something shiny in it. For research.",
 		-- MOONROCKIDOL = "I only worship science.",
 		-- MOONROCKNUGGET = "That rock came from the moon.",
