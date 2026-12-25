@@ -13,8 +13,6 @@ Assets = {
 }
 
 PrefabFiles = {
-	"bat_lunarplant",
-	"battleruinshat",
 	"blackholestaff",
 	"book_wetness",
 	"buff_glash",
@@ -34,7 +32,6 @@ PrefabFiles = {
 	"miotan",
 	"moonglasshammer",
 	"moonglasspickaxe",
-	-- "nightmare_spear",
 	"ns_skins",
 	"ns_spices",
 	"ns_queen_torch_projectile",

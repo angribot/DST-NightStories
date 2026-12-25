@@ -1067,7 +1067,6 @@ return {
 		-- BATNOSE = "Oh my, looks like somebody blew it.",
 		BATNOSEHAT = "A hat that feeds me? No hands needed!",
 		-- BATNOSE_COOKED = "This smells! I think it's gone off!",
-		BATTLERUINSHAT = "A crown with a force field! Now I'm extra safe.",
 		-- BATTLESONG_CONTAINER = "I've been told I can carry a tune.",
 		BATTLESONG_DURABILITY = "Singing is way more fun than working!",
 		BATTLESONG_FIRERESISTANCE = "Singing is way more fun than working!",
@@ -1087,7 +1086,6 @@ return {
 		},
 		-- BAT_BOSSCORPSEHAT = "Huh. That's a bat hat?",
 		-- BAT_BOSS_SHADOW = "Hark! What's that in the dark!",
-		BAT_LUNARPLANT = "It bonks shadow things. I'm not one, right?",
 		BEARDHAIR = "Someone's beard hair. Ew.",
 		-- BEARGER = "Do not eat me, oh please, oh please!",
 		BEARGERCORPSE = {
@@ -2176,9 +2174,6 @@ return {
 		-- GINGERBREADWARG = "That cookie wants to sink its teeth into me!",
 		-- GLASSBLOCK = "A pretty spire, made of glass.",
 		GLASSCUTTER = "Sharp and shiny! Fun to swing around!",
-		GLASSICCUTTER = {
-			MOONGLASS = "The Avalokitasvara of Nanhai.",
-		},
 		-- GLASSSPIKE = "Sharp and pointy as my tooth!",
 		GLOMMER = {
 			-- GENERIC = "What thoughts lurk within that curious noggin?",

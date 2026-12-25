@@ -866,16 +866,6 @@ msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BANDAGE"
 msgid "It only fixes the outside."
 msgstr ""
 
-#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BATTLERUINSHAT
-msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BATTLERUINSHAT"
-msgid "A crown. It stops the hits."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BAT_LUNARPLANT
-msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BAT_LUNARPLANT"
-msgid "It's made to hurt my kind. Careful."
-msgstr ""
-
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.BEARGER
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.BEARGER"
 msgid "It could crush me. It won't catch me."
@@ -1369,11 +1359,6 @@ msgstr ""
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GIFTWRAP
 msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GIFTWRAP"
 msgid "The ribbon goes... here. Good enough."
-msgstr ""
-
-#. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GLASSICCUTTER.MOONGLASS
-msgctxt "STRINGS.CHARACTERS.DUMMY.DESCRIBE.GLASSICCUTTER.MOONGLASS"
-msgid "A blade for cutting the light."
 msgstr ""
 
 #. STRINGS.CHARACTERS.DUMMY.DESCRIBE.GOOSE_FEATHER
@@ -2986,16 +2971,6 @@ msgctxt "STRINGS.CHARACTERS.GENERIC.ANNOUNCE_DETACH_BUFF_SHADOWGLASH"
 msgid "The nightmare power has gone."
 msgstr ""
 
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.BATTLERUINSHAT
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.BATTLERUINSHAT"
-msgid "For The King!"
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.BAT_LUNARPLANT
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.BAT_LUNARPLANT"
-msgid "This seems unsanitary."
-msgstr ""
-
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.BLACKHOLESTAFF
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.BLACKHOLESTAFF"
 msgid "???"
@@ -3031,24 +3006,9 @@ msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.COOKPACKAGEWRAP"
 msgid "Wrapping things up and cook them together."
 msgstr ""
 
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKAMULET
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKAMULET"
-msgid "I can feel the darkness coming."
-msgstr ""
-
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKCRYSTAL
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKCRYSTAL"
 msgid "Get closer to dark!"
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKGEM
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKGEM"
-msgid "It seems no use."
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKMAGATAMA
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.DARKMAGATAMA"
-msgid "It seems no use."
 msgstr ""
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.FRIENDSHIPRING
@@ -3071,24 +3031,9 @@ msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HORRORCHAIN"
 msgid "We never now how it spreads horror."
 msgstr ""
 
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTAMULET
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTAMULET"
-msgid "I can feel the darkness away."
-msgstr ""
-
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTCRYSTAL
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTCRYSTAL"
 msgid "Get closer to light!"
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTGEM
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTGEM"
-msgid "It seems no use."
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTMAGATAMA
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTMAGATAMA"
-msgid "It seems no use."
 msgstr ""
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LUNARSHADOW.LUNAR
@@ -3109,16 +3054,6 @@ msgstr ""
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONGLASSPICKAXE
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONGLASSPICKAXE"
 msgid "I've made it extra effective."
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONLIGHT_SHADOW
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MOONLIGHT_SHADOW"
-msgid "Secret power comes from the moon."
-msgstr ""
-
-#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.NIGHTMARE_SPEAR
-msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.NIGHTMARE_SPEAR"
-msgid "It looks like breaking."
 msgstr ""
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.NIGHTPACK.BLUE
@@ -4431,11 +4366,6 @@ msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATNOSEHAT"
 msgid "A hat that feeds me? No hands needed!"
 msgstr ""
 
-#. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATTLERUINSHAT
-msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATTLERUINSHAT"
-msgid "A crown with a force field! Now I'm extra safe."
-msgstr ""
-
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATTLESONG_DURABILITY
 msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATTLESONG_DURABILITY"
 msgid "Singing is way more fun than working!"
@@ -4479,11 +4409,6 @@ msgstr ""
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATWING_COOKED
 msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BATWING_COOKED"
 msgid "Maybe I'll give it to someone hungry."
-msgstr ""
-
-#. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BAT_LUNARPLANT
-msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BAT_LUNARPLANT"
-msgid "It bonks shadow things. I'm not one, right?"
 msgstr ""
 
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.BEARDHAIR
@@ -5684,11 +5609,6 @@ msgstr ""
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.GLASSCUTTER
 msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.GLASSCUTTER"
 msgid "Sharp and shiny! Fun to swing around!"
-msgstr ""
-
-#. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.GLASSICCUTTER.MOONGLASS
-msgctxt "STRINGS.CHARACTERS.MIOTAN.DESCRIBE.GLASSICCUTTER.MOONGLASS"
-msgid "The Avalokitasvara of Nanhai."
 msgstr ""
 
 #. STRINGS.CHARACTERS.MIOTAN.DESCRIBE.GLOMMER.SLEEPING
@@ -9046,16 +8966,6 @@ msgctxt "STRINGS.CIVI_CRYSTALS.SHADOW"
 msgid "Insanity"
 msgstr ""
 
-#. STRINGS.NAMES.BATTLERUINSHAT
-msgctxt "STRINGS.NAMES.BATTLERUINSHAT"
-msgid "Battle Crown"
-msgstr ""
-
-#. STRINGS.NAMES.BAT_LUNARPLANT
-msgctxt "STRINGS.NAMES.BAT_LUNARPLANT"
-msgid "Brightshade Spike Bat"
-msgstr ""
-
 #. STRINGS.NAMES.BLACKHOLESTAFF
 msgctxt "STRINGS.NAMES.BLACKHOLESTAFF"
 msgid "Blackhole Staff"
@@ -9111,24 +9021,9 @@ msgctxt "STRINGS.NAMES.COOKPACKAGEWRAP"
 msgid "Cooker's Bundling Wrap"
 msgstr ""
 
-#. STRINGS.NAMES.DARKAMULET
-msgctxt "STRINGS.NAMES.DARKAMULET"
-msgid "Dark Amulet"
-msgstr ""
-
 #. STRINGS.NAMES.DARKCRYSTAL
 msgctxt "STRINGS.NAMES.DARKCRYSTAL"
 msgid "Dark Crystal"
-msgstr ""
-
-#. STRINGS.NAMES.DARKGEM
-msgctxt "STRINGS.NAMES.DARKGEM"
-msgid "Dark Gem"
-msgstr ""
-
-#. STRINGS.NAMES.DARKMAGATAMA
-msgctxt "STRINGS.NAMES.DARKMAGATAMA"
-msgid "Dark Magatama"
 msgstr ""
 
 #. STRINGS.NAMES.DUMMY
@@ -9166,54 +9061,14 @@ msgctxt "STRINGS.NAMES.FUELPOCKETWATCH"
 msgid "hacking Backtrek Watch"
 msgstr ""
 
-#. STRINGS.NAMES.GLASSICCUTTER
-msgctxt "STRINGS.NAMES.GLASSICCUTTER"
-msgid "Glassic Cutter"
-msgstr ""
-
-#. STRINGS.NAMES.GLASSICCUTTER_DREAM
-msgctxt "STRINGS.NAMES.GLASSICCUTTER_DREAM"
-msgid "Musou Isshin"
-msgstr ""
-
-#. STRINGS.NAMES.GLASSICCUTTER_FROST
-msgctxt "STRINGS.NAMES.GLASSICCUTTER_FROST"
-msgid "Frost Mourning"
-msgstr ""
-
-#. STRINGS.NAMES.GLASSICCUTTER_MOONGLASS
-msgctxt "STRINGS.NAMES.GLASSICCUTTER_MOONGLASS"
-msgid "Gestalt Cutter"
-msgstr ""
-
-#. STRINGS.NAMES.GLASSICCUTTER_MOONROCK
-msgctxt "STRINGS.NAMES.GLASSICCUTTER_MOONROCK"
-msgid "Frost Cutter"
-msgstr ""
-
 #. STRINGS.NAMES.HORRORCHAIN
 msgctxt "STRINGS.NAMES.HORRORCHAIN"
 msgid "Horror Chain"
 msgstr ""
 
-#. STRINGS.NAMES.LIGHTAMULET
-msgctxt "STRINGS.NAMES.LIGHTAMULET"
-msgid "Light Amulet"
-msgstr ""
-
 #. STRINGS.NAMES.LIGHTCRYSTAL
 msgctxt "STRINGS.NAMES.LIGHTCRYSTAL"
 msgid "Light Crystal"
-msgstr ""
-
-#. STRINGS.NAMES.LIGHTGEM
-msgctxt "STRINGS.NAMES.LIGHTGEM"
-msgid "Light Gem"
-msgstr ""
-
-#. STRINGS.NAMES.LIGHTMAGATAMA
-msgctxt "STRINGS.NAMES.LIGHTMAGATAMA"
-msgid "Light Magatama"
 msgstr ""
 
 #. STRINGS.NAMES.LOSE_SANITY
@@ -9239,11 +9094,6 @@ msgstr ""
 #. STRINGS.NAMES.MOONGLASSPICKAXE
 msgctxt "STRINGS.NAMES.MOONGLASSPICKAXE"
 msgid "Moon Glass Pickaxe"
-msgstr ""
-
-#. STRINGS.NAMES.MOONLIGHT_SHADOW
-msgctxt "STRINGS.NAMES.MOONLIGHT_SHADOW"
-msgid "Moonlight Shadow"
 msgstr ""
 
 #. STRINGS.NAMES.NIGHTPACK
@@ -9339,16 +9189,6 @@ msgstr ""
 #. STRINGS.NAMES.SPICE_MOONGLASS_FOOD
 msgctxt "STRINGS.NAMES.SPICE_MOONGLASS_FOOD"
 msgid "Mystic {food}"
-msgstr ""
-
-#. STRINGS.RECIPE_DESC.BATTLERUINSHAT
-msgctxt "STRINGS.RECIPE_DESC.BATTLERUINSHAT"
-msgid "Complete with ancient force field!"
-msgstr ""
-
-#. STRINGS.RECIPE_DESC.BAT_LUNARPLANT
-msgctxt "STRINGS.RECIPE_DESC.BAT_LUNARPLANT"
-msgid "Deadly food deals deadly damage."
 msgstr ""
 
 #. STRINGS.RECIPE_DESC.BLACKHOLESTAFF
@@ -9546,11 +9386,6 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.eyebrellahat_peggy"
 msgid "Wow! It's Peggy!"
 msgstr ""
 
-#. STRINGS.SKIN_DESCRIPTIONS.glassiccutter_dream
-msgctxt "STRINGS.SKIN_DESCRIPTIONS.glassiccutter_dream"
-msgid "Inazuma shines eternal!"
-msgstr ""
-
 #. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_victorian
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_victorian"
 msgid "An elegantly engraved golden axe."
@@ -9579,16 +9414,6 @@ msgstr ""
 #. STRINGS.SKIN_DESCRIPTIONS.lunarplanthat_trans
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.lunarplanthat_trans"
 msgid "Transparent!"
-msgstr ""
-
-#. STRINGS.SKIN_DESCRIPTIONS.meatrack_hermit_red
-msgctxt "STRINGS.SKIN_DESCRIPTIONS.meatrack_hermit_red"
-msgid "Mimic HD meatrack by Hermit."
-msgstr ""
-
-#. STRINGS.SKIN_DESCRIPTIONS.meatrack_hermit_white
-msgctxt "STRINGS.SKIN_DESCRIPTIONS.meatrack_hermit_white"
-msgid "Mimic HD meatrack by Hermit."
 msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.miotan_classic
@@ -9706,11 +9531,6 @@ msgctxt "STRINGS.SKIN_NAMES.eyebrellahat_peggy"
 msgid "Peggy's Eyebrella"
 msgstr ""
 
-#. STRINGS.SKIN_NAMES.glassiccutter_dream
-msgctxt "STRINGS.SKIN_NAMES.glassiccutter_dream"
-msgid "Musou Isshin"
-msgstr ""
-
 #. STRINGS.SKIN_NAMES.goldenaxe_victorian
 msgctxt "STRINGS.SKIN_NAMES.goldenaxe_victorian"
 msgid "Fanciful Luxury Axe"
@@ -9739,16 +9559,6 @@ msgstr ""
 #. STRINGS.SKIN_NAMES.lunarplanthat_trans
 msgctxt "STRINGS.SKIN_NAMES.lunarplanthat_trans"
 msgid "Phantomshade Helm"
-msgstr ""
-
-#. STRINGS.SKIN_NAMES.meatrack_hermit_red
-msgctxt "STRINGS.SKIN_NAMES.meatrack_hermit_red"
-msgid "Hermit's Meat Rack"
-msgstr ""
-
-#. STRINGS.SKIN_NAMES.meatrack_hermit_white
-msgctxt "STRINGS.SKIN_NAMES.meatrack_hermit_white"
-msgid "Hermit's Meat Rack"
 msgstr ""
 
 #. STRINGS.SKIN_NAMES.miotan_classic

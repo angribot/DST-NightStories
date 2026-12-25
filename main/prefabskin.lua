@@ -27,13 +27,6 @@ lantern_clear_fn = function(inst, ...)
 	return unpack(ret)
 end
 
--- Meat Rack --
-local _meatrack_clear_fn = meatrack_clear_fn
-meatrack_clear_fn = function(inst)
-	inst.AnimState:SetBank("meat_rack")
-	return _meatrack_clear_fn(inst)
-end
-
 -- [[ Glassic Item Skins ]] --
 -- Moon Glass Axe
 if not rawget(_G, "moonglassaxe_clear_fn") then
@@ -250,7 +243,6 @@ GlassicAPI.SkinHandler.AddModSkins({
 	},
 	-- Common
 	dragonflychest = { "dragonflychest_gingerbread" },
-	-- meatrack = { "meatrack_hermit_red", "meatrack_hermit_white" },
 	hivehat = { "hivehat_pigcrown", "hivehat_pigcrown_willow" },
 	alterguardianhat = {
 		"alterguardianhat_finger",
