@@ -7,12 +7,12 @@ local HORRORFUEL_FLASH = { 1, 0, 0 }
 local NO_FLASH = { 0, 0, 0 }
 
 local function stop_flash(target)
-	target._ns_glash_flash_task:Cancel()
-	target._ns_glash_flash_task = nil
+	target._glash_flash_task:Cancel()
+	target._glash_flash_task = nil
 end
 
 local function start_flash(target)
-	if target._ns_glash_flash_task ~= nil then
+	if target._glash_flash_task ~= nil then
 		stop_flash(target)
 	end
 	local colouradder = target.components.colouradder or target:AddComponent("colouradder")
@@ -28,7 +28,7 @@ local function start_flash(target)
 			stop_flash(target)
 		end
 	end
-	target._ns_glash_flash_task = target:DoPeriodicTask(FRAMES, update)
+	target._glash_flash_task = target:DoPeriodicTask(FRAMES, update)
 	update()
 end
 
