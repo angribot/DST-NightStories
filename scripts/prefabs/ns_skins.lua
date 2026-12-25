@@ -466,6 +466,21 @@ table.insert(
 
 table.insert(
 	prefabs,
+	CreatePrefabSkin("lunarshadow_yoru", {
+		base_prefab = "lunarshadow",
+		type = "item",
+		rarity = "Glassic",
+		assets = {
+			Asset("DYNAMIC_ANIM", "anim/dynamic/lunarshadow_yoru.zip"),
+			Asset("PKGREF", "anim/dynamic/lunarshadow_yoru.dyn"),
+		},
+		init_fn = lunarshadow_init_fn,
+		skin_tags = { "LUNARSHADOW", "GLASSIC" },
+	})
+)
+
+table.insert(
+	prefabs,
 	CreatePrefabSkin("cane_mossling", {
 		base_prefab = "cane",
 		type = "item",
