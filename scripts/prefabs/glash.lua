@@ -1,20 +1,18 @@
 local HorrorChainUtil = require("nightstories/horrorchainutil")
 
+local PUREBRILLIANCE_COLOUR = { 0.25, 0.7, 1.2 }
+local SHADOW_COLOUR = { 1, 0, 0 }
+
 local function setup_fx(attacker, target, is_shadow)
-	if is_shadow then
-		local tick = GetTick()
-		if target._ns_shadowglash_fx_tick == tick then
-			return
-		end
-		target._ns_shadowglash_fx_tick = tick
-		local spark = SpawnPrefab("hitsparks_fx")
-		spark:Setup(attacker, target, nil, { 1, 0, 0 })
-		spark.black:set(true)
-	else
-		local fx = SpawnPrefab("planar_hit_fx")
-		fx.Transform:SetScale(0.7, 0.7, 0.7)
-		fx.entity:SetParent(target.entity)
+	local key = is_shadow and "_ns_shadowglash_fx_tick" or "_ns_glash_fx_tick"
+	local tick = GetTick()
+	if target[key] == tick then
+		return
 	end
+	target[key] = tick
+	local spark = SpawnPrefab("hitsparks_fx")
+	spark:Setup(attacker, target, nil, is_shadow and SHADOW_COLOUR or PUREBRILLIANCE_COLOUR)
+	spark.black:set(is_shadow == true)
 end
 
 local function on_attack(inst, attacker, target)
@@ -222,7 +220,7 @@ local glash_big_fx = {
 	end,
 }
 
-return Prefab("glash", fn, nil, { "planar_hit_fx" }),
+return Prefab("glash", fn, nil, { "hitsparks_fx" }),
 	Prefab("shadowglash", fn_shadow, nil, { "hitsparks_fx" }),
 	Prefab("shadowglash_builder", fn_builder, nil, { "shadowglash" }),
 	MakeFx(glash_fx),
