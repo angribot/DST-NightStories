@@ -67,6 +67,9 @@ local function fn()
 	inst:AddComponent("planardamage")
 	inst.components.planardamage:SetBaseDamage(TUNING.GLASH_PLANAR_DAMAGE)
 
+	inst:AddComponent("damagetypebonus")
+	inst.components.damagetypebonus:AddBonus("shadow_aligned", inst, TUNING.GLASH_VS_SHADOW_BONUS)
+
 	return inst
 end
 
