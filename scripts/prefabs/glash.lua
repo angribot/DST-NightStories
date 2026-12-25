@@ -1,29 +1,57 @@
 local HorrorChainUtil = require("nightstories/horrorchainutil")
 
-local PUREBRILLIANCE_COLOUR = { 0.25, 0.7, 1.2 }
-local SHADOW_COLOUR = { 1, 0, 0 }
+local PUREBRILLIANCE_FLASH = { 0.075, 0.21, 0.36 }
+local FLASH_STEPS = { 0.5, 1, 0.5 }
 
-local function setup_fx(attacker, target, is_shadow)
-	local key = is_shadow and "_ns_shadowglash_fx_tick" or "_ns_glash_fx_tick"
+local HORRORFUEL_FLASH = { 2, 0, 0 }
+local NO_FLASH = { 0, 0, 0 }
+
+local function stop_flash(target)
+	target._ns_glash_flash_task:Cancel()
+	target._ns_glash_flash_task = nil
+end
+
+local function start_flash(target)
+	if target._ns_glash_flash_task ~= nil then
+		stop_flash(target)
+	end
+	local colouradder = target.components.colouradder or target:AddComponent("colouradder")
+	local r, g, b = unpack(PUREBRILLIANCE_FLASH)
+	local step = 0
+	local function update()
+		step = step + 1
+		local value = FLASH_STEPS[step]
+		if value ~= nil then
+			colouradder:PushColour("glash", r * value, g * value, b * value, 0)
+		else
+			colouradder:PopColour("glash")
+			stop_flash(target)
+		end
+	end
+	target._ns_glash_flash_task = target:DoPeriodicTask(FRAMES, update)
+	update()
+end
+
+local function spawn_shadow_sparks(attacker, target, enhanced)
 	local tick = GetTick()
-	if target[key] == tick then
+	if target._ns_shadowglash_fx_tick == tick then
 		return
 	end
-	target[key] = tick
+	target._ns_shadowglash_fx_tick = tick
 	local spark = SpawnPrefab("hitsparks_fx")
-	spark:Setup(attacker, target, nil, is_shadow and SHADOW_COLOUR or PUREBRILLIANCE_COLOUR)
-	spark.black:set(is_shadow == true)
+	spark:Setup(attacker, target, nil, enhanced and HORRORFUEL_FLASH or NO_FLASH)
+	spark.black:set(true)
 end
 
 local function on_attack(inst, attacker, target)
-	if attacker and target and target:IsValid() then
-		setup_fx(attacker, target)
+	if target and target:IsValid() then
+		start_flash(target)
 	end
 end
 
 local function on_attack_shadow(inst, attacker, target)
 	if attacker and target and target:IsValid() then
-		setup_fx(attacker, target, true)
+		spawn_shadow_sparks(attacker, target, inst.enhanced)
 		if inst.enhanced then
 			HorrorChainUtil.AddMember(target, TUNING.SHADOWGLASH_CHAIN_DURATION)
 		end
@@ -220,7 +248,7 @@ local glash_big_fx = {
 	end,
 }
 
-return Prefab("glash", fn, nil, { "hitsparks_fx" }),
+return Prefab("glash", fn),
 	Prefab("shadowglash", fn_shadow, nil, { "hitsparks_fx" }),
 	Prefab("shadowglash_builder", fn_builder, nil, { "shadowglash" }),
 	MakeFx(glash_fx),
