@@ -3,6 +3,7 @@ Assets = {
 	Asset("IMAGE", "images/crystalpanel.tex"),
 	Asset("ATLAS", "images/hud/nightmarebadge.xml"),
 	Asset("IMAGE", "images/hud/nightmarebadge.tex"),
+	Asset("ATLAS", "images/names_gold_civi.xml"),
 	Asset("ATLAS", "images/names_gold_cn_miotan.xml"),
 	Asset("ATLAS", "images/names_gold_dummy.xml"),
 	Asset("ATLAS", "images/names_gold_cn_dummy.xml"),

@@ -9,6 +9,7 @@ PrefabFiles = {
 Assets = {
 	Asset("ATLAS", "bigportraits/civi_none.xml"),
 	Asset("ATLAS", "images/names_civi.xml"),
+	Asset("ATLAS", "images/names_gold_civi.xml"),
 	Asset("ATLAS", "images/avatars/avatar_civi.xml"),
 	Asset("ATLAS", "images/avatars/avatar_ghost_civi.xml"),
 	Asset("ATLAS", "images/avatars/self_inspect_civi.xml"),
