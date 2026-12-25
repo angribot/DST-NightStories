@@ -63,7 +63,7 @@ end
 
 local function hit_with_glash(attacker, target, glash)
 	local combat = attacker.components.combat
-	glash.components.planardamage:SetBaseDamage(TUNING.GLASH_PLANAR_DAMAGE + get_lunarseed_bonus(attacker))
+	glash.components.planardamage:AddBonus(glash, get_lunarseed_bonus(attacker), "lunarseeds")
 	combat.damagemultiplier = get_damagemultiplier(attacker)
 	combat:DoAttack(target, glash, glash)
 end
