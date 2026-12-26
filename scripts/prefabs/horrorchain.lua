@@ -260,7 +260,4 @@ local function fx_fn()
 	return inst
 end
 
-local horrorchain = Prefab("horrorchain", fn, assets, prefabs)
-local horrorchain_fx = Prefab("horrorchain_fx", fx_fn, assets)
-
-return horrorchain, horrorchain_fx
+return Prefab("horrorchain", fn, assets, prefabs), Prefab("horrorchain_fx", fx_fn, assets)
