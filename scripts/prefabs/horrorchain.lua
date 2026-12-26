@@ -2,6 +2,12 @@ local HorrorChainUtil = require("nightstories/horrorchainutil")
 
 local assets = {
 	Asset("ANIM", "anim/horrorchain.zip"),
+	Asset("ANIM", "anim/player_actions_horrorchain.zip"),
+}
+
+local prefabs = {
+	"hitsparks_fx",
+	"horrorchain_fx",
 }
 
 local function set_buff_enabled(inst, enabled)
@@ -58,28 +64,35 @@ local function set_buff_owner(inst, owner)
 	end
 end
 
-local function onequip(inst, owner)
-	local skin_build = inst:GetSkinBuild()
-	if skin_build then
-		owner:PushEvent("equipskinneditem", inst:GetSkinName())
-		owner.AnimState:OverrideItemSkinSymbol("swap_object", skin_build, "swap_chain", inst.GUID, "swap_chain")
-		owner.AnimState:OverrideItemSkinSymbol("whipline", skin_build, "chainline", inst.GUID, "swap_chain")
-	else
-		owner.AnimState:OverrideSymbol("swap_object", "horrorchain", "swap_chain")
-		owner.AnimState:OverrideSymbol("whipline", "horrorchain", "chainline")
+local function set_fx_owner(inst, owner)
+	if inst.fx then
+		inst.fx:Remove()
+		inst.fx = nil
 	end
+	if owner then
+		inst.fx = SpawnPrefab("horrorchain_fx")
+		inst.fx.entity:SetParent(owner.entity)
+		inst.fx.Follower:FollowSymbol(owner.GUID, "swap_object", nil, nil, nil, true, nil, 0, 9)
+		inst.fx.components.highlightchild:SetOwner(owner)
+		if owner.components.colouradder then
+			owner.components.colouradder:AttachChild(inst.fx)
+		end
+	end
+end
+
+local function onequip(inst, owner)
+	owner.AnimState:ClearOverrideSymbol("swap_object")
+	owner.AnimState:OverrideSymbol("whipline", "horrorchain", "chainline")
 	owner.AnimState:Show("ARM_carry")
 	owner.AnimState:Hide("ARM_normal")
+	set_fx_owner(inst, owner)
 	set_buff_owner(inst, owner)
 end
 
 local function onunequip(inst, owner)
 	owner.AnimState:Hide("ARM_carry")
 	owner.AnimState:Show("ARM_normal")
-	local skin_build = inst:GetSkinBuild()
-	if skin_build then
-		owner:PushEvent("unequipskinneditem", inst:GetSkinName())
-	end
+	set_fx_owner(inst, nil)
 	set_buff_owner(inst, nil)
 end
 
@@ -129,7 +142,7 @@ end
 local function on_broken(inst)
 	if inst.components.equippable then
 		disable_components(inst)
-		-- inst.AnimState:PlayAnimation("broken")
+		inst.AnimState:PlayAnimation("broken")
 		-- SetIsBroken(inst, true)
 		inst:AddTag("broken")
 		inst.components.inspectable.nameoverride = "BROKEN_FORGEDITEM"
@@ -139,11 +152,19 @@ end
 local function on_repaired(inst)
 	if inst.components.equippable == nil then
 		setup_components(inst)
-		inst.AnimState:PlayAnimation("idle")
+		inst.AnimState:PlayAnimation("idle", true)
 		-- SetIsBroken(inst, false)
 		inst:RemoveTag("broken")
 		inst.components.inspectable.nameoverride = nil
 	end
+end
+
+local function on_start_floating(inst)
+	inst.AnimState:Hide("ground")
+end
+
+local function on_stop_floating(inst)
+	inst.AnimState:Show("ground")
 end
 
 local function fn()
@@ -158,7 +179,7 @@ local function fn()
 
 	inst.AnimState:SetBank("horrorchain")
 	inst.AnimState:SetBuild("horrorchain")
-	inst.AnimState:PlayAnimation("idle")
+	inst.AnimState:PlayAnimation("idle", true)
 
 	-- inst:AddTag("chain_horror") -- ?
 	inst:AddTag("shadow_item")
@@ -178,6 +199,10 @@ local function fn()
 	if not TheWorld.ismastersim then
 		return inst
 	end
+
+	inst.AnimState:SetFrame(math.random(inst.AnimState:GetCurrentAnimationNumFrames()) - 1)
+	inst:ListenForEvent("floater_startfloating", on_start_floating)
+	inst:ListenForEvent("floater_stopfloating", on_stop_floating)
 
 	inst:AddComponent("finiteuses")
 	inst.components.finiteuses:SetMaxUses(TUNING.HORRORCHAIN_USES)
@@ -206,6 +231,33 @@ local function fn()
 	return inst
 end
 
-local function fx_fn() end
+local function fx_fn()
+	local inst = CreateEntity()
 
-return Prefab("horrorchain", fn, assets)
+	inst.entity:AddTransform()
+	inst.entity:AddAnimState()
+	inst.entity:AddFollower()
+	inst.entity:AddNetwork()
+
+	inst:AddTag("FX")
+
+	inst.AnimState:SetBank("horrorchain")
+	inst.AnimState:SetBuild("horrorchain")
+	inst.AnimState:PlayAnimation("swap_loop", true)
+
+	inst:AddComponent("highlightchild")
+
+	inst.entity:SetPristine()
+
+	if not TheWorld.ismastersim then
+		return inst
+	end
+
+	inst:AddComponent("colouradder")
+
+	inst.persists = false
+
+	return inst
+end
+
+return Prefab("horrorchain", fn, assets, prefabs), Prefab("horrorchain_fx", fx_fn, assets)
