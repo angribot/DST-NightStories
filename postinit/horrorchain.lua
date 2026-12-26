@@ -58,3 +58,29 @@ AddStategraphPostInit("wilson", function(sg)
 		end
 	end
 end)
+
+-- Vanilla stategraphs/SGwilson.lua:attack (768999): plays the whip animations, which stretch the lash and with it the links of the chain
+local function swing_chain(state, anim)
+	local onenter = state.onenter
+	state.onenter = function(inst, ...)
+		onenter(inst, ...)
+		if inst.sg.statemem.iswhip and inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS).prefab == "horrorchain" then
+			inst.AnimState:PlayAnimation("horrorchain_pre")
+			inst.AnimState:PushAnimation(anim, false)
+		end
+	end
+end
+
+AddStategraphPostInit("wilson", function(sg)
+	swing_chain(sg.states.attack, "horrorchain")
+	swing_chain(sg.states.dojostleaction, "horrorchain")
+end)
+
+AddStategraphPostInit("wilson_client", function(sg)
+	swing_chain(sg.states.attack, "horrorchain")
+	swing_chain(sg.states.dojostleaction, "horrorchain_lag")
+end)
+
+AddStategraphPostInit("wx78_possessedbody", function(sg)
+	swing_chain(sg.states.attack, "horrorchain")
+end)
