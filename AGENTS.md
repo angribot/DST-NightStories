@@ -53,6 +53,15 @@ For a refactor, compare old and new traces in order, including return values. Re
 
 Simulations still only approximate DST, so list the engine-dependent behavior left to check in-game.
 
+## Workshop description
+
+`.workshop/description.{zh,en}.bbcode` hold the text of the Workshop page. `.workshop/publish.sh` does not upload them; the user pastes them into Steam by hand.
+
+- Keep to what lasts: each character's core mechanic, signature items, links. Numbers, recipes, conditions, and version news belong in the game and the release notes.
+- Update both languages together when a character is added or removed, a core mechanic changes, or something they name is renamed or removed. Then tell the user to paste them.
+- `.workshop/banner.jpg` heads the README and the Workshop page. Redo it when the look of a character changes.
+- On a Y or X bump, check the texts and the banner against these triggers.
+
 ## Release notes
 
 Release notes live in the `changelog` variable of `modinfo.lua`; there is no CHANGELOG file.
