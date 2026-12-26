@@ -8768,7 +8768,7 @@ msgstr ""
 
 #. STRINGS.CHARACTER_ABOUTME.civi
 msgctxt "STRINGS.CHARACTER_ABOUTME.civi"
-msgid "Civi can control magic, turning lights into darks, or turning darks into lights."
+msgid "Civi wields magic, turning light into dark and dark into light."
 msgstr ""
 
 #. STRINGS.CHARACTER_ABOUTME.dummy
@@ -8778,7 +8778,7 @@ msgstr ""
 
 #. STRINGS.CHARACTER_ABOUTME.miotan
 msgctxt "STRINGS.CHARACTER_ABOUTME.miotan"
-msgid "Mio cames from another world, where nightmare is everywhere."
+msgid "Mio came from another world, where nightmares are everywhere."
 msgstr ""
 
 #. STRINGS.CHARACTER_BIOS.civi.1.desc
@@ -8843,17 +8843,17 @@ msgstr ""
 
 #. STRINGS.CHARACTER_DESCRIPTIONS.civi
 msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.civi"
-msgid "*Travel between light and dark.\n*Can control nightmare."
+msgid "*Shapes his powers with Dark and Light Crystals.\n*Grows frailer with every resonance.\n*Transmutes materials between light and dark."
 msgstr ""
 
 #. STRINGS.CHARACTER_DESCRIPTIONS.dummy
 msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.dummy"
-msgid "*Unfriendly to people.\n*Friend of nightmare.\n*Forgive."
+msgid "*Her health and sanity are one.\n*The saner she is, the more she unsettles others.\n*Forgive."
 msgstr ""
 
 #. STRINGS.CHARACTER_DESCRIPTIONS.miotan
 msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.miotan"
-msgid "*World treats her differently.\n*Friend of nightmare."
+msgid "*The world is unkind to her.\n*Devours nightmares to gain speed.\n*Longs for a Nightmare Heart."
 msgstr ""
 
 #. STRINGS.CHARACTER_NAMES.civi
@@ -8873,7 +8873,7 @@ msgstr ""
 
 #. STRINGS.CHARACTER_QUOTES.civi
 msgctxt "STRINGS.CHARACTER_QUOTES.civi"
-msgid "\"Get close to Nightmare!\""
+msgid "\"Closer to light, closer to duck!\""
 msgstr ""
 
 #. STRINGS.CHARACTER_QUOTES.dummy
@@ -9333,7 +9333,7 @@ msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.civi_none
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.civi_none"
-msgid "Civi can control magic, turning lights into darks, or turning darks into lights."
+msgid "Civi wields magic, turning light into dark and dark into light."
 msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.dragonflychest_gingerbread
@@ -9353,7 +9353,7 @@ msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.dummy_none
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.dummy_none"
-msgid "Another girl comes from nightmare's world."
+msgid "Another girl from the world of nightmares."
 msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.eyebrellahat_peggy
@@ -9403,7 +9403,7 @@ msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.miotan_none
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.miotan_none"
-msgid "Mio cames from another world, where nightmare is everywhere."
+msgid "Mio came from another world, where nightmares are everywhere."
 msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.moonglassaxe_northern

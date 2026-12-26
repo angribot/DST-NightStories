@@ -8776,10 +8776,8 @@ msgstr "好多水……湿哒哒的！"
 
 #. STRINGS.CHARACTER_ABOUTME.civi
 msgctxt "STRINGS.CHARACTER_ABOUTME.civi"
-msgid ""
-"Civi can control magic, turning lights into darks, or turning darks into "
-"lights."
-msgstr "控制光与暗的魔法使, 拥有超强的适应能力和战斗能力。"
+msgid "Civi wields magic, turning light into dark and dark into light."
+msgstr "控制光与暗的魔法使，以水晶重塑自己。"
 
 #. STRINGS.CHARACTER_ABOUTME.dummy
 msgctxt "STRINGS.CHARACTER_ABOUTME.dummy"
@@ -8788,7 +8786,7 @@ msgstr "达米是澪的妹妹，同样来自异世界。"
 
 #. STRINGS.CHARACTER_ABOUTME.miotan
 msgctxt "STRINGS.CHARACTER_ABOUTME.miotan"
-msgid "Mio cames from another world, where nightmare is everywhere."
+msgid "Mio came from another world, where nightmares are everywhere."
 msgstr "澪来自一个充满梦魇的异世界。"
 
 #. STRINGS.CHARACTER_BIOS.civi.1.desc
@@ -8854,31 +8852,35 @@ msgstr "最喜欢的食物"
 #. STRINGS.CHARACTER_DESCRIPTIONS.civi
 msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.civi"
 msgid ""
-"*Travel between light and dark.\n"
-"*Can control nightmare."
+"*Shapes his powers with Dark and Light Crystals.\n"
+"*Grows frailer with every resonance.\n"
+"*Transmutes materials between light and dark."
 msgstr ""
-"*在光暗之中穿梭\n"
-"*可以控制梦魇"
+"*用黑白水晶调配自己的能力\n"
+"*共鸣越多，身体越脆弱\n"
+"*让材料在光暗之间转化"
 
 #. STRINGS.CHARACTER_DESCRIPTIONS.dummy
 msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.dummy"
 msgid ""
-"*Unfriendly to people.\n"
-"*Friend of nightmare.\n"
+"*Her health and sanity are one.\n"
+"*The saner she is, the more she unsettles others.\n"
 "*Forgive."
 msgstr ""
-"*对人类不友好\n"
-"*梦魇的伙伴\n"
+"*生命与理智合为一体\n"
+"*越清醒，越令人不安\n"
 "*原谅"
 
 #. STRINGS.CHARACTER_DESCRIPTIONS.miotan
 msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.miotan"
 msgid ""
-"*World treats her differently.\n"
-"*Friend of nightmare."
+"*The world is unkind to her.\n"
+"*Devours nightmares to gain speed.\n"
+"*Longs for a Nightmare Heart."
 msgstr ""
 "*世界对她不友好\n"
-"*梦魇的伙伴"
+"*吞噬梦魇，化为速度\n"
+"*渴望一颗梦魇之心"
 
 #. STRINGS.CHARACTER_NAMES.civi
 msgctxt "STRINGS.CHARACTER_NAMES.civi"
@@ -8897,8 +8899,8 @@ msgstr "澪"
 
 #. STRINGS.CHARACTER_QUOTES.civi
 msgctxt "STRINGS.CHARACTER_QUOTES.civi"
-msgid "\"Get close to Nightmare!\""
-msgstr "“更接近光明!”"
+msgid "\"Closer to light, closer to duck!\""
+msgstr "“愈近光明，愈近黑暗。”"
 
 #. STRINGS.CHARACTER_QUOTES.dummy
 msgctxt "STRINGS.CHARACTER_QUOTES.dummy"
@@ -9357,10 +9359,8 @@ msgstr "莫西鸭！"
 
 #. STRINGS.SKIN_DESCRIPTIONS.civi_none
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.civi_none"
-msgid ""
-"Civi can control magic, turning lights into darks, or turning darks into "
-"lights."
-msgstr "控制光与暗的魔法使, 拥有超强的适应能力和战斗能力。"
+msgid "Civi wields magic, turning light into dark and dark into light."
+msgstr "控制光与暗的魔法使，以水晶重塑自己。"
 
 #. STRINGS.SKIN_DESCRIPTIONS.dragonflychest_gingerbread
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.dragonflychest_gingerbread"
@@ -9379,7 +9379,7 @@ msgstr "透明！"
 
 #. STRINGS.SKIN_DESCRIPTIONS.dummy_none
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.dummy_none"
-msgid "Another girl comes from nightmare's world."
+msgid "Another girl from the world of nightmares."
 msgstr "另一个来自梦魇异世界的女孩。"
 
 #. STRINGS.SKIN_DESCRIPTIONS.eyebrellahat_peggy
@@ -9429,7 +9429,7 @@ msgstr "澪的初版角色形象!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.miotan_none
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.miotan_none"
-msgid "Mio cames from another world, where nightmare is everywhere."
+msgid "Mio came from another world, where nightmares are everywhere."
 msgstr "澪来自一个充满梦魇的异世界。"
 
 #. STRINGS.SKIN_DESCRIPTIONS.moonglassaxe_northern

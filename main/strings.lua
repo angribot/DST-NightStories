@@ -176,10 +176,10 @@ local strings = {
 	},
 	SKIN_DESCRIPTIONS = {
 		-- characters
-		civi_none = "Civi can control magic, turning lights into darks, or turning darks into lights.",
-		miotan_none = "Mio cames from another world, where nightmare is everywhere.",
+		civi_none = "Civi wields magic, turning light into dark and dark into light.",
+		miotan_none = "Mio came from another world, where nightmares are everywhere.",
 		miotan_classic = "Mio's V1 skin!",
-		dummy_none = "Another girl comes from nightmare's world.",
+		dummy_none = "Another girl from the world of nightmares.",
 
 		wx78_potato = "A reworked machine becomes a potato!",
 
@@ -320,17 +320,17 @@ local strings = {
 		dummy = "The Nightmare Breaker",
 	},
 	CHARACTER_ABOUTME = {
-		civi = "Civi can control magic, turning lights into darks, or turning darks into lights.",
-		miotan = "Mio cames from another world, where nightmare is everywhere.",
+		civi = "Civi wields magic, turning light into dark and dark into light.",
+		miotan = "Mio came from another world, where nightmares are everywhere.",
 		dummy = "Dummy also comes from the nightmare world. She is Mio's sister.",
 	},
 	CHARACTER_DESCRIPTIONS = {
-		civi = "*Travel between light and dark.\n*Can control nightmare.",
-		miotan = "*World treats her differently.\n*Friend of nightmare.",
-		dummy = "*Unfriendly to people.\n*Friend of nightmare.\n*Forgive.",
+		civi = "*Shapes his powers with Dark and Light Crystals.\n*Grows frailer with every resonance.\n*Transmutes materials between light and dark.",
+		miotan = "*The world is unkind to her.\n*Devours nightmares to gain speed.\n*Longs for a Nightmare Heart.",
+		dummy = "*Her health and sanity are one.\n*The saner she is, the more she unsettles others.\n*Forgive.",
 	},
 	CHARACTER_QUOTES = {
-		civi = '"Get close to Nightmare!"',
+		civi = '"Closer to light, closer to duck!"',
 		miotan = '"If I could eat nightmare..."',
 		dummy = '"No one plays with me..."',
 	},
