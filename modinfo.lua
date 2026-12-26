@@ -6,12 +6,21 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "1.100.0"
+version = "1.100.1"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- 重做月影的外观
+- 新增月影皮肤“夜鹭”
+- 月影改用核化液制作
+- 重做黑洞法杖的外观
+- 黑洞法杖改在暗影术基座制作
+- 黑洞法杖的使用次数提高到 10 次
+- 黑洞法杖可以用虚空修补套件修复
+
+最近更新：
 - 全面提升角色、物品、建筑和特效的清晰度
 - 重绘角色立绘、头像和名字
 - 优化澪和达米的连衣裙
@@ -20,6 +29,15 @@ changelog = zheng(
 - 修复拾荒尖盔的鼠标选取范围
 ]],
 	[[
+- Redesign Lunar Shadow
+- Add the Night Heron skin for Lunar Shadow
+- Lunar Shadow is crafted with Nucleation Fluid
+- Redesign the Blackhole Staff
+- The Blackhole Staff is crafted at the Shadowcraft Plinth
+- The Blackhole Staff has 10 uses
+- The Blackhole Staff can be repaired with a Void Repair Kit
+
+Recent Changes:
 - Sharpen characters, items, structures, and visual effects
 - Redraw character portraits, avatars, and names
 - Refine Mio's and Dummy's dresses
