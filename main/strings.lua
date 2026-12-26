@@ -174,6 +174,7 @@ local strings = {
 		orangestaff_mossling = "Mossia Staff",
 		-- lunar items
 		lunarplanthat_trans = "Phantomshade Helm",
+		lunarshadow_yoru = "Night Heron",
 	},
 	SKIN_DESCRIPTIONS = {
 		-- characters
@@ -217,6 +218,7 @@ local strings = {
 		orangestaff_mossling = "Mossia!",
 		-- lunar items
 		lunarplanthat_trans = "Transparent!",
+		lunarshadow_yoru = "It keeps one eye shut under the moon, and opens it in the dark.",
 	},
 	SKIN_TAG_CATEGORIES = {
 		COLLECTION = {

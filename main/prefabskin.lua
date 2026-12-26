@@ -178,6 +178,20 @@ function lunarplanthat_clear_fn(inst)
 	return unpack(ret)
 end
 
+lunarshadow_init_fn = function(inst)
+	if not TheWorld.ismastersim then
+		return
+	end
+	inst:SetSkinBuild(inst:GetSkinBuild())
+end
+
+lunarshadow_clear_fn = function(inst)
+	if not TheWorld.ismastersim then
+		return
+	end
+	inst:SetSkinBuild()
+end
+
 -- Dragonfly Chest Gingerbread --
 local function gingerbread_upgrade_visuals(inst)
 	inst.AnimState:SetBank("chest_upgraded")
@@ -267,4 +281,5 @@ GlassicAPI.SkinHandler.AddModSkins({
 	orangestaff = { "orangestaff_glass", "orangestaff_mossling" },
 	-- Lunar items
 	lunarplanthat = { "lunarplanthat_trans" },
+	lunarshadow = { "lunarshadow_yoru" },
 })

@@ -201,7 +201,7 @@ AddCharacterRecipe("skilltree_respec_tool", { Ingredient("moonglass", 1), Ingred
 SortBefore("skilltree_respec_tool", "transmute_log")
 
 -- 月影 --
-AddRecipe2("lunarshadow", { Ingredient("lunar_seed", 5), Ingredient("sword_lunarplant", 1), Ingredient("voidcloth_scythe", 1) }, TECH.WAGPUNK_WORKSTATION_TWO, {
+AddRecipe2("lunarshadow", { Ingredient("coolant", 3), Ingredient("sword_lunarplant", 1), Ingredient("voidcloth_scythe", 1) }, TECH.WAGPUNK_WORKSTATION_TWO, {
 	nounlock = true,
 	no_deconstruction = function(inst)
 		return inst.buffed ~= nil and inst.buffed:value()

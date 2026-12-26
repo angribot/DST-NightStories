@@ -2,7 +2,6 @@ local Utils = require("nightstories/utils")
 
 local assets = {
 	Asset("ANIM", "anim/lunarshadow.zip"),
-	Asset("ANIM", "anim/lunarshadow_shadow.zip"),
 	Asset("ANIM", "anim/inventory_fx_lunar.zip"),
 }
 
@@ -163,6 +162,27 @@ local function refresh_bonus(inst)
 	end
 end
 
+local function update_state_art(inst)
+	local lunar = inst.state:value()
+	for _, ent in ipairs({ inst, inst.blade1, inst.blade2 }) do
+		ent.AnimState:Show(lunar and "LUNAR" or "SHADOW")
+		ent.AnimState:Hide(lunar and "SHADOW" or "LUNAR")
+	end
+	inst.components.inventoryitem:ChangeImageName((inst._skin_build or "lunarshadow") .. (lunar and "" or "_shadow"))
+end
+
+local function set_skin_build(inst, skin_build)
+	inst._skin_build = skin_build
+	for _, ent in ipairs({ inst, inst.blade1, inst.blade2 }) do
+		if skin_build then
+			ent.AnimState:SetSkin(skin_build, "lunarshadow")
+		else
+			ent.AnimState:SetBuild("lunarshadow")
+		end
+	end
+	update_state_art(inst)
+end
+
 local function set_lunar(inst)
 	if not inst.state:value() then
 		inst.state:set(true)
@@ -174,12 +194,7 @@ local function set_lunar(inst)
 		inst:RemoveComponent("shadowlevel")
 		inst:RemoveTag("shadow_item")
 		refresh_bonus(inst)
-		-- anim and icon --
-		local STATE_BUILD = "lunarshadow"
-		inst.AnimState:SetBuild(STATE_BUILD)
-		inst.blade1.AnimState:SetBuild(STATE_BUILD)
-		inst.blade2.AnimState:SetBuild(STATE_BUILD)
-		inst.components.inventoryitem:ChangeImageName(STATE_BUILD)
+		update_state_art(inst)
 	end
 end
 
@@ -195,12 +210,7 @@ local function set_shadow(inst)
 		inst.components.shadowlevel:SetDefaultLevel(TUNING.LUNARSHADOW.SHADOW_LEVEL)
 		inst:AddTag("shadow_item")
 		refresh_bonus(inst)
-		-- anim and icon --
-		local STATE_BUILD = "lunarshadow_shadow"
-		inst.AnimState:SetBuild(STATE_BUILD)
-		inst.blade1.AnimState:SetBuild(STATE_BUILD)
-		inst.blade2.AnimState:SetBuild(STATE_BUILD)
-		inst.components.inventoryitem:ChangeImageName(STATE_BUILD)
+		update_state_art(inst)
 	end
 end
 
@@ -337,13 +347,12 @@ end
 
 local SWAP_DATA_BROKEN = { bank = "lunarshadow", anim = "broken" }
 local SWAP_DATA = { bank = "lunarshadow", sym_build = "lunarshadow", sym_name = "swap_lunarshadow" }
-local SWAP_DATA_SHADOW = { bank = "lunarshadow", sym_build = "lunarshadow_shadow", sym_name = "swap_lunarshadow" }
 
 local function set_isbroken(inst, isbroken)
 	if isbroken then
 		inst.components.floater:SetBankSwapOnFloat(false, nil, SWAP_DATA_BROKEN)
 	else
-		inst.components.floater:SetBankSwapOnFloat(true, -17.5, inst.state:value() and SWAP_DATA or SWAP_DATA_SHADOW)
+		inst.components.floater:SetBankSwapOnFloat(true, -17.5, SWAP_DATA)
 	end
 	inst.isbroken:set(isbroken)
 	on_isbroken_dirty(inst)
@@ -533,6 +542,7 @@ local function fn()
 	MakeHauntableLaunch(inst)
 
 	inst.SetLunarState = set_lunarstate
+	inst.SetSkinBuild = set_skin_build
 
 	inst.OnSave = onsave
 	inst.OnLoad = onload

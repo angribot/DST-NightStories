@@ -9442,6 +9442,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.lunarplanthat_trans"
 msgid "Transparent!"
 msgstr "透明！"
 
+#. STRINGS.SKIN_DESCRIPTIONS.lunarshadow_yoru
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.lunarshadow_yoru"
+msgid "It keeps one eye shut under the moon, and opens it in the dark."
+msgstr "月光下它闭着眼，黑暗里它睁开眼。"
+
 #. STRINGS.SKIN_DESCRIPTIONS.miotan_classic
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.miotan_classic"
 msgid "Mio's V1 skin!"
@@ -9586,6 +9591,11 @@ msgstr "露营灯"
 msgctxt "STRINGS.SKIN_NAMES.lunarplanthat_trans"
 msgid "Phantomshade Helm"
 msgstr "幻影亮茄头盔"
+
+#. STRINGS.SKIN_NAMES.lunarshadow_yoru
+msgctxt "STRINGS.SKIN_NAMES.lunarshadow_yoru"
+msgid "Night Heron"
+msgstr "夜鹭"
 
 #. STRINGS.SKIN_NAMES.miotan_classic
 msgctxt "STRINGS.SKIN_NAMES.miotan_classic"
