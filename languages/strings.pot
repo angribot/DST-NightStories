@@ -3023,7 +3023,7 @@ msgstr ""
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HORRORCHAIN
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HORRORCHAIN"
-msgid "We never now how it spreads horror."
+msgid "We still don't know how it spreads horror."
 msgstr ""
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LIGHTCRYSTAL

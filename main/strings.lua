@@ -277,7 +277,7 @@ local strings = {
 				CHESSPIECE_HEADUCK = "󰂷",
 				BOOK_WETNESS = "We would be able to see a wet world.",
 
-				HORRORCHAIN = "We never now how it spreads horror.",
+				HORRORCHAIN = "We still don't know how it spreads horror.",
 
 				COOKPACKAGEWRAP = "Wrapping things up and cook them together.",
 				COOKGIFTWRAP = "That's a cooker's wrap!",

@@ -1960,7 +1960,7 @@ return {
 		-- HONEYHAM = "Sweet and savory.",
 		-- HONEYNUGGETS = "Tastes like chicken, but I don't think it is.",
 		-- HORN = "It sounds like a beefalo field in there.",
-		-- HORRORCHAIN = "We never now how it spreads horror.",
+		-- HORRORCHAIN = "We still don't know how it spreads horror.",
 		-- HORRORFUEL = "It sends a terrible shiver down my spine.",
 		-- HOTCHILI = "Five alarm!",
 		HOTSPRING = {
