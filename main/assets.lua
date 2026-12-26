@@ -47,5 +47,4 @@ GlassicAPI.InitCharacterAssets("civi", "DUCK", Assets)
 GlassicAPI.InitMinimapAtlas("ns_minimap", Assets)
 
 GlassicAPI.RegisterItemAtlas("ns_inventoryimages", Assets)
-GlassicAPI.RegisterItemAtlas("hud/nightmaretab", Assets)
 GlassicAPI.RegisterItemAtlas("hud/dummy_status_health", Assets)
