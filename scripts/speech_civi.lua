@@ -2755,7 +2755,6 @@ return {
 		},
 		-- PORTABLETENT = "I feel like I haven't had a proper night's sleep in ages!",
 		-- PORTABLETENT_ITEM = "This requires some a-tent-tion.",
-		-- PORTABLE_WARDROBE_ITEM = "Dress up anywhere.",
 		-- PORTABLE_WARDROBE_WRAP = "Dress up anytime.",
 		-- POTATO = "The apples of the earth.",
 		-- POTATOSACK = "It's either filled with potato-shaped rocks or rock-shaped potatoes.",

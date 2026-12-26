@@ -3197,7 +3197,6 @@ return {
 		},
 		PORTABLETENT = "I don't sleep. Don't need one.",
 		PORTABLETENT_ITEM = "Sis built a tent once. It burned.",
-		PORTABLE_WARDROBE_ITEM = "A wardrobe I carry. For whom?",
 		PORTABLE_WARDROBE_WRAP = "A dress. I don't change for anyone.",
 		-- POTATO = "It has eyes, yet it never cries.",
 		-- POTATOSACK = "Large enough to hold a corpse... or a few dozen potatoes.",

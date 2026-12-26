@@ -3257,7 +3257,6 @@ return {
 		},
 		PORTABLETENT = "My own tent! I'm still staying up all night.",
 		-- PORTABLETENT_ITEM = "Round and round, tent goes up and then comes down!",
-		PORTABLE_WARDROBE_ITEM = "A wardrobe I can carry? Dress-up time, anywhere!",
 		PORTABLE_WARDROBE_WRAP = "A magic dress! Who should I be today?",
 		POTATO = "Everyone likes these, cooked any way.",
 		POTATOSACK = "A whole sack of potatoes? Too heavy to carry!",

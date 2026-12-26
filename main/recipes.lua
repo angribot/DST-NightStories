@@ -243,11 +243,8 @@ AddRecipe2(
 )
 SortAfter("spice_moonglass", "spice_cactus")
 
--- 便携衣柜 & 魔法礼装 --
 AddRecipe2("portable_wardrobe_wrap", { Ingredient("giftwrap", 1), Ingredient("nightmarefuel", 1) }, TECH.MAGIC_THREE, { no_deconstruction = true }, { "MAGIC", "DECOR" })
 SortAfter("portable_wardrobe_wrap", "wardrobe", "DECOR")
-AddRecipe2("portable_wardrobe_item", { Ingredient("portable_wardrobe_wrap", 3), Ingredient("boards", 4) }, TECH.MAGIC_THREE, { no_deconstruction = true }, { "MAGIC", "DECOR" })
-SortAfter("portable_wardrobe_item", "portable_wardrobe_wrap")
 
 AddRecipe2(
 	"saltlick_dreadstone",

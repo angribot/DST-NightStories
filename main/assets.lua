@@ -35,7 +35,7 @@ PrefabFiles = {
 	"ns_skins",
 	"ns_spices",
 	"ns_queen_torch_projectile",
-	"portable_wardrobe",
+	"portable_wardrobe_wrap",
 	"saltlick_dreadstone",
 	"skilltree_respec_tool",
 }

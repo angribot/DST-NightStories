@@ -338,7 +338,6 @@ NS_ACTIONS.SPICE.fn = function(act)
 	return true
 end
 
--- [[ portable_wardrobe ]] --
 local changein_fn = ACTIONS.CHANGEIN.fn
 ACTIONS.CHANGEIN.fn = function(act, ...)
 	if not act.target and act.invobject then
@@ -556,7 +555,6 @@ scheduler:ExecuteInTime(0, function()
 	end
 end)
 
--- For portable_wardrobe
 AddComponentAction("INVENTORY", "wardrobe", function(inst, doer, actions, right)
 	if inst:HasTag("wardrobe") and not inst:HasTag("fire") and (right or not inst:HasTag("dressable")) then
 		table.insert(actions, ACTIONS.CHANGEIN)
