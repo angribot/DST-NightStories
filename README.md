@@ -1,6 +1,6 @@
 # Night Stories
 
-![Mio, Civi, and Dummy between moonlight and shadow](.workshop/banner.jpg)
+![Mio, Civi, and Dummy between moonlight and shadow](.workshop/arts/banner.jpg)
 
 A Don't Starve Together mod with three characters of light, dark, and nightmare: Civi, Mio, and Dummy. It also adds gear, cooking tools, and skins made to fit the vanilla style.
 
