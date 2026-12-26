@@ -11,6 +11,55 @@ local prefabs = {
 local UpvalueUtil = GlassicAPI.UpvalueUtil
 local HARVEST_CANT_TAGS = { "INLIMBO" }
 
+local function ToggleDownfall(inst, reader)
+	local world = TheWorld
+	local components = world.net.components
+	local weather = world:HasTag("cave") and components.caveweather or components.weather
+	local state = weather:OnSave()
+	if state.precipmode ~= "dynamic" or state.preciptype == "lunarhail" then
+		return true
+	end
+
+	if world.pendingdownfalls then
+		world.pendingdownfalls = world.pendingdownfalls + 1
+		return true
+	end
+
+	local start = state.preciptype == "none"
+
+	local function OnWeatherTick()
+		local current = weather:OnSave()
+		if current.precipmode == "dynamic" and current.preciptype ~= "lunarhail" and (current.preciptype ~= "none") == start then
+			-- Vanilla components/weather.lua:RandomizeMoistureFloor (768999): the minimum seasonal floor is 25% of the ceiling times the season multiplier.
+			local target = 0.25 * current.moistureceil * current.moisturefloormultiplier
+			local floor = UpvalueUtil.GetUpvalue(weather.OnSave, "_moisturefloor")
+			if start then
+				floor:set(target)
+			elseif current.moisture > target then
+				-- Vanilla components/weather.lua:OnDeltaMoisture (768999): moisture cannot drop below the floor.
+				floor:set(target)
+				world:PushEvent("ms_deltamoisture", -current.moisture)
+			end
+
+			if world.pendingdownfalls > 1 then
+				world.pendingdownfalls = world.pendingdownfalls - 1
+				start = not start
+				world:PushEvent("ms_forceprecipitation", start)
+				return
+			end
+		end
+
+		world:RemoveEventCallback("weathertick", OnWeatherTick)
+		world.pendingdownfalls = nil
+	end
+
+	-- Vanilla components/weather.lua:OnUpdate (768999): the new precipitation thresholds are set before weathertick.
+	world.pendingdownfalls = 1
+	world:ListenForEvent("weathertick", OnWeatherTick)
+	world:PushEvent("ms_forceprecipitation", start)
+	return true
+end
+
 local book_defs = {
 	{
 		name = "book_toggledownfall",
@@ -19,26 +68,7 @@ local book_defs = {
 		peruse_sanity = -TUNING.SANITY_HUGE,
 		fx = "fx_book_rain",
 		fxmount = "fx_book_rain_mount",
-		fn = function(inst, reader)
-			local weather_cmp = TheWorld:HasTag("cave") and TheWorld.net.components.caveweather or TheWorld.net.components.weather
-			if TheWorld.state.precipitation ~= "none" or TheWorld.state.islandisraining then
-				-- TheWorld:PushEvent("ms_forceprecipitation_island", false)
-				TheWorld:PushEvent("ms_forceprecipitation", false)
-				local _moistureceil = UpvalueUtil.GetUpvalue(weather_cmp.OnUpdate, "_moistureceil") or UpvalueUtil.GetUpvalue(weather_cmp.OnUpdate, "_moistureceil_island")
-				local old_val = _moistureceil:value()
-				weather_cmp:OnUpdate(0)
-				_moistureceil:set(old_val)
-			else
-				-- TheWorld:PushEvent("ms_forceprecipitation_island", true)
-				TheWorld:PushEvent("ms_forceprecipitation", true)
-				weather_cmp:OnUpdate(0)
-				local _moisture = UpvalueUtil.GetUpvalue(weather_cmp.OnUpdate, "_moisture") or UpvalueUtil.GetUpvalue(weather_cmp.OnUpdate, "_moisture_island")
-				local _moisturefloormultiplier = UpvalueUtil.GetUpvalue(weather_cmp.OnSave, "_moisturefloormultiplier")
-				local _moisturefloor = UpvalueUtil.GetUpvalue(weather_cmp.OnUpdate, "_moisturefloor") or UpvalueUtil.GetUpvalue(weather_cmp.OnUpdate, "_moisturefloor_island")
-				_moisturefloor:set(0.25 * _moisture:value() * _moisturefloormultiplier)
-			end
-			return true
-		end,
+		fn = ToggleDownfall,
 		perusefn = function(inst, reader)
 			if reader.peruse_toggledownfall then
 				reader.peruse_toggledownfall(reader)
