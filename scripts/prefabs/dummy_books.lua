@@ -87,7 +87,7 @@ local book_defs = {
 		deps = { "saltrock" },
 		fn = function(inst, reader)
 			local success
-			local pos = Vector3(inst.Transform:GetWorldPosition())
+			local pos = Vector3(reader.Transform:GetWorldPosition())
 			local ents = TheSim:FindEntities(pos.x, pos.y, pos.z, 30, nil, HARVEST_CANT_TAGS)
 			local NO_PICK_DEFS = {
 				"flower",

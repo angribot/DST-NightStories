@@ -27,7 +27,7 @@ local book_defs = {
 				should_dry = false
 				TheWorld:PushEvent("ms_deltawetness", MAX_WETNESS)
 			end
-			local x, _, z = inst.Transform:GetWorldPosition()
+			local x, _, z = reader.Transform:GetWorldPosition()
 			for _, ent in ipairs(TheSim:FindEntities(x, 0, z, BOOK_WETNESS_RANGE)) do
 				if ent.components.moisture then
 					if should_dry then
