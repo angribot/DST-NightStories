@@ -53,7 +53,7 @@ local function ToggleDownfall(inst, reader)
 		world.pendingdownfalls = nil
 	end
 
-	-- Vanilla components/weather.lua:OnUpdate (768999): the new precipitation thresholds are set before weathertick.
+	-- Vanilla components/weather.lua:self:OnUpdate (768999): the new precipitation thresholds are set before weathertick.
 	world.pendingdownfalls = 1
 	world:ListenForEvent("weathertick", OnWeatherTick)
 	world:PushEvent("ms_forceprecipitation", start)

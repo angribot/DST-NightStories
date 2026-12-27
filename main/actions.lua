@@ -63,7 +63,7 @@ end
 local blink_map_stroverridefn = ACTIONS.BLINK_MAP.stroverridefn
 ACTIONS.BLINK_MAP.stroverridefn = function(act)
 	if is_shadowpoof(act) then
-		-- Too Strong Fixed main/modules/blink_map.lua:ACTIONS.BLINK_MAP.stroverridefn (cd79101): shows one use for a corrupted King's Staff
+		-- Too Strong Fixed main/modules/blink_map.lua:ACTIONS.BLINK_MAP.stroverridefn (f7e8269): shows one use for a corrupted King's Staff
 		local uses = act.invobject:HasTag("corrupted") and 1 or act.distancecount
 		return GLOBAL.subfmt(STRINGS.ACTIONS.BLINK_MAP.FUEL, { uses = uses })
 	end

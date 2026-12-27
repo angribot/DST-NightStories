@@ -11,7 +11,7 @@ stafffns.orange = function(inst, ...)
 		-- Vanilla prefabs/staff_common.lua:onblink (762172): uses caster only for the sanity cost
 		if caster ~= nil then
 			-- Vanilla actions.lua:ACTIONS_MAP_REMAP[ACTIONS.BLINK.code] (768513): caps distancecount at 20, exactly the uses from zero to full corruption
-			-- Too Strong Fixed main/modules/blink_map.lua:BlinkKingCaneOnMap (cd79101): repeats onblinkfn for each uncorrupted use but calls Blink once
+			-- Too Strong Fixed main/modules/blink_map.lua:BlinkKingCaneOnMap (f7e8269): repeats onblinkfn for each uncorrupted use but calls Blink once
 			if staff.prefab == "king_cane" then
 				if staff:AbsorbCorruption(caster) then
 					caster = nil

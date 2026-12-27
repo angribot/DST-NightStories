@@ -228,7 +228,7 @@ local function try_recharge_king_cane(staff, inst)
 end
 
 local function on_king_cane_discharged(inst, staff)
-	-- Too Strong Fixed main/modules/blink_map.lua:BlinkKingCaneOnMap (cd79101): scales the cooldown after discharge.
+	-- Too Strong Fixed main/modules/blink_map.lua:BlinkKingCaneOnMap (f7e8269): scales the cooldown after discharge.
 	-- Vanilla scheduler.lua:Scheduler:OnTick (765779): tasks due on the same tick run in pairs order, so a second task could precede passive drain.
 	if inst._maintenance_task:NextTime() ~= GetTimeForTick(GetTick() + 1) then
 		staff:DoTaskInTime(0, try_recharge_king_cane, inst)
