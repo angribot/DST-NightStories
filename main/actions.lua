@@ -619,9 +619,9 @@ do
 		return IsReady(doer) and doer:GetNightmare() >= GetCheapestCost()
 	end
 
-	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (768999): never checks whether the target is dead
+	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (768999): never checks whether the target is dead or in limbo
 	local function CanTarget(target)
-		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO")
+		return target:HasTag("nightmarecorruptable") and not target:HasTag("nomagic")
 	end
 
 	local organ_names = { "rocky", "bat", "worm" }
@@ -780,7 +780,7 @@ do
 		end
 		-- Vanilla prefabs/batbosscave.lua:OnSpawnChild (765779): spawning the boss removes nightmarecorruptable from the cave.
 		if target.prefab == "batbosscave" then
-			return not target:HasAnyTag("nomagic", "INLIMBO")
+			return not target:HasTag("nomagic")
 		end
 		return CanTarget(target) and GLOBAL.IsStalkerCorruptable(target, inst) and target:RedirectStalkerCorruption() == boss
 	end
@@ -918,13 +918,13 @@ do
 		end
 		local target = act.target or act.invobject
 		local corruption = FindCorruption(target, inst)
-		if not corruption or not CanAfford(inst, corruption) then
+		if not corruption or not CanAfford(inst, corruption) or (corruption.occupy and not corruption.occupy(target, inst, mem)) then
 			inst:PushEvent("actionfailed", { action = act })
 			inst.sg:GoToState("idle")
 			return
 		end
 		mem.corruption = corruption
-		if corruption.occupy and corruption.occupy(target, inst, mem) then
+		if corruption.occupy then
 			mem.release = function()
 				Release(mem)
 			end
