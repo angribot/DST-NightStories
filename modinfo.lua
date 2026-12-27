@@ -6,12 +6,15 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.0.0"
+version = "2.0.1"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- 修复收获的季节和 THE 潮涌作用位置错误的问题
+
+最近更新：
 - Civi 的等级改为可自由配置的水晶共鸣
 - 澪吞噬附身暗影心房可获得梦魇之心
 - 澪拥有梦魇之心后可以腐化部分 Boss 和暗影造物，并转化枯萎器官
@@ -27,6 +30,9 @@ changelog = zheng(
 - 移除便携式衣柜
 ]],
 	[[
+- Fix the area affected by Season of Harvest and The Wetness
+
+Recent Changes:
 - Civi's levels become configurable Crystal Resonance sockets
 - Mio gains the Nightmare Heart by devouring a Possessed Shadow Atrium
 - Mio with the Nightmare Heart can corrupt some bosses and shadow creations, and transmute Blighted organs
