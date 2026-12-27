@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
-GLOBAL.setfenv(1, GLOBAL)
 local UpvalueUtil = GlassicAPI.UpvalueUtil
 
 local function OnEntityReplicated(inst)
@@ -10,24 +7,24 @@ local function OnEntityReplicated(inst)
 end
 
 local function AcceptStacks(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		inst.OnEntityReplicated = OnEntityReplicated
 		return
 	end
 
 	local container = inst.components.container
-	removesetter(container, "acceptsstacks")
+	GLOBAL.removesetter(container, "acceptsstacks")
 	inst.components.container.acceptsstacks = true
 	if inst.replica.container then
 		inst.replica.container.acceptsstacks = true
 	end
-	makereadonly(container, "acceptsstacks")
+	GLOBAL.makereadonly(container, "acceptsstacks")
 end
 
 AddPrefabPostInit("meatrack", AcceptStacks)
 
 local function SpawnSalt(count)
-	local salt = SpawnPrefab("saltrock")
+	local salt = GLOBAL.SpawnPrefab("saltrock")
 	salt.components.stackable:SetStackSize(count)
 	return salt
 end
@@ -85,11 +82,11 @@ local HERMIT_UPVALUES = {
 
 AddPrefabPostInit("meatrack_hermit_multi", function(inst)
 	AcceptStacks(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
-	local fn = Prefabs.meatrack_hermit_multi.fn
+	local fn = GLOBAL.Prefabs.meatrack_hermit_multi.fn
 	for path, replacement in pairs(HERMIT_UPVALUES) do
 		if devassert(UpvalueUtil.GetUpvalue(fn, path), "Could not find " .. path) then
 			UpvalueUtil.SetUpvalue(fn, path, replacement)

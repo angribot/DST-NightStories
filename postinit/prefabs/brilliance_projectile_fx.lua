@@ -1,7 +1,4 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
 local UpvalueUtil = GlassicAPI.UpvalueUtil
-GLOBAL.setfenv(1, GLOBAL)
 
 local patched = false
 
@@ -18,7 +15,7 @@ local function WrapTryBounce(trybounce)
 		end
 		-- Vanilla prefabs/brilliance_projectile_fx.lua:TryBounce (768736): picks the next target only from those the attacker's combat:CanTarget accepts
 		local combat = attacker.components.combat
-		local instance_can_target = rawget(combat, "CanTarget")
+		local instance_can_target = GLOBAL.rawget(combat, "CanTarget")
 		local can_target = combat.CanTarget
 		combat.CanTarget = function(self, v)
 			return can_target(self, v) and not IsShadowSubmissiveTo(v, attacker)
@@ -29,7 +26,7 @@ local function WrapTryBounce(trybounce)
 end
 
 AddPrefabPostInit("brilliance_projectile_fx", function(inst)
-	if not TheWorld.ismastersim or patched then
+	if not GLOBAL.TheWorld.ismastersim or patched then
 		return
 	end
 	patched = true

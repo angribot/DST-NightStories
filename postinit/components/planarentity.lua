@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local PlanarEntity = require("components/planarentity")
 local AbsorbDamage = PlanarEntity.AbsorbDamage
 
@@ -19,4 +17,4 @@ function PlanarEntity:AbsorbDamage(damage, attacker, weapon, spdmg, ...)
 	return AbsorbDamage(self, damage, attacker, weapon, spdmg, ...)
 end
 
-NS_PLANARENTITY_HACKING = true
+GLOBAL.NS_PLANARENTITY_HACKING = true

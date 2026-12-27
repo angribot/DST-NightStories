@@ -1,6 +1,3 @@
-local AddComponentPostInit = AddComponentPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local function heldByPanel(pc, control)
 	local hud = pc.inst.HUD
 	local panel = hud and hud.controls and hud.controls.crystalpanel
@@ -14,7 +11,7 @@ AddComponentPostInit("playercontroller", function(pc)
 	local pressed = pc.IsControlPressed
 	function pc:IsControlPressed(control)
 		-- Vanilla components/playercontroller.lua:PlayerController:OnUpdate (768513): attack polls IsControlPressed, action polls TheInput and calls OnControl.
-		if control == CONTROL_CONTROLLER_ATTACK and heldByPanel(self, control) then
+		if control == GLOBAL.CONTROL_CONTROLLER_ATTACK and heldByPanel(self, control) then
 			return false
 		end
 		return pressed(self, control)
@@ -22,7 +19,7 @@ AddComponentPostInit("playercontroller", function(pc)
 
 	local oncontrol = pc.OnControl
 	function pc:OnControl(control, down)
-		if down and control == CONTROL_CONTROLLER_ACTION and heldByPanel(self, control) then
+		if down and control == GLOBAL.CONTROL_CONTROLLER_ACTION and heldByPanel(self, control) then
 			return
 		end
 		return oncontrol(self, control, down)

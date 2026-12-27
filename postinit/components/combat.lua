@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local Combat = require("components/combat")
 local Utils = require("nightstories/utils")
 local HorrorChainUtil = require("nightstories/horrorchainutil")

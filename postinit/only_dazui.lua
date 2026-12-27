@@ -1,8 +1,4 @@
 local UpvalueUtil = GlassicAPI.UpvalueUtil
-local AddComponentPostInit = AddComponentPostInit
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
-GLOBAL.setfenv(1, GLOBAL)
 
 local DUMMY_TAG = "ns_builder_dummy"
 local SPAWNER_RADIUS = 120
@@ -15,14 +11,14 @@ AddComponentPostInit("shadowcreaturespawner", function(self)
 	end
 	UpvalueUtil.SetUpvalue(self.SpawnShadowCreature, "SpawnLandShadowCreature", function(player, ...)
 		if player:HasTag(DUMMY_TAG) then
-			return SpawnPrefab("terrorbeak")
+			return GLOBAL.SpawnPrefab("terrorbeak")
 		end
 		return spawn_land(player, ...)
 	end)
 end)
 
 local function has_nearby_dummy(inst, radius)
-	for _, player in ipairs(AllPlayers) do
+	for _, player in ipairs(GLOBAL.AllPlayers) do
 		if player:HasTag(DUMMY_TAG) and inst:GetDistanceSqToInst(player) < radius * radius then
 			return true
 		end
@@ -44,11 +40,11 @@ end)
 local function on_work_finished(inst, worker)
 	inst.components.lootdropper:DropLoot(inst:GetPosition())
 
-	local fx = SpawnAt("collapse_small", inst)
+	local fx = GLOBAL.SpawnAt("collapse_small", inst)
 	fx:SetMaterial("rock")
 
-	if TheWorld.state.isnightmarewild and TryLuckRoll(worker, TUNING.STATUERUINS_SPAWN_NIGHTMARE_CHANCE, LuckFormulas.StatueSpawnNightmare) then
-		SpawnAt("ruinsnightmare", inst)
+	if GLOBAL.TheWorld.state.isnightmarewild and GLOBAL.TryLuckRoll(worker, TUNING.STATUERUINS_SPAWN_NIGHTMARE_CHANCE, GLOBAL.LuckFormulas.StatueSpawnNightmare) then
+		GLOBAL.SpawnAt("ruinsnightmare", inst)
 	end
 
 	inst:Remove()
@@ -61,7 +57,7 @@ local STATUERUINS = {
 	"ruins_statue_mage_nogem",
 }
 local function statueruins_postinit(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	if inst.components.workable then

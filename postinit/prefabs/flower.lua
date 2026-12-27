@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 -- Vanilla prefabs/flower.lua:onpickedfn (765779): copy that gives Dummy no sanity for picking
 local function onpickedfn_flower(inst, picker)
 	local pos = inst:GetPosition()
@@ -21,7 +18,7 @@ local function onpickedfn_flower(inst, picker)
 		end
 	end
 
-	TheWorld:PushEvent("plantkilled", { doer = picker, pos = pos }) --this event is pushed in other places too
+	GLOBAL.TheWorld:PushEvent("plantkilled", { doer = picker, pos = pos })
 end
 
 local FLOWERS = {
@@ -32,7 +29,7 @@ local FLOWERS = {
 
 for _, prefab in ipairs(FLOWERS) do
 	AddPrefabPostInit(prefab, function(inst)
-		if not TheWorld.ismastersim then
+		if not GLOBAL.TheWorld.ismastersim then
 			return
 		end
 
@@ -43,7 +40,7 @@ for _, prefab in ipairs(FLOWERS) do
 end
 
 AddPrefabPostInit("flower_evil", function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

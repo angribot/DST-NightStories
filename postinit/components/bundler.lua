@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local cooking = require("cooking")
 local Bundler = require("components/bundler")
 
@@ -41,7 +39,7 @@ local function handle_cook_gift(self)
 
 	-- Vanilla components/stewer.lua:Stewer:Harvest (762172): yields recipe.stacksize products per cook
 	local product_count = lowest_stack * (recipe.stacksize or 1)
-	local product = SpawnPrefab(product_prefab)
+	local product = GLOBAL.SpawnPrefab(product_prefab)
 	local product_maxsize = product.components.stackable.maxsize
 
 	for slot, item in pairs(container.slots) do
@@ -53,9 +51,9 @@ local function handle_cook_gift(self)
 	end
 
 	local slots_needed = math.max(container:GetNumSlots(), container:NumItems() + math.ceil(product_count / product_maxsize))
-	removesetter(container, "numslots")
+	GLOBAL.removesetter(container, "numslots")
 	container:SetNumSlots(slots_needed)
-	makereadonly(container, "numslots")
+	GLOBAL.makereadonly(container, "numslots")
 
 	-- Not the best, but good enough
 	container.finishing_bundling = true
@@ -67,7 +65,7 @@ local function handle_cook_gift(self)
 		end
 		container:GiveItem(product)
 		product_count = product_count - size
-		product = product_count > 0 and SpawnPrefab(product_prefab) or nil
+		product = product_count > 0 and GLOBAL.SpawnPrefab(product_prefab) or nil
 	end
 end
 

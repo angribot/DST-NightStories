@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 -- Dummy Badge --
 local StatusDisplays = require("widgets/statusdisplays")
 function StatusDisplays:HideDummyBrain()

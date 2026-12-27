@@ -1,9 +1,5 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local AddShardModRPCHandler = AddShardModRPCHandler
-GLOBAL.setfenv(1, GLOBAL)
-
 local function SyncAtriumGateProgress(inst, shardid)
-	SendModRPCToShard(GetShardModRPC("nightstories", "atriumgateprogress"), shardid, inst._atriumgate_repaired)
+	GLOBAL.SendModRPCToShard(GLOBAL.GetShardModRPC("nightstories", "atriumgateprogress"), shardid, inst._atriumgate_repaired)
 end
 
 local function UnlockSoulSplitRecipe(inst, player)
@@ -19,24 +15,25 @@ local function SetAtriumGateRepaired(inst)
 	end
 
 	inst._atriumgate_repaired = true
-	for _, player in ipairs(AllPlayers) do
+	for _, player in ipairs(GLOBAL.AllPlayers) do
 		UnlockSoulSplitRecipe(inst, player)
 	end
 	SyncAtriumGateProgress(inst)
 end
 
 AddShardModRPCHandler("nightstories", "atriumgateprogress", function(shardid, repaired)
-	if TheWorld ~= nil and TheWorld.SetAtriumGateRepaired ~= nil then
+	local world = GLOBAL.TheWorld
+	if world ~= nil and world.SetAtriumGateRepaired ~= nil then
 		if repaired == true then
-			TheWorld:SetAtriumGateRepaired()
-		elseif TheWorld._atriumgate_repaired then
-			SyncAtriumGateProgress(TheWorld, shardid)
+			world:SetAtriumGateRepaired()
+		elseif world._atriumgate_repaired then
+			SyncAtriumGateProgress(world, shardid)
 		end
 	end
 end)
 
 local function SyncCelestialScionProgress(inst, shardid)
-	SendModRPCToShard(GetShardModRPC("nightstories", "celestialscionprogress"), shardid, inst._celestialscion_defeated)
+	GLOBAL.SendModRPCToShard(GLOBAL.GetShardModRPC("nightstories", "celestialscionprogress"), shardid, inst._celestialscion_defeated)
 end
 
 local function SetCelestialScionDefeated(inst)
@@ -60,23 +57,25 @@ local function IsCelestialScionDefeated(inst)
 end
 
 AddShardModRPCHandler("nightstories", "celestialscionprogress", function(shardid, defeated)
-	if TheWorld ~= nil and TheWorld.SetCelestialScionDefeated ~= nil then
+	local world = GLOBAL.TheWorld
+	if world ~= nil and world.SetCelestialScionDefeated ~= nil then
 		if defeated == true then
-			TheWorld:SetCelestialScionDefeated()
-		elseif TheWorld._celestialscion_defeated then
-			SyncCelestialScionProgress(TheWorld, shardid)
+			world:SetCelestialScionDefeated()
+		elseif world._celestialscion_defeated then
+			SyncCelestialScionProgress(world, shardid)
 		end
 	end
 end)
 
-local on_shard_connected = Shard_OnShardConnected
-function Shard_OnShardConnected(shardid, ...)
+local on_shard_connected = GLOBAL.Shard_OnShardConnected
+function GLOBAL.Shard_OnShardConnected(shardid, ...)
 	on_shard_connected(shardid, ...)
-	if TheWorld ~= nil and TheWorld.SetAtriumGateRepaired ~= nil then
-		SyncAtriumGateProgress(TheWorld, shardid)
+	local world = GLOBAL.TheWorld
+	if world ~= nil and world.SetAtriumGateRepaired ~= nil then
+		SyncAtriumGateProgress(world, shardid)
 	end
-	if TheWorld ~= nil and TheWorld.SetCelestialScionDefeated ~= nil then
-		SyncCelestialScionProgress(TheWorld, shardid)
+	if world ~= nil and world.SetCelestialScionDefeated ~= nil then
+		SyncCelestialScionProgress(world, shardid)
 	end
 end
 
@@ -145,9 +144,9 @@ AddPrefabPostInit("world", function(inst)
 end)
 
 local function AddCelestialScionNetvar(inst)
-	inst._celestialscion_defeated = net_bool(inst.GUID, "world_network.celestialscion_defeated")
-	if TheWorld.ismastersim then
-		inst._celestialscion_defeated:set(TheWorld._celestialscion_defeated == true)
+	inst._celestialscion_defeated = GLOBAL.net_bool(inst.GUID, "world_network.celestialscion_defeated")
+	if GLOBAL.TheWorld.ismastersim then
+		inst._celestialscion_defeated:set(GLOBAL.TheWorld._celestialscion_defeated == true)
 	end
 end
 

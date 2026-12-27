@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local function GivesGoldOrCandy(item)
 	local tradable = item.components.tradable
 	return tradable ~= nil and (tradable.goldvalue > 0 or (tradable.halloweencandyvalue or 0) > 0)
@@ -7,7 +5,7 @@ end
 
 local function IsBirdFood(item)
 	local edible = item.components.edible
-	return edible ~= nil and (edible.foodtype ~= FOODTYPE.LUNAR_SHARDS or item.prefab == "moonglass_charged")
+	return edible ~= nil and (edible.foodtype ~= GLOBAL.FOODTYPE.LUNAR_SHARDS or item.prefab == "moonglass_charged")
 end
 
 local function Always()

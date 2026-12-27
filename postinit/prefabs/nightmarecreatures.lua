@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local nightmare_prefabs = {
 	"crawlinghorror",
 	"terrorbeak",
@@ -9,7 +6,7 @@ local nightmare_prefabs = {
 }
 
 local function sanity_reward_postinit(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

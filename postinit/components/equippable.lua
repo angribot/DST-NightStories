@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local Equippable = require("components/equippable")
 local get_dapperness = Equippable.GetDapperness
 function Equippable:GetDapperness(owner, ignore_wetness, ...)

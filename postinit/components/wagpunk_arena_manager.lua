@@ -1,6 +1,3 @@
-local AddComponentPostInit = AddComponentPostInit
----@diagnostic disable-next-line
-GLOBAL.setfenv(1, GLOBAL)
 AddComponentPostInit("wagpunk_arena_manager", function(self)
 	local add_wagboss_defeated_recipes = self.AddWagbossDefeatedRecipes
 	function self:AddWagbossDefeatedRecipes()

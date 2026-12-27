@@ -1,8 +1,5 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local function q1(inst)
-	if TheWorld.state.isautumn and TheWorld.state.elapseddaysinseason == 0 then
+	if GLOBAL.TheWorld.state.isautumn and GLOBAL.TheWorld.state.elapseddaysinseason == 0 then
 		inst.components.craftingstation:LearnItem("mossling", "chesspiece_headuck_builder")
 	else
 		inst.components.craftingstation:ForgetItem("mossling")
@@ -10,7 +7,7 @@ local function q1(inst)
 end
 
 AddPrefabPostInit("sculptingtable", function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

@@ -1,7 +1,4 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
 local UpvalueUtil = GlassicAPI.UpvalueUtil
-GLOBAL.setfenv(1, GLOBAL)
 
 local PUNCHINGBAGS = {
 	"punchingbag",
@@ -44,7 +41,7 @@ end
 
 for _, prefab in ipairs(PUNCHINGBAGS) do
 	AddPrefabPostInit(prefab, function(inst)
-		if not TheWorld.ismastersim then
+		if not GLOBAL.TheWorld.ismastersim then
 			return
 		end
 		local replaced = false

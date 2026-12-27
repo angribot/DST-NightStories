@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local Armor = require("components/armor")
 local Crystals = require("nightstories/crystals")
 local take_damage = Armor.TakeDamage

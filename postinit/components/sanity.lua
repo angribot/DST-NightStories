@@ -1,10 +1,6 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local AddPlayerPostInit = AddPlayerPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 -- netvars --
 AddPrefabPostInit("player_classified", function(inst)
-	inst.inducedinsanity = net_bool(inst.GUID, "sanity.inducedinsanity")
+	inst.inducedinsanity = GLOBAL.net_bool(inst.GUID, "sanity.inducedinsanity")
 end)
 local Sanity = require("components/sanity")
 local sanity_get_percent = Sanity.GetPercent
@@ -50,7 +46,7 @@ end
 
 -- Dummy restores sanity from others --
 local function sanity_aura_post_init(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	if inst.prefab == "dummy" then
@@ -74,13 +70,13 @@ local easing = require("easing")
 
 -- Vanilla components/sanity.lua:Sanity:Recalc (765779): copied LIGHT_SANITY_DRAINS because wrappers can hide the upvalue.
 local LIGHT_SANITY_DRAINS = {
-	[SANITY_MODE_INSANITY] = {
+	[GLOBAL.SANITY_MODE_INSANITY] = {
 		DAY = TUNING.SANITY_DAY_GAIN,
 		NIGHT_LIGHT = TUNING.SANITY_NIGHT_LIGHT,
 		NIGHT_DIM = TUNING.SANITY_NIGHT_MID,
 		NIGHT_DARK = TUNING.SANITY_NIGHT_DARK,
 	},
-	[SANITY_MODE_LUNACY] = {
+	[GLOBAL.SANITY_MODE_LUNACY] = {
 		DAY = TUNING.SANITY_LUNACY_DAY_GAIN,
 		NIGHT_LIGHT = TUNING.SANITY_LUNACY_NIGHT_LIGHT,
 		NIGHT_DIM = TUNING.SANITY_LUNACY_NIGHT_MID,
@@ -94,11 +90,11 @@ local function GetLightRate(sanity)
 		return 0
 	end
 	local rates = LIGHT_SANITY_DRAINS[sanity.mode]
-	if TheWorld.state.isday and not TheWorld:HasTag("cave") then
+	if GLOBAL.TheWorld.state.isday and not GLOBAL.TheWorld:HasTag("cave") then
 		return rates.DAY
 	end
 	local inst = sanity.inst
-	local light = CanEntitySeeInDark(inst) and 0.9 or inst.LightWatcher:GetLightValue()
+	local light = GLOBAL.CanEntitySeeInDark(inst) and 0.9 or inst.LightWatcher:GetLightValue()
 	local rate = light > TUNING.SANITY_HIGH_LIGHT and rates.NIGHT_LIGHT or light < TUNING.SANITY_LOW_LIGHT and rates.NIGHT_DARK or rates.NIGHT_DIM
 	return rate * sanity.night_drain_mult
 end

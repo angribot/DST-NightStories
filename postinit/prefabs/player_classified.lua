@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local Feedback = require("nightstories/dummyhealthfeedback")
 AddPrefabPostInit("player_classified", Feedback.InitializeClassified)
 
@@ -26,11 +23,11 @@ local function register_nightmare_listener(inst)
 end
 
 AddPrefabPostInit("player_classified", function(inst)
-	inst.nightmare = net_ushortint(inst.GUID, "miotan.nightmare", "nightmaredirty")
-	inst.underqueentorch = net_bool(inst.GUID, "miotan.underqueentorch", "nightmaredirty")
-	inst.nightmareheart = net_bool(inst.GUID, "miotan.nightmareheart", "nightmaredirty")
-	inst.nightmarepulse = net_tinybyte(inst.GUID, "miotan.nightmarepulse", "nightmaredirty")
-	if TheWorld.ismastersim then
+	inst.nightmare = GLOBAL.net_ushortint(inst.GUID, "miotan.nightmare", "nightmaredirty")
+	inst.underqueentorch = GLOBAL.net_bool(inst.GUID, "miotan.underqueentorch", "nightmaredirty")
+	inst.nightmareheart = GLOBAL.net_bool(inst.GUID, "miotan.nightmareheart", "nightmaredirty")
+	inst.nightmarepulse = GLOBAL.net_tinybyte(inst.GUID, "miotan.nightmarepulse", "nightmaredirty")
+	if GLOBAL.TheWorld.ismastersim then
 		inst.PulseNightmare = pulse_nightmare
 	else
 		inst:DoStaticTaskInTime(0, register_nightmare_listener)

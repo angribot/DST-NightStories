@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local MUTABLE_TARGETS = {
 	goldenaxe = "moonglassaxe",
 	goldenpickaxe = "moonglasspickaxe",
@@ -11,11 +8,11 @@ local MUTABLE_TARGETS = {
 local function onmutatefn(inst, target)
 	target.components.finiteuses:SetPercent(inst.components.finiteuses:GetPercent())
 	if inst.skinname then
-		local target_skins = PREFAB_SKINS[target.prefab]
+		local target_skins = GLOBAL.PREFAB_SKINS[target.prefab]
 		if target_skins then
 			local skin = target.prefab .. inst.skinname:gsub(inst.prefab, "")
 			if table.contains(target_skins, skin) then
-				TheSim:ReskinEntity(target.GUID, nil, skin)
+				GLOBAL.TheSim:ReskinEntity(target.GUID, nil, skin)
 			end
 		end
 	end
@@ -24,7 +21,7 @@ end
 for base, target in pairs(MUTABLE_TARGETS) do
 	AddPrefabPostInit(base, function(inst)
 		inst:AddTag("halloweenmoonmutable")
-		if not TheWorld.ismastersim then
+		if not GLOBAL.TheWorld.ismastersim then
 			return
 		end
 		inst:AddComponent("halloweenmoonmutable")

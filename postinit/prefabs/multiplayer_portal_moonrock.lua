@@ -1,8 +1,5 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 AddPrefabPostInit("multiplayer_portal_moonrock", function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
@@ -10,4 +7,4 @@ AddPrefabPostInit("multiplayer_portal_moonrock", function(inst)
 	inst.components.prototyper.trees = TUNING.PROTOTYPER_TREES.MOONORB_LOW
 end)
 
-PROTOTYPER_DEFS.multiplayer_portal_moonrock = PROTOTYPER_DEFS.moonrockseed
+GLOBAL.PROTOTYPER_DEFS.multiplayer_portal_moonrock = GLOBAL.PROTOTYPER_DEFS.moonrockseed

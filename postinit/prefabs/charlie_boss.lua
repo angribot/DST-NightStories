@@ -1,12 +1,9 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
 local UpvalueUtil = GlassicAPI.UpvalueUtil
-GLOBAL.setfenv(1, GLOBAL)
 
 local patched = false
 
 AddPrefabPostInit("charlie_boss", function(inst)
-	if not TheWorld.ismastersim or patched then
+	if not GLOBAL.TheWorld.ismastersim or patched then
 		return
 	end
 

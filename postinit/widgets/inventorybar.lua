@@ -1,6 +1,3 @@
-local AddClassPostConstruct = AddClassPostConstruct
-GLOBAL.setfenv(1, GLOBAL)
-
 AddClassPostConstruct("widgets/inventorybar", function(inv)
 	if inv.owner.prefab ~= "civi" then
 		return
@@ -9,7 +6,7 @@ AddClassPostConstruct("widgets/inventorybar", function(inv)
 		local move = inv[name]
 		inv[name] = function(self)
 			local panel = self.owner.HUD.controls.crystalpanel
-			if not self.open and TheInput:ControllerAttached() and panel.panel:IsVisible() and self.owner.components.playercontroller:IsEnabled() then
+			if not self.open and GLOBAL.TheInput:ControllerAttached() and panel.panel:IsVisible() and self.owner.components.playercontroller:IsEnabled() then
 				return
 			end
 			return move(self)

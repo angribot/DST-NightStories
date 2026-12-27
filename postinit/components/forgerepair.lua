@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local ForgeRepair = require("components/forgerepair")
 local on_repair = ForgeRepair.OnRepair
 function ForgeRepair:OnRepair(target, doer)

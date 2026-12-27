@@ -1,5 +1,4 @@
-local MODROOT = MODROOT
-GLOBAL.setfenv(1, GLOBAL)
+local STRINGS = GLOBAL.STRINGS
 
 local SPEECHES = {
 	civi = require("speech_civi"),
@@ -283,9 +282,9 @@ local strings = {
 				COOKGIFTWRAP = "That's a cooker's wrap!",
 			},
 		},
-		CIVI = deepcopy(SPEECHES["civi"]),
-		MIOTAN = deepcopy(SPEECHES["miotan"]),
-		DUMMY = deepcopy(SPEECHES["dummy"]),
+		CIVI = GLOBAL.deepcopy(SPEECHES["civi"]),
+		MIOTAN = GLOBAL.deepcopy(SPEECHES["miotan"]),
+		DUMMY = GLOBAL.deepcopy(SPEECHES["dummy"]),
 		WICKERBOTTOM = {
 			ACTIONFAIL = {
 				READ = {
@@ -364,15 +363,15 @@ GlassicAPI.MergeStringsToGLOBAL(require("speech_wendy"), STRINGS.CHARACTERS.DUMM
 GlassicAPI.MergeTranslationFromPO(MODROOT .. "languages")
 
 -- Wait for DST Fixed
-scheduler:ExecuteInTime(0, function()
-	local STRCODE_TALKER = rawget(_G, "STRCODE_TALKER")
+GLOBAL.scheduler:ExecuteInTime(0, function()
+	local STRCODE_TALKER = GLOBAL.rawget(GLOBAL, "STRCODE_TALKER")
 	if STRCODE_TALKER then
 		STRCODE_TALKER[STRINGS.ANNOUNCE_GLASSIC_BROKE] = "ANNOUNCE_GLASSIC_BROKE"
 	end
 end)
 
 local function MergeCharacterSpeech(char, source)
-	local file, errormsg = io.open(MODROOT .. "scripts/speech_" .. char .. ".lua", "w")
+	local file, errormsg = GLOBAL.io.open(MODROOT .. "scripts/speech_" .. char .. ".lua", "w")
 	if not file then
 		print("Can't update " .. MODROOT .. "scripts/speech_" .. char .. ".lua" .. "\n" .. tostring(errormsg))
 		return
@@ -380,13 +379,13 @@ local function MergeCharacterSpeech(char, source)
 	GlassicAPI.MergeSpeechFile(SPEECHES[char], file, source)
 end
 
-function UpdateNsStrings(update_speech)
+function GLOBAL.UpdateNsStrings(update_speech)
 	if update_speech then
 		MergeCharacterSpeech("miotan", "speech_wortox")
 		MergeCharacterSpeech("dummy", "speech_wendy")
 		MergeCharacterSpeech("civi")
 	end
-	local file, errormsg = io.open(MODROOT .. "languages/strings.pot", "w")
+	local file, errormsg = GLOBAL.io.open(MODROOT .. "languages/strings.pot", "w")
 	if not file then
 		print("Can't generate " .. MODROOT .. "languages/strings.pot" .. "\n" .. tostring(errormsg))
 		return
