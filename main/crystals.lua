@@ -1,6 +1,5 @@
-local AddStategraphState, AddModRPCHandler = AddStategraphState, AddModRPCHandler
-local AddStategraphActionHandler = AddStategraphActionHandler
-GLOBAL.setfenv(1, GLOBAL)
+local Action = GLOBAL.Action
+local ActionHandler = GLOBAL.ActionHandler
 
 local Crystals = require("nightstories/crystals")
 local adjust = Action()
@@ -9,7 +8,7 @@ local toggle = Action()
 toggle.id = "TOGGLECRYSTALS"
 
 local function buildstate(inst, act)
-	return inst.sg.sg.actionhandlers[ACTIONS.BUILD].deststate(inst, act)
+	return inst.sg.sg.actionhandlers[GLOBAL.ACTIONS.BUILD].deststate(inst, act)
 end
 
 for _, sg in ipairs({ "wilson", "wilson_client" }) do
@@ -18,17 +17,17 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 end
 
 local function cancontrol(inst)
-	local c = TheWorld.ismastersim and inst.components or inst.replica
+	local c = GLOBAL.TheWorld.ismastersim and inst.components or inst.replica
 	return not inst:HasTag("playerghost") and not c.health:IsDead() and inst.components.playercontroller:IsEnabled()
 end
 
 local function available(inst, action)
-	local c = TheWorld.ismastersim and inst.components or inst.replica
+	local c = GLOBAL.TheWorld.ismastersim and inst.components or inst.replica
 	if not cancontrol(inst) or c.inventory:IsHeavyLifting() or c.rider:IsRiding() or inst.components.playeractionpicker:IsBlockingAllActions() then
 		return false
 	end
 	if action == toggle then
-		local alignment = TheWorld.ismastersim and inst.crystalalignment or Crystals.Stats(inst).alignment
+		local alignment = GLOBAL.TheWorld.ismastersim and inst.crystalalignment or Crystals.Stats(inst).alignment
 		return math.abs(alignment) >= TUNING.CIVI_ACTIVE_THRESHOLD
 	end
 	return true
@@ -51,7 +50,7 @@ toggle.fn = perform
 
 AddStategraphState(
 	"wilson",
-	State({
+	GLOBAL.State({
 		name = "adjustcrystals",
 		tags = { "doing", "nodangle" },
 		onenter = function(inst)
@@ -63,7 +62,7 @@ AddStategraphState(
 			inst.adjustingcrystals:set(false)
 		end,
 		events = {
-			EventHandler("blockallactions", function(inst, blocking)
+			GLOBAL.EventHandler("blockallactions", function(inst, blocking)
 				if blocking then
 					inst.sg:GoToState("idle")
 				end
@@ -98,7 +97,7 @@ local function handle(inst, op, i, id, session, ...)
 		end
 		local locomotor = inst.components.locomotor
 		locomotor:Stop()
-		locomotor:PushAction(BufferedAction(inst, nil, action), true)
+		locomotor:PushAction(GLOBAL.BufferedAction(inst, nil, action), true)
 	elseif op == "deposit" then
 		inst:DepositCrystal(i, id, ...)
 	elseif op == "withdraw" then
@@ -120,8 +119,8 @@ AddModRPCHandler("nightstories", "crystals", handle)
 function Crystals.Send(op, ...)
 	local action = actions[op]
 	if action then
-		local inst = ThePlayer
-		if TheWorld.ismastersim then
+		local inst = GLOBAL.ThePlayer
+		if GLOBAL.TheWorld.ismastersim then
 			return handle(inst, op)
 		end
 		local pc = inst.components.playercontroller
@@ -131,12 +130,12 @@ function Crystals.Send(op, ...)
 				return
 			end
 			pc.locomotor:Stop()
-			local act = BufferedAction(inst, nil, action)
+			local act = GLOBAL.BufferedAction(inst, nil, action)
 			act.preview_cb = function()
-				SendModRPCToServer(GetModRPC("nightstories", "crystals"), op)
+				GLOBAL.SendModRPCToServer(GLOBAL.GetModRPC("nightstories", "crystals"), op)
 			end
 			return pc.locomotor:PreviewAction(act, true)
 		end
 	end
-	SendModRPCToServer(GetModRPC("nightstories", "crystals"), op, ...)
+	GLOBAL.SendModRPCToServer(GLOBAL.GetModRPC("nightstories", "crystals"), op, ...)
 end

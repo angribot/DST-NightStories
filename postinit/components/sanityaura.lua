@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local SanityAura = require("components/sanityaura")
 local get_aura = SanityAura.GetAura
 function SanityAura:GetAura(observer)

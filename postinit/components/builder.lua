@@ -1,11 +1,11 @@
-GLOBAL.setfenv(1, GLOBAL)
+local CHARACTER_INGREDIENT = GLOBAL.CHARACTER_INGREDIENT
 
 local SHADOWGLASH = "shadowglash_builder"
 
 -- Dummy's sanity is her health, so check sanity costs as health costs.
 local function resolve_character_ingredient(ingredient, inst)
 	if ingredient.type == CHARACTER_INGREDIENT.SANITY and inst.prefab == "dummy" then
-		return setmetatable({ type = CHARACTER_INGREDIENT.HEALTH }, { __index = ingredient })
+		return GLOBAL.setmetatable({ type = CHARACTER_INGREDIENT.HEALTH }, { __index = ingredient })
 	end
 	return ingredient
 end
@@ -15,7 +15,7 @@ local function resolve_recipe(recipe, inventory)
 	if name ~= SHADOWGLASH then
 		return recipe
 	end
-	return AllRecipes[SHADOWGLASH].ForInventory(inventory)
+	return GLOBAL.AllRecipes[SHADOWGLASH].ForInventory(inventory)
 end
 
 local Builder = require("components/builder")
@@ -36,7 +36,7 @@ function Builder:GetIngredients(recname, ...)
 		return get_ingredients(self, recname, ...)
 	end
 
-	local fuel = AllRecipes[SHADOWGLASH].GetFuel(self.inst.components.inventory)
+	local fuel = GLOBAL.AllRecipes[SHADOWGLASH].GetFuel(self.inst.components.inventory)
 	-- Record the selected material before consumption, including the last Pure Horror.
 	if self.shadowglash_build ~= nil then
 		self.shadowglash_build.fuel = fuel

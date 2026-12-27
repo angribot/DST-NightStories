@@ -1,6 +1,5 @@
 modimport("postinit/widgets/inventorybar")
-local AddClassPostConstruct = AddClassPostConstruct
-GLOBAL.setfenv(1, GLOBAL)
+
 AddClassPostConstruct("widgets/controls", function(controls)
 	local owner = controls.owner
 	if owner.prefab == "civi" then

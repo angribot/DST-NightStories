@@ -1,6 +1,3 @@
-local AddClassPostConstruct = AddClassPostConstruct
-GLOBAL.setfenv(1, GLOBAL)
-
 local UIAnim = require("widgets/uianim")
 local ItemTile = require("widgets/itemtile")
 local FX = {
@@ -73,12 +70,12 @@ end
 local function toggle_king_cane_shadow_fx(self)
 	local overpurified = self.item._overpurified:value()
 	update_fx(self, overpurified, FX.LUNAR)
-	toggle_shadow_fx(self, not overpurified and (self.item._corrupted:value() or self.isequip and ThePlayer:HasTag("shadowmagic")))
+	toggle_shadow_fx(self, not overpurified and (self.item._corrupted:value() or self.isequip and GLOBAL.ThePlayer:HasTag("shadowmagic")))
 end
 
 local function toggle_lunarshadow_shadow_fx(self)
 	local item = self.item
-	toggle_shadow_fx(self, not item.state:value() and (item.buffed:value() or self.isequip and ThePlayer:HasTag("shadowmagic")))
+	toggle_shadow_fx(self, not item.state:value() and (item.buffed:value() or self.isequip and GLOBAL.ThePlayer:HasTag("shadowmagic")))
 end
 
 local function set_is_equip(self, isequip)

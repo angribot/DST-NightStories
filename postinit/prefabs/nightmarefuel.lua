@@ -1,13 +1,10 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local foodvalue = {
 	health = 10,
 	sanity = 10,
 	hunger = 15,
 }
 
-FOODTYPE.NIGHTMAREFUEL = "NIGHTMAREFUEL"
+GLOBAL.FOODTYPE.NIGHTMAREFUEL = "NIGHTMAREFUEL"
 local Eater = require("components/eater")
 local prefers_to_eat = Eater.PrefersToEat
 function Eater:PrefersToEat(food)
@@ -26,7 +23,7 @@ local SCALE = 0.4
 local function oneaten(food, eater)
 	if eater.prefab == "miotan" then
 		eater:ChangeNightmare(TUNING.MIOTAN_NIGHTMARE_PER_FUEL * FUEL_PREFAB_MULT[food.prefab])
-		local fx = SpawnPrefab("statue_transition")
+		local fx = GLOBAL.SpawnPrefab("statue_transition")
 		if fx then
 			fx.entity:SetParent(eater.entity)
 			fx.Transform:SetScale(SCALE, SCALE, SCALE)
@@ -38,14 +35,14 @@ end
 for prefab, mult in pairs(FUEL_PREFAB_MULT) do
 	AddPrefabPostInit(prefab, function(inst)
 		inst:AddTag("fuelpocketwatch_fuel")
-		if not TheWorld.ismastersim then
+		if not GLOBAL.TheWorld.ismastersim then
 			return
 		end
 		inst:AddComponent("edible")
 		inst.components.edible.healthvalue = foodvalue.health * mult
 		inst.components.edible.sanityvalue = foodvalue.sanity * mult
 		inst.components.edible.hungervalue = foodvalue.hunger * mult
-		inst.components.edible.foodtype = FOODTYPE.NIGHTMAREFUEL
+		inst.components.edible.foodtype = GLOBAL.FOODTYPE.NIGHTMAREFUEL
 		inst.components.edible:SetOnEatenFn(oneaten)
 
 		inst:AddComponent("nightfuel")

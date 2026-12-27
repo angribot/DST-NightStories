@@ -1,16 +1,16 @@
-GLOBAL.setfenv(1, GLOBAL)
+local unpack = GLOBAL.unpack
 
 -- Civi
-local armor_skeleton_clear_fn = armorskeleton_clear_fn
-function armorskeleton_clear_fn(inst)
+local armor_skeleton_clear_fn = GLOBAL.armorskeleton_clear_fn
+function GLOBAL.armorskeleton_clear_fn(inst)
 	inst.foleysound = "dontstarve/movement/foley/bone"
 	armor_skeleton_clear_fn(inst)
 end
 
 -- Mio
 -- fix lantern reskin in inventory
-local _lantern_init_fn = lantern_init_fn
-lantern_init_fn = function(inst, ...)
+local _lantern_init_fn = GLOBAL.lantern_init_fn
+GLOBAL.lantern_init_fn = function(inst, ...)
 	local ret = { _lantern_init_fn(inst, ...) }
 	if inst.components.inventoryitem then
 		inst.components.inventoryitem:ChangeImageName(inst:GetSkinName())
@@ -18,8 +18,8 @@ lantern_init_fn = function(inst, ...)
 	return unpack(ret)
 end
 
-local _lantern_clear_fn = lantern_clear_fn
-lantern_clear_fn = function(inst, ...)
+local _lantern_clear_fn = GLOBAL.lantern_clear_fn
+GLOBAL.lantern_clear_fn = function(inst, ...)
 	local ret = { _lantern_clear_fn(inst, ...) }
 	if inst.components.inventoryitem then
 		inst.components.inventoryitem:ChangeImageName()
@@ -29,15 +29,15 @@ end
 
 -- [[ Glassic Item Skins ]] --
 -- Moon Glass Axe
-if not rawget(_G, "moonglassaxe_clear_fn") then
-	moonglassaxe_clear_fn = function(inst)
-		basic_clear_fn(inst, "glassaxe")
+if not GLOBAL.rawget(GLOBAL, "moonglassaxe_clear_fn") then
+	GLOBAL.moonglassaxe_clear_fn = function(inst)
+		GLOBAL.basic_clear_fn(inst, "glassaxe")
 	end
 end
 
 -- Moon Glass Hammer
-moonglasshammer_clear_fn = function(inst)
-	basic_clear_fn(inst, "glasshammer")
+GLOBAL.moonglasshammer_clear_fn = function(inst)
+	GLOBAL.basic_clear_fn(inst, "glasshammer")
 end
 
 -- Moon Glass Pickaxe
@@ -49,40 +49,40 @@ local function set_moonglasspickaxe_bank(inst, bank)
 	end
 end
 
-moonglasspickaxe_northern_init_fn = function(inst)
-	if not TheWorld.ismastersim then
+GLOBAL.moonglasspickaxe_northern_init_fn = function(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	set_moonglasspickaxe_bank(inst, "glasspickaxe_northern")
 	GlassicAPI.BasicInitFn(inst)
 end
 
-moonglasspickaxe_clear_fn = function(inst)
-	if not TheWorld.ismastersim then
+GLOBAL.moonglasspickaxe_clear_fn = function(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	set_moonglasspickaxe_bank(inst, "glasspickaxe")
-	basic_clear_fn(inst, "glasspickaxe")
+	GLOBAL.basic_clear_fn(inst, "glasspickaxe")
 end
 
 local function onpercentusedchange(inst, data)
 	if data.percent <= 0 and not inst:HasTag("usesdepleted") then
 		local owner = inst.components.inventoryitem.owner
 		if owner then
-			owner.components.talker:Say(STRINGS.ANNOUNCE_GLASSIC_BROKE, nil, true)
+			owner.components.talker:Say(GLOBAL.STRINGS.ANNOUNCE_GLASSIC_BROKE, nil, true)
 		end
 	end
 end
 
-glassic_orangestaff_init_fn = function(inst)
+GLOBAL.glassic_orangestaff_init_fn = function(inst)
 	local build_name = inst:GetSkinBuild()
-	orangestaff_init_fn(inst, build_name)
+	GLOBAL.orangestaff_init_fn(inst, build_name)
 
 	inst:ListenForEvent("percentusedchange", onpercentusedchange)
 end
 
-local _orangestaff_clear_fn = orangestaff_clear_fn
-orangestaff_clear_fn = function(inst)
+local _orangestaff_clear_fn = GLOBAL.orangestaff_clear_fn
+GLOBAL.orangestaff_clear_fn = function(inst)
 	local ret = { _orangestaff_clear_fn(inst) }
 
 	inst:RemoveEventCallback("percentusedchange", onpercentusedchange)
@@ -114,8 +114,8 @@ local function dreadstonehat_onequip(inst, data)
 end
 
 -- local _dreadstonehat_init_fn = dreadstonehat_init_fn
-function ns_dreadstonehat_init_fn(inst)
-	if not TheWorld.ismastersim then
+function GLOBAL.ns_dreadstonehat_init_fn(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
@@ -130,17 +130,17 @@ local function set_dreadstonehat_bank(inst, bank)
 	inst.AnimState:SetBankAndPlayAnimation(bank, "anim")
 end
 
-function dreadstonehat_scrap_init_fn(inst)
-	if not TheWorld.ismastersim then
+function GLOBAL.dreadstonehat_scrap_init_fn(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	set_dreadstonehat_bank(inst, "scraphat")
 	GlassicAPI.BasicInitFn(inst)
 end
 
-local _dreadstonehat_clear_fn = dreadstonehat_clear_fn
-function dreadstonehat_clear_fn(inst)
-	if not TheWorld.ismastersim then
+local _dreadstonehat_clear_fn = GLOBAL.dreadstonehat_clear_fn
+function GLOBAL.dreadstonehat_clear_fn(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
@@ -164,29 +164,29 @@ local function lunarplanthat_onequip(inst, data)
 	end
 end
 
-local _lunarplanthat_init_fn = lunarplanthat_init_fn
-function lunarplanthat_init_fn(inst, build, ...)
+local _lunarplanthat_init_fn = GLOBAL.lunarplanthat_init_fn
+function GLOBAL.lunarplanthat_init_fn(inst, build, ...)
 	local ret = { _lunarplanthat_init_fn(inst, build, ...) }
 	inst:ListenForEvent("equipped", lunarplanthat_onequip)
 	return unpack(ret)
 end
 
-local _lunarplanthat_clear_fn = lunarplanthat_clear_fn
-function lunarplanthat_clear_fn(inst)
+local _lunarplanthat_clear_fn = GLOBAL.lunarplanthat_clear_fn
+function GLOBAL.lunarplanthat_clear_fn(inst)
 	local ret = { _lunarplanthat_clear_fn(inst) }
 	inst:RemoveEventCallback("equipped", lunarplanthat_onequip)
 	return unpack(ret)
 end
 
-lunarshadow_init_fn = function(inst)
-	if not TheWorld.ismastersim then
+GLOBAL.lunarshadow_init_fn = function(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	inst:SetSkinBuild(inst:GetSkinBuild())
 end
 
-lunarshadow_clear_fn = function(inst)
-	if not TheWorld.ismastersim then
+GLOBAL.lunarshadow_clear_fn = function(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	inst:SetSkinBuild()
@@ -199,9 +199,9 @@ local function gingerbread_upgrade_visuals(inst)
 	inst.AnimState:SetSkin("dragonflychest_upgraded_gingerbread", "dragonfly_chest_upgraded")
 end
 
-local _dragonflychest_clear_fn = dragonflychest_clear_fn
-dragonflychest_clear_fn = function(inst)
-	if not TheWorld.ismastersim then
+local _dragonflychest_clear_fn = GLOBAL.dragonflychest_clear_fn
+GLOBAL.dragonflychest_clear_fn = function(inst)
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	inst:RemoveEventCallback("dragonflychest_upgraded", gingerbread_upgrade_visuals)
@@ -210,11 +210,11 @@ dragonflychest_clear_fn = function(inst)
 	return _dragonflychest_clear_fn(inst)
 end
 
-dragonflychest_gingerbread_init_fn = function(inst)
-	if inst.components.placer == nil and not TheWorld.ismastersim then
+GLOBAL.dragonflychest_gingerbread_init_fn = function(inst)
+	if inst.components.placer == nil and not GLOBAL.TheWorld.ismastersim then
 		return
 	end
-	local ret = { dragonflychest_init_fn(inst, "dragonflychest_gingerbread") }
+	local ret = { GLOBAL.dragonflychest_init_fn(inst, "dragonflychest_gingerbread") }
 	inst:ListenForEvent("dragonflychest_upgraded", gingerbread_upgrade_visuals)
 	inst.AnimState:SetBank(inst._chestupgrade_stacksize and "chest_upgraded" or "chest")
 	inst.AnimState:SetScale(1.2, 1.2, 1.2)
@@ -263,7 +263,8 @@ GlassicAPI.SkinHandler.AddModSkins({
 		{
 			name = "alterguardianhat_celestial",
 			test_fn = function()
-				return TheWorld ~= nil and TheWorld.IsCelestialScionDefeated ~= nil and TheWorld:IsCelestialScionDefeated()
+				local world = GLOBAL.TheWorld
+				return world ~= nil and world.IsCelestialScionDefeated ~= nil and world:IsCelestialScionDefeated()
 			end,
 		},
 	},

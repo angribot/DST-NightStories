@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local Inventory = require("components/inventory")
 local apply_damage = Inventory.ApplyDamage
 

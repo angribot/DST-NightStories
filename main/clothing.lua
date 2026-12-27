@@ -1,6 +1,3 @@
-local Assets = Assets
-GLOBAL.setfenv(1, GLOBAL)
-
 local function add_clothing(name, data, test_fn)
 	if test_fn == nil then
 		test_fn = true
@@ -9,7 +6,7 @@ local function add_clothing(name, data, test_fn)
 	table.insert(Assets, Asset("DYNAMIC_ANIM", "anim/dynamic/" .. name .. ".zip"))
 	table.insert(Assets, Asset("PKGREF", "anim/dynamic/" .. name .. ".dyn"))
 
-	CLOTHING[name] = data
+	GLOBAL.CLOTHING[name] = data
 	GlassicAPI.SkinHandler.AddModSkin(name, test_fn)
 end
 

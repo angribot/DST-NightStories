@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local DryingRackSaltCollector = require("components/dryingracksaltcollector")
 
 function DryingRackSaltCollector:AddSalt(slot)

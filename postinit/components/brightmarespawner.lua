@@ -1,7 +1,4 @@
-local AddComponentPostInit = AddComponentPostInit
-local devassert = devassert
 local UpvalueUtil = GlassicAPI.UpvalueUtil
-GLOBAL.setfenv(1, GLOBAL)
 
 local AMBIENT_GESTALT_SUPPRESSION_SEEDS = 100
 
@@ -14,7 +11,7 @@ AddComponentPostInit("brightmarespawner", function(self)
 		if spawn_gestalt then
 			UpvalueUtil.SetUpvalue(listener, spawn_path, function(player, ...)
 				local inventory = player.components.inventory
-				local hat = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HEAD)
+				local hat = inventory and inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HEAD)
 				-- Too Strong Fixed main/modules/enhanced_alterguardianhat.lua:OnEntityReplicated (d55d013): lets the crown's slots hold stacks of seeds
 				-- Vanilla prefabs/hats.lua:alterguardianhat_updatelight (762172): sets lunarseedsmaxed by occupied slots, not seed count
 				if hat and hat.prefab == "alterguardianhat" and hat.components.container and hat.components.container:Has("lunar_seed", AMBIENT_GESTALT_SUPPRESSION_SEEDS) then

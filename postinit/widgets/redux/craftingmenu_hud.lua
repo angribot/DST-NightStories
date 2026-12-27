@@ -1,6 +1,3 @@
-local AddClassPostConstruct = AddClassPostConstruct
-GLOBAL.setfenv(1, GLOBAL)
-
 local SHADOWGLASH = "shadowglash_builder"
 
 AddClassPostConstruct("widgets/redux/craftingmenu_hud", function(self)
@@ -9,7 +6,7 @@ AddClassPostConstruct("widgets/redux/craftingmenu_hud", function(self)
 		rebuild_recipes(self, ...)
 		local data = self.valid_recipes[SHADOWGLASH]
 		if data ~= nil then
-			data.recipe = AllRecipes[SHADOWGLASH].ForInventory(self.owner.replica.inventory)
+			data.recipe = GLOBAL.AllRecipes[SHADOWGLASH].ForInventory(self.owner.replica.inventory)
 		end
 	end
 

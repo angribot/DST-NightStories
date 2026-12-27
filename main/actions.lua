@@ -1,16 +1,16 @@
-local AddAction = AddAction
-local AddComponentAction = AddComponentAction
-local AddStategraphState = AddStategraphState
-local AddStategraphActionHandler = AddStategraphActionHandler
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
-GLOBAL.setfenv(1, GLOBAL)
+local ACTIONS = GLOBAL.ACTIONS
+local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
+local STRINGS = GLOBAL.STRINGS
+local Action = GLOBAL.Action
+local ActionHandler = GLOBAL.ActionHandler
+local FrameEvent = GLOBAL.FrameEvent
+local State = GLOBAL.State
 
 local UpvalueUtil = GlassicAPI.UpvalueUtil
 local cooking = require("cooking")
 local CorruptionUtil = require("nightstories/corruptionutil")
 
-NS_ACTIONS = {
+local NS_ACTIONS = {
 	GEMTRADE = Action({ priority = 3, mount_valid = true }),
 	LUNARSHADOWCHARGE = Action({ mount_valid = true }),
 	LUNARSHADOWSTATE = Action({ priority = 1, mount_valie = true, rmb = true }),
@@ -25,6 +25,7 @@ NS_ACTIONS = {
 	MIOHEARTCORRUPT = Action({ priority = 2, distance = 20, mount_valid = true, invalid_hold_action = true, rmb = true }),
 	SPICE = Action({ mount_valid = true }),
 }
+GLOBAL.NS_ACTIONS = NS_ACTIONS
 
 NS_ACTIONS.GEMTRADE.str = STRINGS.ACTIONS.GIVE.SOCKET
 NS_ACTIONS.MIOFUEL.str = STRINGS.ACTIONS.ADDFUEL
@@ -64,7 +65,7 @@ ACTIONS.BLINK_MAP.stroverridefn = function(act)
 	if is_shadowpoof(act) then
 		-- Too Strong Fixed main/modules/blink_map.lua:ACTIONS.BLINK_MAP.stroverridefn (cd79101): shows one use for a corrupted King's Staff
 		local uses = act.invobject:HasTag("corrupted") and 1 or act.distancecount
-		return subfmt(STRINGS.ACTIONS.BLINK_MAP.FUEL, { uses = uses })
+		return GLOBAL.subfmt(STRINGS.ACTIONS.BLINK_MAP.FUEL, { uses = uses })
 	end
 	return blink_map_stroverridefn(act)
 end
@@ -207,7 +208,7 @@ NS_ACTIONS.MIODEVOUR.fn = function(act)
 		return false
 	end
 	act.invobject:Remove()
-	local fx = SpawnPrefab("statue_transition")
+	local fx = GLOBAL.SpawnPrefab("statue_transition")
 	fx.entity:SetParent(doer.entity)
 	doer.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
 	return true
@@ -266,20 +267,20 @@ NS_ACTIONS.MUTATETOTEM.fn = function(act)
 		else
 			item:Remove()
 		end
-		local totem = SpawnPrefab(totem_prefab)
+		local totem = GLOBAL.SpawnPrefab(totem_prefab)
 		local target = act.target
 		local container = target.components.inventoryitem and target.components.inventoryitem:GetContainer()
-		local fx = SpawnPrefab("halloween_moonpuff")
+		local fx = GLOBAL.SpawnPrefab("halloween_moonpuff")
 		-- fx.AnimState:SetScale(0.6, 0.6, 0.6)
 		local x, y, z = target.Transform:GetWorldPosition()
 		target:Remove()
 		if container then
-			container:GiveItem(totem, nil, Vector3(x, y, z))
+			container:GiveItem(totem, nil, GLOBAL.Vector3(x, y, z))
 			fx.Transform:SetPosition(container.inst.Transform:GetWorldPosition())
 		else
 			totem.Transform:SetPosition(x, y, z)
-			if ShouldEntitySink(totem, totem.components.inventoryitem.sinks) then
-				SinkEntity(totem)
+			if GLOBAL.ShouldEntitySink(totem, totem.components.inventoryitem.sinks) then
+				GLOBAL.SinkEntity(totem)
 			else
 				totem:TurnOn()
 			end
@@ -323,7 +324,7 @@ NS_ACTIONS.SPICE.fn = function(act)
 	spice.components.stackable:Get(count):Remove()
 	dish.components.stackable:Get(count):Remove()
 
-	local spiced = SpawnPrefab(product)
+	local spiced = GLOBAL.SpawnPrefab(product)
 	spiced.components.stackable:SetStackSize(count)
 	if spiced.components.perishable then
 		spiced.components.perishable:SetPercent(freshness)
@@ -346,7 +347,7 @@ ACTIONS.CHANGEIN.fn = function(act, ...)
 	return changein_fn(act, ...)
 end
 
-for _, k, v in sorted_pairs(NS_ACTIONS) do
+for _, k, v in GLOBAL.sorted_pairs(NS_ACTIONS) do
 	v.id = k
 	AddAction(v)
 end
@@ -448,7 +449,7 @@ AddComponentAction("INVENTORY", "nightfuel", function(inst, doer, actions, right
 	if
 		doer.replica.inventory
 		and not doer.components.playercontroller.isclientcontrollerattached
-		and (right or doer.components.playercontroller:IsControlPressed(CONTROL_FORCE_INSPECT))
+		and (right or doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT))
 	then
 		local hand_item = doer.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
 		if hand_item and hand_item.replica.container and hand_item.replica.container:IsOpenedBy(doer) and hand_item.replica.container:CanTakeItemInSlot(inst) then
@@ -511,7 +512,7 @@ AddComponentAction("INVENTORY", "friendshiptotem", function(inst, doer, actions,
 end)
 
 local DUMMY_NOT_HAUNTABLE_TAGS = { "playerghost", "reviving", "haunted", "catchable" }
-local COMPONENT_ACTIONS = devassert(UpvalueUtil.GetUpvalue(EntityScript.CollectActions, "COMPONENT_ACTIONS"), "Could not find COMPONENT_ACTIONS")
+local COMPONENT_ACTIONS = devassert(UpvalueUtil.GetUpvalue(GLOBAL.EntityScript.CollectActions, "COMPONENT_ACTIONS"), "Could not find COMPONENT_ACTIONS")
 if COMPONENT_ACTIONS then
 	local SCENE = COMPONENT_ACTIONS.SCENE
 	local scene_hauntable = SCENE.hauntable
@@ -527,7 +528,7 @@ if COMPONENT_ACTIONS then
 end
 
 -- Delay this so other mods can still use upvalue to hook GetPickupAction
-scheduler:ExecuteInTime(0, function()
+GLOBAL.scheduler:ExecuteInTime(0, function()
 	local PlayerController = require("components/playercontroller")
 
 	local get_action_button_action = PlayerController.GetActionButtonAction
@@ -535,18 +536,18 @@ scheduler:ExecuteInTime(0, function()
 		local is_dummy = self.inst.prefab == "dummy"
 		local HAUNT_TARGET_EXCLUDE_TAGS, fn_i, scope_fn = UpvalueUtil.GetUpvalue(get_action_button_action, "HAUNT_TARGET_EXCLUDE_TAGS")
 		if HAUNT_TARGET_EXCLUDE_TAGS then
-			local haunt_exclude_tags = shallowcopy(HAUNT_TARGET_EXCLUDE_TAGS)
+			local haunt_exclude_tags = GLOBAL.shallowcopy(HAUNT_TARGET_EXCLUDE_TAGS)
 			if is_dummy then
 				table.insert(haunt_exclude_tags, "playerghost")
 				table.insert(haunt_exclude_tags, "reviving")
 			else
 				table.insert(haunt_exclude_tags, "nightmare_twins")
 			end
-			debug.setupvalue(scope_fn, fn_i, haunt_exclude_tags)
+			GLOBAL.debug.setupvalue(scope_fn, fn_i, haunt_exclude_tags)
 		end
 		local bufferedaction = get_action_button_action(self, force_target, ...)
 		if HAUNT_TARGET_EXCLUDE_TAGS then
-			debug.setupvalue(scope_fn, fn_i, HAUNT_TARGET_EXCLUDE_TAGS)
+			GLOBAL.debug.setupvalue(scope_fn, fn_i, HAUNT_TARGET_EXCLUDE_TAGS)
 		end
 		if bufferedaction and bufferedaction.action == ACTIONS.HAUNT and bufferedaction.target:HasTag("nightmare_twins") and bufferedaction.doer.prefab ~= "dummy" then
 			return
@@ -574,7 +575,7 @@ AddComponentAction("INVENTORY", "lunarshadowstate", function(inst, doer, actions
 		force_state = true
 	end
 	local equipped = inst.replica.equippable and inst.replica.equippable:IsEquipped()
-	if not doer.components.playercontroller.isclientcontrollerattached and (right or doer.components.playercontroller:IsControlPressed(CONTROL_FORCE_INSPECT)) then
+	if not doer.components.playercontroller.isclientcontrollerattached and (right or doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)) then
 		if equipped then
 			if not force_state then
 				table.insert(actions, NS_ACTIONS.LUNARSHADOWSTATE)
@@ -600,7 +601,7 @@ do
 	local corruptions, transmutations
 
 	local function IsReady(doer)
-		return doer.prefab == "miotan" and not IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart()
+		return doer.prefab == "miotan" and not GLOBAL.IsEntityDeadOrGhost(doer) and doer:HasNightmareHeart()
 	end
 
 	local function GetCheapestCost()
@@ -619,7 +620,7 @@ do
 	end
 
 	local function CanTarget(target)
-		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not IsEntityDead(target.worm or target)
+		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not GLOBAL.IsEntityDead(target.worm or target)
 	end
 
 	local organ_names = { "rocky", "bat", "worm" }
@@ -730,12 +731,12 @@ do
 	end
 
 	local function ResolveBoss(target, inst)
-		if not target or not CanTarget(target) or not IsStalkerCorruptable(target, inst) then
+		if not target or not CanTarget(target) or not GLOBAL.IsStalkerCorruptable(target, inst) then
 			return
 		end
 		if redirects[target.prefab] then
 			local boss = target:RedirectStalkerCorruption(inst)
-			if boss and boss:IsValid() and CanTarget(boss) and IsStalkerCorruptable(boss, inst) then
+			if boss and boss:IsValid() and CanTarget(boss) and GLOBAL.IsStalkerCorruptable(boss, inst) then
 				return boss
 			end
 		elseif bosses[target.prefab] then
@@ -775,7 +776,7 @@ do
 		if target.prefab == "batbosscave" then
 			return not target:HasAnyTag("nomagic", "INLIMBO")
 		end
-		return CanTarget(target) and IsStalkerCorruptable(target, inst) and target:RedirectStalkerCorruption() == boss
+		return CanTarget(target) and GLOBAL.IsStalkerCorruptable(target, inst) and target:RedirectStalkerCorruption() == boss
 	end
 
 	local function TransmuteOrgan(organ, inst)
@@ -814,7 +815,7 @@ do
 		local inst = act.doer
 		local mem = inst.sg.statemem
 		local boss = mem.boss
-		if not OwnsStun(mem) or not CanTarget(boss) or not IsStalkerCorruptable(boss, inst) or not StillTargets(act.target, boss, inst) then
+		if not OwnsStun(mem) or not CanTarget(boss) or not GLOBAL.IsStalkerCorruptable(boss, inst) or not StillTargets(act.target, boss, inst) then
 			return false
 		end
 		boss:PushEventImmediate("startcorruption")
@@ -844,7 +845,7 @@ do
 
 	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (768513): picks its effect in this order but never reports which one applies, which Mio's cost needs
 	corruptions = {
-		{ cost = "KING_CANE_CORRUPT_BLIGHTED_COOLDOWN", test = IsStalkerCorruptable, occupy = StunBoss, fn = CorruptBoss },
+		{ cost = "KING_CANE_CORRUPT_BLIGHTED_COOLDOWN", test = GLOBAL.IsStalkerCorruptable, occupy = StunBoss, fn = CorruptBoss },
 		Corruption("KING_CANE_CORRUPT_NIGHTMARE_COOLDOWN", function(target)
 			return target.has_nightmare_state
 		end, function(target)
@@ -852,7 +853,7 @@ do
 			return true
 		end),
 		Corruption("KING_CANE_CORRUPT_FISSURE_COOLDOWN", function(target)
-			local manager = TheWorld.components.shadowthrallmanager
+			local manager = GLOBAL.TheWorld.components.shadowthrallmanager
 			return manager and manager:IsRegisteredFissure(target) and manager
 		end, function(target, manager)
 			if not manager:ControlFissure(target) then
@@ -961,13 +962,13 @@ do
 		end,
 		timeline = {
 			FrameEvent(7, function(inst)
-				local fx = SpawnPrefab(inst.components.rider:IsRiding() and "horrorfuel_castfx_mount" or "horrorfuel_castfx")
+				local fx = GLOBAL.SpawnPrefab(inst.components.rider:IsRiding() and "horrorfuel_castfx_mount" or "horrorfuel_castfx")
 				fx.entity:SetParent(inst.entity)
 				inst.sg.statemem.spellfx = fx
 			end),
 			FrameEvent(OCCUPY_FRAME, Occupy),
 			FrameEvent(15, function(inst)
-				local light = SpawnPrefab("staff_castinglight")
+				local light = GLOBAL.SpawnPrefab("staff_castinglight")
 				light.Transform:SetPosition(inst.Transform:GetWorldPosition())
 				light:SetUp({ 102 / 255, 16 / 255, 16 / 255 }, 1.2, 0.33)
 				inst.sg.statemem.spelllight = light
@@ -983,7 +984,7 @@ do
 			end),
 		},
 		events = {
-			EventHandler("animqueueover", function(inst)
+			GLOBAL.EventHandler("animqueueover", function(inst)
 				if inst.AnimState:AnimDone() then
 					inst.sg:GoToState("idle")
 				end
@@ -1075,7 +1076,7 @@ end
 -- right click to set battery --
 local function set_reloaditem_battery(inst)
 	inst:AddTag("reloaditem_lunarshadow")
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	inst:AddComponent("reloaditem")

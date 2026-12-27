@@ -1,6 +1,3 @@
-local AddComponentAction = AddComponentAction
-GLOBAL.setfenv(1, GLOBAL)
-
 local TARGET_NOT_TAGS = { "INLIMBO", "NOCLICK", "catchable", "fire", "minesprung", "mineactive", "smallcreature" }
 local function target_test_fn(target)
 	return target:HasTag("_inventoryitem") and not target:HasAnyTag(TARGET_NOT_TAGS)
@@ -12,7 +9,7 @@ AddComponentAction("EQUIPPED", "spellcaster", function(inst, doer, target, actio
 	end
 	if right then
 		if target and target == doer or target_test_fn(target) then
-			table.insert(actions, ACTIONS.CASTSPELL)
+			table.insert(actions, GLOBAL.ACTIONS.CASTSPELL)
 		end
 	end
 end)
@@ -30,9 +27,9 @@ function SpellCaster:CanCast(doer, target, pos, ...)
 
 			if self.canuseonpoint then
 				local px, py, pz = pos:Get()
-				return TheWorld.Map:IsAboveGroundAtPoint(px, py, pz, self.canuseonpoint_water) and not TheWorld.Map:IsGroundTargetBlocked(pos)
+				return GLOBAL.TheWorld.Map:IsAboveGroundAtPoint(px, py, pz, self.canuseonpoint_water) and not GLOBAL.TheWorld.Map:IsGroundTargetBlocked(pos)
 			elseif self.canuseonpoint_water then
-				return TheWorld.Map:IsOceanAtPoint(pos:Get()) and not TheWorld.Map:IsGroundTargetBlocked(pos)
+				return GLOBAL.TheWorld.Map:IsOceanAtPoint(pos:Get()) and not GLOBAL.TheWorld.Map:IsGroundTargetBlocked(pos)
 			else
 				return false
 			end

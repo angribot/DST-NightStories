@@ -1,12 +1,9 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local function push_event(inst)
 	inst:PushEvent("dragonflychest_upgraded")
 end
 
 AddPrefabPostInit("dragonflychest", function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
@@ -21,7 +18,7 @@ AddPrefabPostInit("dragonflychest", function(inst)
 		end
 
 		-- Vanilla prefabs/dragonfly_chest.lua:OnUpgrade (762172): delays the visuals with DoTaskInTime, and tasks due on one tick run in no fixed order
-		local instance_do_task_in_time = rawget(inst, "DoTaskInTime")
+		local instance_do_task_in_time = GLOBAL.rawget(inst, "DoTaskInTime")
 		local do_task_in_time = inst.DoTaskInTime
 		inst.DoTaskInTime = function(self, time, fn, ...)
 			return do_task_in_time(self, time, function(...)

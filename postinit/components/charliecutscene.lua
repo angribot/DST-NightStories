@@ -1,14 +1,11 @@
-local AddComponentPostInit = AddComponentPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 AddComponentPostInit("charliecutscene", function(self)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
 	local function update_progress()
 		if self:IsGateRepaired() then
-			TheWorld:SetAtriumGateRepaired()
+			GLOBAL.TheWorld:SetAtriumGateRepaired()
 		end
 	end
 

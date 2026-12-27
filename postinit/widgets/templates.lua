@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 local TEMPLATES = require("widgets/redux/templates")
 
 local MakeUIStatusBadge = TEMPLATES.MakeUIStatusBadge

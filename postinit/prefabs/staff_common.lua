@@ -1,5 +1,3 @@
-GLOBAL.setfenv(1, GLOBAL)
-
 -- Vanilla prefabs/king_cane.lua:SetGem (762172): calls fns.orange again on every gem change
 local stafffns = require("prefabs/staff_common").fns
 local orange = stafffns.orange

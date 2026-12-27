@@ -1,11 +1,9 @@
-local AddRecipe2 = AddRecipe2
-local AddCharacterRecipe = AddCharacterRecipe
+local CHARACTER_INGREDIENT = GLOBAL.CHARACTER_INGREDIENT
+local STRINGS = GLOBAL.STRINGS
+local TECH = GLOBAL.TECH
+
 local SortAfter = GlassicAPI.RecipeSortAfter
 local SortBefore = GlassicAPI.RecipeSortBefore
-local AddDeconstructRecipe = AddDeconstructRecipe
-local AddPlayerPostInit = AddPlayerPostInit
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
 
 local function add_tech(tech_name, merge_table, brainjelly, bonus_available)
 	if tech_name then
@@ -141,7 +139,7 @@ AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.HEALTH
 	description = "dummy_soulsplit_2",
 	actionstr = "SOULSPLIT",
 	canbuild = function(recipe, builder)
-		return builder:HasTag("ns_builder_dummy") and TheWorld._atriumgate_repaired
+		return builder:HasTag("ns_builder_dummy") and GLOBAL.TheWorld._atriumgate_repaired
 	end,
 })
 SortAfter("dummy_soulsplit_2", "dummy_soulsplit_1")
@@ -165,7 +163,7 @@ end
 
 -- Keep the shared recipe immutable: each player's available fuel can differ.
 function shadowglash.ForInventory(inventory)
-	return setmetatable({ ingredients = SHADOWGLASH_INGREDIENTS[shadowglash.GetFuel(inventory)] }, { __index = shadowglash })
+	return GLOBAL.setmetatable({ ingredients = SHADOWGLASH_INGREDIENTS[shadowglash.GetFuel(inventory)] }, { __index = shadowglash })
 end
 
 -- 收获的季节 --
@@ -259,7 +257,7 @@ SortAfter("saltlick_dreadstone", "saltlick_improved", "RIDING")
 -- 鸭子雕像 --
 AddRecipe2(
 	"chesspiece_headuck_builder",
-	{ Ingredient(TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2) },
+	{ Ingredient(GLOBAL.TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2) },
 	TECH.LOST,
 	{ nounlock = true, actionstr = "SCULPTING", image = "chesspiece_headuck.tex" }
 )
@@ -293,7 +291,7 @@ local function clear_nounlock_recipes(inst)
 		local recipes = inst.components.builder.recipes
 		if recipes then
 			for i = #recipes, 1, -1 do
-				local recipe = AllRecipes[recipes[i]]
+				local recipe = GLOBAL.AllRecipes[recipes[i]]
 				if recipe and recipe.nounlock then
 					table.remove(recipes, i)
 				end
@@ -303,7 +301,7 @@ local function clear_nounlock_recipes(inst)
 end
 
 AddPlayerPostInit(function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

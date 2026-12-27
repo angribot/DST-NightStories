@@ -1,11 +1,8 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 AddPrefabPostInit("queen_torch", function(inst)
 	inst:AddTag("rangedweapon")
-	inst.projectiledelay = FRAMES
+	inst.projectiledelay = GLOBAL.FRAMES
 
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

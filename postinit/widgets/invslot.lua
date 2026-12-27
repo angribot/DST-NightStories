@@ -1,6 +1,3 @@
-local AddClassPostConstruct = AddClassPostConstruct
-GLOBAL.setfenv(1, GLOBAL)
-
 local Crystals = require("nightstories/crystals")
 
 AddClassPostConstruct("widgets/invslot", function(slot)
@@ -12,7 +9,7 @@ AddClassPostConstruct("widgets/invslot", function(slot)
 		local owner = self.owner
 		local inv = owner.replica.inventory
 		local ownslot = self.container == inv or self.container == inv:GetOverflowContainer()
-		if not TheFrontEnd.isprimary or not ownslot or not owner.HUD.controls.crystalpanel:CanEdit() then
+		if not GLOBAL.TheFrontEnd.isprimary or not ownslot or not owner.HUD.controls.crystalpanel:CanEdit() then
 			return trade(self, stack_mod)
 		end
 		local item = self.tile and self.tile.item
@@ -24,7 +21,7 @@ AddClassPostConstruct("widgets/invslot", function(slot)
 			return trade(self, stack_mod)
 		end
 		if Crystals.EmptySlot(owner, id) then
-			Crystals.Send("deposit", self.num, id, owner.crystalsession:value(), self.container.inst, Ents[item.GUID])
+			Crystals.Send("deposit", self.num, id, owner.crystalsession:value(), self.container.inst, GLOBAL.Ents[item.GUID])
 		end
 	end
 end)

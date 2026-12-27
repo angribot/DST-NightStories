@@ -1,7 +1,4 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local devassert = devassert
 local UpvalueUtil = GlassicAPI.UpvalueUtil
-GLOBAL.setfenv(1, GLOBAL)
 
 local function GetStackSize(item)
 	return item.components.stackable and item.components.stackable:StackSize() or 1
@@ -56,7 +53,7 @@ local function WrapOnAccept(onaccept)
 end
 
 AddPrefabPostInit("birdcage", function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

@@ -1,7 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-local AddStategraphPostInit = AddStategraphPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local HorrorChainUtil = require("nightstories/horrorchainutil")
 
 local function wrap_field(t, name, scope)
@@ -30,14 +26,14 @@ wrap_field(require("components/aura"), "OnTick", HorrorChainUtil.Suppress)
 
 -- Vanilla prefabs/wortox_soul_spawn.lua:SoulSpearTick (762172): hits on Wortox's behalf without a weapon
 AddPrefabPostInit("wortox_soul_spawn", function(inst)
-	if TheWorld.ismastersim then
+	if GLOBAL.TheWorld.ismastersim then
 		wrap_field(inst, "SoulSpearTick", HorrorChainUtil.RunBoundary)
 	end
 end)
 
 -- Vanilla prefabs/wortox.lua:DoThorns_decoy (762172): hits on Wortox's behalf without a weapon, also for DoExplosion_decoy
 AddPrefabPostInit("wortox_decoy", function(inst)
-	if TheWorld.ismastersim then
+	if GLOBAL.TheWorld.ismastersim then
 		wrap_field(inst, "DoThorns", HorrorChainUtil.RunBoundary)
 		wrap_field(inst, "DoExplosion", HorrorChainUtil.RunBoundary)
 	end
@@ -64,7 +60,7 @@ local function swing_chain(state, anim)
 	local onenter = state.onenter
 	state.onenter = function(inst, ...)
 		onenter(inst, ...)
-		if inst.sg.statemem.iswhip and inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS).prefab == "horrorchain" then
+		if inst.sg.statemem.iswhip and inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS).prefab == "horrorchain" then
 			inst.AnimState:PlayAnimation("horrorchain_pre")
 			inst.AnimState:PushAnimation(anim, false)
 		end

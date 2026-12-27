@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 -- Vanilla entityscript.lua:EntityScript:AddTag (762172): replicates tags through the engine without a client event
 local function WrapCorruptionFn(fn, corrupted)
 	return function(inst)
@@ -60,10 +57,10 @@ end
 AddPrefabPostInit("king_cane", function(inst)
 	inst.CanMioPurify = CanMioPurify
 	inst.CanMioCorrupt = CanMioCorrupt
-	inst._overpurified = net_bool(inst.GUID, "king_cane.overpurified", "king_cane.corrupteddirty")
-	inst._corrupted = net_bool(inst.GUID, "king_cane.corrupted", "king_cane.corrupteddirty")
+	inst._overpurified = GLOBAL.net_bool(inst.GUID, "king_cane.overpurified", "king_cane.corrupteddirty")
+	inst._corrupted = GLOBAL.net_bool(inst.GUID, "king_cane.corrupted", "king_cane.corrupteddirty")
 
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

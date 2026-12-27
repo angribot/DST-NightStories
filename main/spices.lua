@@ -1,6 +1,3 @@
-local devassert = devassert
-GLOBAL.setfenv(1, GLOBAL)
-
 local NS_SPICES = {
 	SPICE_CACTUS = {},
 	SPICE_MOONGLASS = {
@@ -14,23 +11,25 @@ require("cooking")
 local spicedfoods = require("spicedfoods")
 local UpvalueUtil = GlassicAPI.UpvalueUtil
 
+local GenerateSpicedFoods = GLOBAL.GenerateSpicedFoods
 local SPICES = devassert(UpvalueUtil.GetUpvalue(GenerateSpicedFoods, "SPICES"), "Could not find SPICES")
 if not SPICES then
 	return
 end
-shallowcopy(NS_SPICES, SPICES)
+GLOBAL.shallowcopy(NS_SPICES, SPICES)
 
 GenerateSpicedFoods(require("preparedfoods"))
 GenerateSpicedFoods(require("preparedfoods_warly"))
 
 for _, recipe in pairs(spicedfoods) do
 	if NS_SPICES[recipe.spice] ~= nil then
-		AddCookerRecipe("portablespicer", recipe)
+		GLOBAL.AddCookerRecipe("portablespicer", recipe)
 	end
 end
 
 ------------------------------------------------
 
+local AnimState = GLOBAL.AnimState
 local anim_state_override_symbol = AnimState.OverrideSymbol
 function AnimState:OverrideSymbol(symbol, override_build, override_symbol, ...)
 	if symbol == "swap_garnish" and override_build == "spices" and NS_SPICES[override_symbol:upper()] then

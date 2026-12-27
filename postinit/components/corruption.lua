@@ -1,6 +1,3 @@
-local AddComponentAction = AddComponentAction
-GLOBAL.setfenv(1, GLOBAL)
-
 local CorruptionUtil = require("nightstories/corruptionutil")
 
 local GEM_STATES = {
@@ -35,7 +32,7 @@ end
 -- Vanilla componentactions.lua:corruption (762172): offers CORRUPTNIGHTMARE on every nightmarecorruptable target, same-colour packs included
 AddComponentAction("EQUIPPED", "corruption", function(inst, doer, target, actions, right)
 	if right and CanCorrupt(inst, target) then
-		table.insert(actions, ACTIONS.CORRUPTNIGHTMARE)
+		table.insert(actions, GLOBAL.ACTIONS.CORRUPTNIGHTMARE)
 	end
 end)
 
@@ -52,7 +49,7 @@ end
 -- Vanilla components/corruption.lua:Corruption:OnTargetCorruptable (765779): sends another stun even when a different caster already controls the boss.
 local OnTargetCorruptable = Corruption.OnTargetCorruptable
 function Corruption:OnTargetCorruptable(target, doer)
-	if NS_ACTIONS.MIOHEARTCORRUPT.IsControlling(target) then
+	if GLOBAL.NS_ACTIONS.MIOHEARTCORRUPT.IsControlling(target) then
 		doer:ClearBufferedAction()
 		return
 	end
@@ -62,7 +59,7 @@ end
 -- Vanilla components/corruption.lua:Corruption:OnUntargetCorruptable (765779): interrupts the saved target even if the original stun ended.
 local OnUntargetCorruptable = Corruption.OnUntargetCorruptable
 function Corruption:OnUntargetCorruptable(target, doer)
-	if self.corruptiontarget and (not target or target == self.corruptiontarget) and NS_ACTIONS.MIOHEARTCORRUPT.IsControlling(self.corruptiontarget) then
+	if self.corruptiontarget and (not target or target == self.corruptiontarget) and GLOBAL.NS_ACTIONS.MIOHEARTCORRUPT.IsControlling(self.corruptiontarget) then
 		self.corruptiontarget = nil
 		return
 	end
@@ -86,7 +83,7 @@ function Corruption:CorruptEnt(target, doer, ...)
 		return true
 	end
 	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (765779): resolves the proxy again at execution, after OnTargetCorruptable.
-	if NS_ACTIONS.MIOHEARTCORRUPT.IsControlling(target) then
+	if GLOBAL.NS_ACTIONS.MIOHEARTCORRUPT.IsControlling(target) then
 		return false
 	end
 	return CorruptEnt(self, target, doer, ...)

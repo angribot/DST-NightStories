@@ -1,6 +1,3 @@
-local AddPlayerPostInit = AddPlayerPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local SkillTreeData = require("skilltreedata")
 local deactivate_skill = SkillTreeData.DeactivateSkill
 function SkillTreeData:DeactivateSkill(...)
@@ -10,10 +7,10 @@ function SkillTreeData:DeactivateSkill(...)
 	end
 	local previous = self.skip_validation
 	self.skip_validation = true
-	local ok, updated = pcall(deactivate_skill, self, ...)
+	local ok, updated = GLOBAL.pcall(deactivate_skill, self, ...)
 	self.skip_validation = previous
 	if not ok then
-		error(updated, 0)
+		GLOBAL.error(updated, 0)
 	end
 	return updated
 end

@@ -1,6 +1,3 @@
-local AddPrefabPostInit = AddPrefabPostInit
-GLOBAL.setfenv(1, GLOBAL)
-
 local shadow_accessors = {}
 
 local function GetAccessorPosition(inst, container)
@@ -41,7 +38,7 @@ local function GetWickerBonus(inst)
 		local position = GetAccessorPosition(accessor, inst)
 		if position ~= nil then
 			local x, y, z = position.Transform:GetWorldPosition()
-			local players = FindPlayersInRange(x, y, z, TUNING.BOOKSTATION_BONUS_RANGE, true)
+			local players = GLOBAL.FindPlayersInRange(x, y, z, TUNING.BOOKSTATION_BONUS_RANGE, true)
 			for _, player in ipairs(players) do
 				if player:HasTag("bookbuilder") then
 					return TUNING.BOOKSTATION_WICKER_BONUS
@@ -80,7 +77,7 @@ local function OnRemoveAccessor(inst)
 end
 
 local function AccessorPostInit(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 
@@ -94,7 +91,7 @@ AddPrefabPostInit("chester", AccessorPostInit)
 AddPrefabPostInit("tophat", AccessorPostInit)
 
 AddPrefabPostInit("shadow_container", function(inst)
-	if not TheWorld.ismastersim then
+	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 

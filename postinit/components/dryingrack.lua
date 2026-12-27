@@ -1,5 +1,3 @@
-local devassert = devassert
-GLOBAL.setfenv(1, GLOBAL)
 local UpvalueUtil = GlassicAPI.UpvalueUtil
 
 local DryingRack = require("components/dryingrack")
@@ -17,7 +15,7 @@ end
 
 local function GiveStacks(prefab, count, give)
 	while count > 0 do
-		local product = SpawnPrefab(prefab)
+		local product = GLOBAL.SpawnPrefab(prefab)
 		if product == nil then
 			return
 		end
@@ -34,7 +32,7 @@ local function OnDoneDrying(inst, self, item)
 
 	-- Vanilla components/dryingrack.lua:OnDoneDrying (765779): gives one product per dried item, whatever its stack size
 	local container = self.container
-	local give_item = rawget(container, "GiveItem")
+	local give_item = GLOBAL.rawget(container, "GiveItem")
 	local given = 0
 	container.GiveItem = function(_, product, ...)
 		container.GiveItem = give_item
@@ -70,7 +68,7 @@ local function DiluteDryTime(self, item, data)
 	if info == nil or added <= 0 or item.components.dryable == nil then
 		return
 	end
-	local remaining = info.task ~= nil and GetTaskRemaining(info.task) or info.drytime
+	local remaining = info.task ~= nil and GLOBAL.GetTaskRemaining(info.task) or info.drytime
 	if remaining == nil then
 		return
 	end
@@ -106,7 +104,7 @@ local function OnLoseItem(self, item, ...)
 end
 
 if devassert(on_done_drying, "Could not find OnDoneDrying") then
-	debug.setupvalue(scope_fn, fn_i, OnDoneDrying)
+	GLOBAL.debug.setupvalue(scope_fn, fn_i, OnDoneDrying)
 	DryingRack.OnGetItem = OnGetItem
 	DryingRack.OnLoseItem = OnLoseItem
 end
@@ -118,7 +116,7 @@ local function InstantDry(item, container)
 	local stacksize = item and item.components.stackable and item.components.stackable.stacksize or 1
 	if slot and product then
 		GiveStacks(product, stacksize, function(dried)
-			LaunchAt(dried, container.inst, nil, 0.25, 1)
+			GLOBAL.LaunchAt(dried, container.inst, nil, 0.25, 1)
 		end)
 		item:Remove()
 	end
