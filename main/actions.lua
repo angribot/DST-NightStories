@@ -620,7 +620,7 @@ do
 	end
 
 	local function CanTarget(target)
-		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not GLOBAL.IsEntityDead(target.worm or target)
+		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not GLOBAL.IsEntityDead(target)
 	end
 
 	local organ_names = { "rocky", "bat", "worm" }
@@ -695,8 +695,13 @@ do
 		return boss and boss:IsValid() and boss.sg.statemem == mem.stun and not mem.stun.exitstate
 	end
 
+	-- Vanilla prefabs/worm_boss.lua:OnRemoveEntity (768999): a dead worm leaves its head behind when its corruption removes it
+	local function IsLeftoverHead(boss)
+		return boss.worm ~= nil and not boss.worm:IsValid()
+	end
+
 	local function IsControlledBoss(boss)
-		return boss and boss.sg and boss.sg.statemem.mioheartcorrupt
+		return boss and boss.sg and boss.sg.statemem.mioheartcorrupt and not IsLeftoverHead(boss)
 	end
 
 	function action.IsControlling(target)
@@ -746,7 +751,7 @@ do
 
 	local function StunBoss(target, inst, mem)
 		local boss = ResolveBoss(target, inst)
-		if not boss or boss.sg:HasAnyStateTag("stalkercorruptingstun", "stalkercorrupting") then
+		if not boss or (boss.sg:HasAnyStateTag("stalkercorruptingstun", "stalkercorrupting") and not IsLeftoverHead(boss)) then
 			return false
 		end
 		boss:PushEventImmediate("stalker_corruption_stun")
