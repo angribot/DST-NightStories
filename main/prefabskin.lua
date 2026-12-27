@@ -1,5 +1,3 @@
-local unpack = GLOBAL.unpack
-
 -- Civi
 local armor_skeleton_clear_fn = GLOBAL.armorskeleton_clear_fn
 function GLOBAL.armorskeleton_clear_fn(inst)
@@ -11,20 +9,18 @@ end
 -- fix lantern reskin in inventory
 local _lantern_init_fn = GLOBAL.lantern_init_fn
 GLOBAL.lantern_init_fn = function(inst, ...)
-	local ret = { _lantern_init_fn(inst, ...) }
+	_lantern_init_fn(inst, ...)
 	if inst.components.inventoryitem then
 		inst.components.inventoryitem:ChangeImageName(inst:GetSkinName())
 	end
-	return unpack(ret)
 end
 
 local _lantern_clear_fn = GLOBAL.lantern_clear_fn
 GLOBAL.lantern_clear_fn = function(inst, ...)
-	local ret = { _lantern_clear_fn(inst, ...) }
+	_lantern_clear_fn(inst, ...)
 	if inst.components.inventoryitem then
 		inst.components.inventoryitem:ChangeImageName()
 	end
-	return unpack(ret)
 end
 
 -- [[ Glassic Item Skins ]] --
@@ -83,11 +79,9 @@ end
 
 local _orangestaff_clear_fn = GLOBAL.orangestaff_clear_fn
 GLOBAL.orangestaff_clear_fn = function(inst)
-	local ret = { _orangestaff_clear_fn(inst) }
+	_orangestaff_clear_fn(inst)
 
 	inst:RemoveEventCallback("percentusedchange", onpercentusedchange)
-
-	return unpack(ret)
 end
 
 local function show_head(owner)
@@ -119,10 +113,9 @@ function GLOBAL.ns_dreadstonehat_init_fn(inst)
 		return
 	end
 
-	local ret = { GlassicAPI.BasicInitFn(inst) }
+	GlassicAPI.BasicInitFn(inst)
 
 	inst:ListenForEvent("equipped", dreadstonehat_onequip)
-	return unpack(ret)
 end
 
 local function set_dreadstonehat_bank(inst, bank)
@@ -145,10 +138,9 @@ function GLOBAL.dreadstonehat_clear_fn(inst)
 	end
 
 	set_dreadstonehat_bank(inst, "dreadstonehat")
-	local ret = { _dreadstonehat_clear_fn(inst) }
+	_dreadstonehat_clear_fn(inst)
 
 	inst:RemoveEventCallback("equipped", dreadstonehat_onequip)
-	return unpack(ret)
 end
 
 -- [[ Lunarplant Item Skins ]] --
@@ -166,16 +158,14 @@ end
 
 local _lunarplanthat_init_fn = GLOBAL.lunarplanthat_init_fn
 function GLOBAL.lunarplanthat_init_fn(inst, build, ...)
-	local ret = { _lunarplanthat_init_fn(inst, build, ...) }
+	_lunarplanthat_init_fn(inst, build, ...)
 	inst:ListenForEvent("equipped", lunarplanthat_onequip)
-	return unpack(ret)
 end
 
 local _lunarplanthat_clear_fn = GLOBAL.lunarplanthat_clear_fn
 function GLOBAL.lunarplanthat_clear_fn(inst)
-	local ret = { _lunarplanthat_clear_fn(inst) }
+	_lunarplanthat_clear_fn(inst)
 	inst:RemoveEventCallback("equipped", lunarplanthat_onequip)
-	return unpack(ret)
 end
 
 GLOBAL.lunarshadow_init_fn = function(inst)
@@ -214,11 +204,10 @@ GLOBAL.dragonflychest_gingerbread_init_fn = function(inst)
 	if inst.components.placer == nil and not GLOBAL.TheWorld.ismastersim then
 		return
 	end
-	local ret = { GLOBAL.dragonflychest_init_fn(inst, "dragonflychest_gingerbread") }
+	GLOBAL.dragonflychest_init_fn(inst, "dragonflychest_gingerbread")
 	inst:ListenForEvent("dragonflychest_upgraded", gingerbread_upgrade_visuals)
 	inst.AnimState:SetBank(inst._chestupgrade_stacksize and "chest_upgraded" or "chest")
 	inst.AnimState:SetScale(1.2, 1.2, 1.2)
-	return unpack(ret)
 end
 
 ------------------------------------------------------------------------------
