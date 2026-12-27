@@ -2,6 +2,8 @@ local CHAIN_TAG = "horrorchain"
 
 local function spawn_fx(inst)
 	local fx = SpawnPrefab("shadow_trap_debuff_fx")
+	fx.AnimState:SetMultColour(1, 1, 1, 1)
+	fx.AnimState:SetAddColour(0.2, 0, 0, 0)
 	fx.entity:SetParent(inst.entity)
 	fx:OnSetTarget(inst)
 	return fx
