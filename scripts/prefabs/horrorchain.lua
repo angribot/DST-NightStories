@@ -8,6 +8,7 @@ local assets = {
 local prefabs = {
 	"hitsparks_fx",
 	"horrorchain_fx",
+	"shadow_trap_debuff_fx",
 }
 
 local function set_buff_enabled(inst, enabled)

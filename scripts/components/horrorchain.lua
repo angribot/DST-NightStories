@@ -1,31 +1,38 @@
 local CHAIN_TAG = "horrorchain"
 
 local function spawn_fx(inst)
-	local SCALE = 1.1
-	local fx = SpawnPrefab("shadow_teleport_out")
-	fx.Transform:SetScale(SCALE, SCALE, SCALE)
-	-- Vanilla prefabs/fx.lua:TrySpawnServerPooledFx (768513): reuses the effect after a second, which AddChild would keep in the target's children
+	local fx = SpawnPrefab("shadow_trap_debuff_fx")
 	fx.entity:SetParent(inst.entity)
+	fx:OnSetTarget(inst)
+	return fx
 end
 
 local function expire(inst)
 	inst:RemoveComponent("horrorchain")
 end
 
+-- Vanilla prefabs/shadow_trap.lua:OnSetTarget (768999): already kills the effect when its target dies
+local function on_death(inst)
+	inst.components.horrorchain.fx = nil
+	expire(inst)
+end
+
 -- Vanilla entityscript.lua:EntityScript:SetPersistData (762172): re-adds a saved add_component_if_missing component, which fails once this mod is disabled
 local HorrorChain = Class(function(self, inst)
 	self.inst = inst
 	self.task = nil
-	self.fx_task = inst:DoPeriodicTask(20 * FRAMES, spawn_fx, 0)
+	self.fx = spawn_fx(inst)
 
 	inst:AddTag(CHAIN_TAG)
-	inst:ListenForEvent("death", expire)
+	inst:ListenForEvent("death", on_death)
 end)
 
 function HorrorChain:OnRemoveFromEntity()
 	self.inst:RemoveTag(CHAIN_TAG)
-	self.inst:RemoveEventCallback("death", expire)
-	self.fx_task:Cancel()
+	self.inst:RemoveEventCallback("death", on_death)
+	if self.fx ~= nil then
+		self.fx:KillFX()
+	end
 	if self.task ~= nil then
 		self.task:Cancel()
 	end
