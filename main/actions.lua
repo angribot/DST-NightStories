@@ -619,8 +619,9 @@ do
 		return IsReady(doer) and doer:GetNightmare() >= GetCheapestCost()
 	end
 
+	-- Vanilla components/corruption.lua:Corruption:CorruptEnt (768999): never checks whether the target is dead
 	local function CanTarget(target)
-		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO") and not GLOBAL.IsEntityDead(target)
+		return target:HasTag("nightmarecorruptable") and not target:HasAnyTag("nomagic", "INLIMBO")
 	end
 
 	local organ_names = { "rocky", "bat", "worm" }
