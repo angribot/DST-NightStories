@@ -87,8 +87,9 @@ function_range() {
         function defines(line, at) {
             at = index(line, "function " symbol "(")
             if (at > 0) return 1
-            at = index(line, symbol " = function")
-            return at == 1 || (at > 1 && substr(line, at - 1, 1) ~ /[ \t]/)
+            at = index(line, symbol " = ")
+            if (at == 0 || (at > 1 && substr(line, at - 1, 1) !~ /[ \t]/)) return 0
+            return substr(line, at + length(symbol) + 3) ~ /^([A-Za-z_][A-Za-z0-9_.]* and )?function[ \t]*\(/
         }
         function width(line, i, w, c) {
             for (i = 1; i <= length(line); i++) {
@@ -122,7 +123,7 @@ function_range() {
             }
             next
         }
-        start && substr($0, 1, length(indent) + 3) == indent "end" && substr($0, length(indent) + 4) ~ /^[,)]?[ \t]*$/ {
+        start && substr($0, 1, length(indent) + 3) == indent "end" && substr($0, length(indent) + 4) ~ /^([,)]| or nil)?[ \t]*$/ {
             print start "," NR
             exit
         }
