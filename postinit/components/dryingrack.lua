@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local DryingRack = require("components/dryingrack")
 local on_done_drying, fn_i, scope_fn = UpvalueUtil.GetUpvalue(DryingRack.LongUpdate, "OnDoneDrying")

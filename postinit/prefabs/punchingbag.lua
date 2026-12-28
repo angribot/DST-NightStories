@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local PUNCHINGBAGS = {
 	"punchingbag",

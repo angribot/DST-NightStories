@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local function get_reward(giver, item)
 	if giver ~= nil and giver.prefab == "miotan" then

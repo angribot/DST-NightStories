@@ -357,10 +357,10 @@ local strings = {
 	},
 }
 
-GlassicAPI.MergeStringsToGLOBAL(strings)
-GlassicAPI.MergeStringsToGLOBAL(require("speech_wortox"), STRINGS.CHARACTERS.MIOTAN, true)
-GlassicAPI.MergeStringsToGLOBAL(require("speech_wendy"), STRINGS.CHARACTERS.DUMMY, true)
-GlassicAPI.MergeTranslationFromPO(MODROOT .. "languages")
+GA.Strings.Merge(strings)
+GA.Strings.Merge(require("speech_wortox"), STRINGS.CHARACTERS.MIOTAN, true)
+GA.Strings.Merge(require("speech_wendy"), STRINGS.CHARACTERS.DUMMY, true)
+GA.Strings.LoadPO(MODROOT .. "languages")
 
 -- Wait for DST Fixed
 GLOBAL.scheduler:ExecuteInTime(0, function()
@@ -376,7 +376,7 @@ local function MergeCharacterSpeech(char, source)
 		print("Can't update " .. MODROOT .. "scripts/speech_" .. char .. ".lua" .. "\n" .. tostring(errormsg))
 		return
 	end
-	GlassicAPI.MergeSpeechFile(SPEECHES[char], file, source)
+	require("glassicapi/tools/translation").MergeSpeechFile(SPEECHES[char], file, source)
 end
 
 function GLOBAL.UpdateNsStrings(update_speech)
@@ -390,5 +390,5 @@ function GLOBAL.UpdateNsStrings(update_speech)
 		print("Can't generate " .. MODROOT .. "languages/strings.pot" .. "\n" .. tostring(errormsg))
 		return
 	end
-	GlassicAPI.MakePOTFromStrings(file, strings)
+	require("glassicapi/tools/translation").MakePOTFromStrings(file, strings)
 end

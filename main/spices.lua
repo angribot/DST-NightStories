@@ -9,7 +9,7 @@ local NS_SPICES = {
 
 require("cooking")
 local spicedfoods = require("spicedfoods")
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local GenerateSpicedFoods = GLOBAL.GenerateSpicedFoods
 local SPICES = devassert(UpvalueUtil.GetUpvalue(GenerateSpicedFoods, "SPICES"), "Could not find SPICES")

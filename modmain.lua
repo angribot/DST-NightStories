@@ -12,13 +12,13 @@ end
 
 local main = {
 	-- high priority
+	"glassicapi",
 	"assets",
 	"tuning",
 	"strings",
 	-- medium priority
 	"actions",
 	"crystals",
-	"clothing",
 	"containerwidgets",
 	"prefabskin",
 	"recipes",
