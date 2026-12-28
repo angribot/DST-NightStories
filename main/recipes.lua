@@ -2,34 +2,23 @@ local CHARACTER_INGREDIENT = GLOBAL.CHARACTER_INGREDIENT
 local STRINGS = GLOBAL.STRINGS
 local TECH = GLOBAL.TECH
 
-local SortAfter = GlassicAPI.RecipeSortAfter
-local SortBefore = GlassicAPI.RecipeSortBefore
+local SortAfter = GA.Recipes.SortAfter
+local SortBefore = GA.Recipes.SortBefore
 
-local function add_tech(tech_name, merge_table, brainjelly, bonus_available)
-	if tech_name then
-		GlassicAPI.AddTech(tech_name, bonus_available)
-		if type(merge_table) == "table" then
-			for target, bonus in pairs(merge_table) do
-				GlassicAPI.MergeTechBonus(target, tech_name, bonus)
-			end
-		end
-		if brainjelly then
-			TECH.LOST[tech_name] = 10
-		end
-	end
-end
-
-local MERGE_TABLES = {
-	CIVI = {
-		MOONORB_LOW = 1,
-		MOONORB_UPGRADED = 2,
-		MOON_ALTAR_FULL = 2,
-		OBSIDIAN_BENCH = 2,
-	},
-}
-add_tech("CIVITECH", MERGE_TABLES.CIVI, true, true)
 local CIVITECH_ONE = { CIVITECH = 1 }
 local CIVITECH_TWO = { CIVITECH = 2 }
+
+GA.Tech.Register({ { name = "CIVITECH", bonus = true } })
+GA.Tech.ExtendTree("MOONORB_LOW", CIVITECH_ONE)
+GA.Tech.ExtendTree("MOONORB_UPGRADED", CIVITECH_TWO)
+GA.Tech.ExtendTree("MOON_ALTAR_FULL", CIVITECH_TWO)
+-- Glassic API scripts/glassicapi/internal/tech.lua:extend_tree (4c09dcc): rejects a missing tree, and Island Adventures adds this one after this mod loads
+AddSimPostInit(function()
+	if TUNING.PROTOTYPER_TREES.OBSIDIAN_BENCH then
+		GA.Tech.ExtendTree("OBSIDIAN_BENCH", CIVITECH_TWO)
+	end
+end)
+TECH.LOST.CIVITECH = 10
 
 STRINGS.NAMES.CIVI_REDGEM = STRINGS.NAMES.REDGEM
 STRINGS.NAMES.CIVI_BLUEGEM = STRINGS.NAMES.BLUEGEM
@@ -43,23 +32,39 @@ STRINGS.NAMES.CIVI_LIGHTCRYSTAL = STRINGS.NAMES.LIGHTCRYSTAL
 AddCharacterRecipe("civi_redgem", { Ingredient("bluegem", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, {
 	builder_tag = "ns_builder_civi",
 	product = "redgem",
-})
-SortBefore("civi_redgem", "purplegem")
+}, { "MAGIC", "REFINE" })
+SortBefore("civi_redgem", "purplegem", "MAGIC")
+SortBefore("civi_redgem", "purplegem", "REFINE")
 
 -- 蓝宝石 --
 AddCharacterRecipe("civi_bluegem", { Ingredient("redgem", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, {
 	builder_tag = "ns_builder_civi",
 	product = "bluegem",
-})
-SortAfter("civi_bluegem", "civi_redgem")
+}, { "MAGIC", "REFINE" })
+SortAfter("civi_bluegem", "civi_redgem", "MAGIC")
+SortAfter("civi_bluegem", "civi_redgem", "REFINE")
 
 -- 黑水晶
-AddCharacterRecipe("darkcrystal", { Ingredient("purplegem", 1), Ingredient("nightmarefuel", 4) }, TECH.NONE, { builder_tag = "ns_builder_civi", no_deconstruction = true })
-SortAfter("darkcrystal", "purplegem")
+AddCharacterRecipe(
+	"darkcrystal",
+	{ Ingredient("purplegem", 1), Ingredient("nightmarefuel", 4) },
+	TECH.NONE,
+	{ builder_tag = "ns_builder_civi", no_deconstruction = true },
+	{ "MAGIC", "REFINE" }
+)
+SortAfter("darkcrystal", "purplegem", "MAGIC")
+SortAfter("darkcrystal", "purplegem", "REFINE")
 
 -- 白水晶
-AddCharacterRecipe("lightcrystal", { Ingredient("purplegem", 1), Ingredient("moonglass", 4) }, TECH.NONE, { builder_tag = "ns_builder_civi", no_deconstruction = true })
-SortAfter("lightcrystal", "darkcrystal")
+AddCharacterRecipe(
+	"lightcrystal",
+	{ Ingredient("purplegem", 1), Ingredient("moonglass", 4) },
+	TECH.NONE,
+	{ builder_tag = "ns_builder_civi", no_deconstruction = true },
+	{ "MAGIC", "REFINE" }
+)
+SortAfter("lightcrystal", "darkcrystal", "MAGIC")
+SortAfter("lightcrystal", "darkcrystal", "REFINE")
 
 -- 纯粹辉煌
 AddRecipe2("civi_purebrilliance", { Ingredient("horrorfuel", 1), Ingredient("moonglass", 1) }, TECH.LUNARFORGING_TWO, {
@@ -68,7 +73,7 @@ AddRecipe2("civi_purebrilliance", { Ingredient("horrorfuel", 1), Ingredient("moo
 	product = "purebrilliance",
 	description = "civi_purebrilliance",
 })
-SortAfter("civi_purebrilliance", "lunarplant_kit")
+SortAfter("civi_purebrilliance", "lunarplant_kit", "CRAFTING_STATION")
 
 -- 亮茄外壳
 AddRecipe2("civi_lunarplant_husk", { Ingredient("voidcloth", 1), Ingredient("purebrilliance", 1) }, TECH.LUNARFORGING_TWO, {
@@ -77,7 +82,7 @@ AddRecipe2("civi_lunarplant_husk", { Ingredient("voidcloth", 1), Ingredient("pur
 	product = "lunarplant_husk",
 	description = "civi_lunarplant_husk",
 })
-SortAfter("civi_lunarplant_husk", "civi_purebrilliance")
+SortAfter("civi_lunarplant_husk", "civi_purebrilliance", "CRAFTING_STATION")
 
 -- 纯粹恐惧
 AddRecipe2("civi_horrorfuel", { Ingredient("purebrilliance", 1), Ingredient("nightmarefuel", 1) }, TECH.SHADOWFORGING_TWO, {
@@ -86,7 +91,7 @@ AddRecipe2("civi_horrorfuel", { Ingredient("purebrilliance", 1), Ingredient("nig
 	product = "horrorfuel",
 	description = "civi_horrorfuel",
 })
-SortAfter("civi_horrorfuel", "voidcloth_kit")
+SortAfter("civi_horrorfuel", "voidcloth_kit", "CRAFTING_STATION")
 
 -- 暗影碎布
 AddRecipe2("civi_voidcloth", { Ingredient("lunarplant_husk", 1), Ingredient("horrorfuel", 1) }, TECH.SHADOWFORGING_TWO, {
@@ -95,7 +100,7 @@ AddRecipe2("civi_voidcloth", { Ingredient("lunarplant_husk", 1), Ingredient("hor
 	product = "voidcloth",
 	description = "civi_voidcloth",
 })
-SortAfter("civi_voidcloth", "civi_horrorfuel")
+SortAfter("civi_voidcloth", "civi_horrorfuel", "CRAFTING_STATION")
 
 -- 影背包 --
 AddRecipe2("nightpack", { Ingredient("darkcrystal", 1), Ingredient("lightcrystal", 1), Ingredient("nightmarefuel", 5) }, CIVITECH_ONE, {
@@ -113,7 +118,7 @@ AddRecipe2(
 	CIVITECH_TWO,
 	{ nounlock = true, builder_tag = "ns_builder_civi" }
 )
-SortAfter("friendshipring", "nightpack")
+SortAfter("friendshipring", "nightpack", "CRAFTING_STATION")
 
 -- 注能图腾
 AddDeconstructRecipe("friendshiptotem_dark", { Ingredient("moonrocknugget", 4), Ingredient("moonglass", 4), Ingredient("nightmarefuel", 4), Ingredient("darkcrystal", 1) })
@@ -142,7 +147,7 @@ AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.HEALTH
 		return builder:HasTag("ns_builder_dummy") and GLOBAL.TheWorld._atriumgate_repaired
 	end,
 })
-SortAfter("dummy_soulsplit_2", "dummy_soulsplit_1")
+SortAfter("dummy_soulsplit_2", "dummy_soulsplit_1", "CHARACTER")
 
 -- 梦魇之力 --
 local shadowglash = AddCharacterRecipe(
@@ -189,14 +194,14 @@ AddRecipe2(
 	TECH.SHADOWFORGING_TWO,
 	{ nounlock = true, station_tag = "shadow_forge", builder_tag = "ns_builder_dummy" }
 )
-SortAfter("blackholestaff", "voidcloth_boomerang")
+SortAfter("blackholestaff", "voidcloth_boomerang", "CRAFTING_STATION")
 ---------------------
 ------- Other -------
 ---------------------
 
 -- Reset Skill Tree --
 AddCharacterRecipe("skilltree_respec_tool", { Ingredient("moonglass", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, { builder_tag = "skilltree_characters" })
-SortBefore("skilltree_respec_tool", "transmute_log")
+SortBefore("skilltree_respec_tool", "transmute_log", "CHARACTER")
 
 -- 月影 --
 AddRecipe2("lunarshadow", { Ingredient("coolant", 3), Ingredient("sword_lunarplant", 1), Ingredient("voidcloth_scythe", 1) }, TECH.WAGPUNK_WORKSTATION_TWO, {
@@ -205,11 +210,11 @@ AddRecipe2("lunarshadow", { Ingredient("coolant", 3), Ingredient("sword_lunarpla
 		return inst.buffed ~= nil and inst.buffed:value()
 	end,
 })
-SortAfter("lunarshadow", "wagpunk_workstation_security_pulse_cage")
+SortAfter("lunarshadow", "wagpunk_workstation_security_pulse_cage", "CRAFTING_STATION")
 
 -- 恐惧锁链 --
 AddRecipe2("horrorchain", { Ingredient("horrorfuel", 4), Ingredient("voidcloth", 2) }, TECH.SHADOWFORGING_TWO, { nounlock = true, station_tag = "shadow_forge" })
-SortAfter("horrorchain", "voidcloth_scythe")
+SortAfter("horrorchain", "voidcloth_scythe", "CRAFTING_STATION")
 
 -- 厨师礼物包装 & 厨师包锅
 AddCharacterRecipe(
@@ -219,9 +224,11 @@ AddCharacterRecipe(
 	{ builder_tag = "masterchef", numtogive = 4 },
 	{ "COOKING" }
 )
-SortAfter("cookpackagewrap", "portablespicer_item")
+SortAfter("cookpackagewrap", "portablespicer_item", "CHARACTER")
+SortAfter("cookpackagewrap", "portablespicer_item", "COOKING")
 AddCharacterRecipe("cookgiftwrap", { Ingredient("portablecookpot_item", 1), Ingredient("giftwrap", 4) }, TECH.NONE, { builder_tag = "masterchef", numtogive = 4 }, { "COOKING" })
-SortAfter("cookgiftwrap", "cookpackagewrap")
+SortAfter("cookgiftwrap", "cookpackagewrap", "CHARACTER")
+SortAfter("cookgiftwrap", "cookpackagewrap", "COOKING")
 
 -- 仙人掌粉 --
 AddRecipe2(
@@ -230,7 +237,7 @@ AddRecipe2(
 	TECH.FOODPROCESSING_ONE,
 	{ nounlock = true, numtogive = 2, builder_tag = "professionalchef", no_deconstruction = true }
 )
-SortAfter("spice_cactus", "spice_salt")
+SortAfter("spice_cactus", "spice_salt", "CRAFTING_STATION")
 
 -- 月光粉 --
 AddRecipe2(
@@ -239,7 +246,7 @@ AddRecipe2(
 	TECH.FOODPROCESSING_ONE,
 	{ nounlock = true, numtogive = 2, builder_tag = "professionalchef", no_deconstruction = true }
 )
-SortAfter("spice_moonglass", "spice_cactus")
+SortAfter("spice_moonglass", "spice_cactus", "CRAFTING_STATION")
 
 AddRecipe2("portable_wardrobe_wrap", { Ingredient("giftwrap", 1), Ingredient("nightmarefuel", 1) }, TECH.MAGIC_THREE, { no_deconstruction = true }, { "MAGIC", "DECOR" })
 SortAfter("portable_wardrobe_wrap", "wardrobe", "DECOR")
@@ -267,21 +274,31 @@ AddRecipe2(
 	"book_wetness",
 	{ Ingredient("book_rain", 1), Ingredient("book_temperature", 1), Ingredient("malbatross_feather", 10) },
 	TECH.BOOKCRAFT_ONE,
-	{ nounlock = true, builder_tag = "reader" }
+	{ nounlock = true, builder_tag = "reader" },
+	{ "CHARACTER" }
 )
-SortAfter("book_wetness", "book_rain")
+SortAfter("book_wetness", "book_rain", "CHARACTER")
 
 -- 月镐和月锤 --
-AddRecipe2("moonglasspickaxe", { Ingredient("twigs", 2), Ingredient("moonglass", 3) }, TECH.CELESTIAL_THREE, { description = "moonglassaxe", station_tag = "celestial_station" })
-SortAfter("moonglasspickaxe", "moonglassaxe")
+AddRecipe2(
+	"moonglasspickaxe",
+	{ Ingredient("twigs", 2), Ingredient("moonglass", 3) },
+	TECH.CELESTIAL_THREE,
+	{ description = "moonglassaxe", station_tag = "celestial_station" },
+	{ "CRAFTING_STATION", "TOOLS" }
+)
+SortAfter("moonglasspickaxe", "moonglassaxe", "CRAFTING_STATION")
+SortAfter("moonglasspickaxe", "moonglassaxe", "TOOLS")
 
 AddRecipe2(
 	"moonglasshammer",
 	{ Ingredient("twigs", 3), Ingredient("cutgrass", 6), Ingredient("moonglass", 3) },
 	TECH.CELESTIAL_THREE,
-	{ description = "moonglassaxe", station_tag = "celestial_station" }
+	{ description = "moonglassaxe", station_tag = "celestial_station" },
+	{ "CRAFTING_STATION", "TOOLS" }
 )
-SortAfter("moonglasshammer", "moonglasspickaxe")
+SortAfter("moonglasshammer", "moonglasspickaxe", "CRAFTING_STATION")
+SortAfter("moonglasshammer", "moonglasspickaxe", "TOOLS")
 
 ------------------------------------------------
 -- 防止改配方出问题的一个修复

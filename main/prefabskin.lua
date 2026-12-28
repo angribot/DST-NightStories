@@ -50,7 +50,7 @@ GLOBAL.moonglasspickaxe_northern_init_fn = function(inst)
 		return
 	end
 	set_moonglasspickaxe_bank(inst, "glasspickaxe_northern")
-	GlassicAPI.BasicInitFn(inst)
+	GA.Skins.BasicInitFn(inst)
 end
 
 GLOBAL.moonglasspickaxe_clear_fn = function(inst)
@@ -113,7 +113,7 @@ function GLOBAL.ns_dreadstonehat_init_fn(inst)
 		return
 	end
 
-	GlassicAPI.BasicInitFn(inst)
+	GA.Skins.BasicInitFn(inst)
 
 	inst:ListenForEvent("equipped", dreadstonehat_onequip)
 end
@@ -128,7 +128,7 @@ function GLOBAL.dreadstonehat_scrap_init_fn(inst)
 		return
 	end
 	set_dreadstonehat_bank(inst, "scraphat")
-	GlassicAPI.BasicInitFn(inst)
+	GA.Skins.BasicInitFn(inst)
 end
 
 local _dreadstonehat_clear_fn = GLOBAL.dreadstonehat_clear_fn
@@ -212,64 +212,42 @@ end
 
 ------------------------------------------------------------------------------
 
-GlassicAPI.SkinHandler.AddModSkins({
-	-- Civi
-	civi = {
-		"civi_none",
+local Register = GA.Skins.Register
+
+Register("civi", { { name = "civi_none" } })
+Register("armorskeleton", { { name = "armorskeleton_none", characters = { "civi" } } })
+Register("skeletonhat", { { name = "skeletonhat_glass", characters = { "civi" } } })
+Register("nightsword", { { name = "nightsword_lotus", characters = { "civi" } } })
+
+Register("miotan", { { name = "miotan_none" }, { name = "miotan_classic" } })
+Register("lantern", { { name = "lantern_mio", characters = { "miotan" } } })
+
+Register("dummy", { { name = "dummy_none" } })
+Register("raincoat", { { name = "raincoat_peggy", characters = { "dummy" } } })
+Register("eyebrellahat", { { name = "eyebrellahat_peggy", characters = { "dummy" } } })
+
+Register("dragonflychest", { { name = "dragonflychest_gingerbread" } })
+Register("hivehat", { { name = "hivehat_pigcrown" }, { name = "hivehat_pigcrown_willow" } })
+Register("alterguardianhat", {
+	{ name = "alterguardianhat_finger" },
+	{
+		name = "alterguardianhat_celestial",
+		owned = function()
+			local world = GLOBAL.TheWorld
+			return world ~= nil and world.IsCelestialScionDefeated ~= nil and world:IsCelestialScionDefeated()
+		end,
 	},
-	armorskeleton = {
-		{ name = "armorskeleton_none", exclusive_char = "civi" },
-	},
-	skeletonhat = {
-		{ name = "skeletonhat_glass", exclusive_char = "civi" },
-	},
-	nightsword = {
-		{ name = "nightsword_lotus", exclusive_char = "civi" },
-	},
-	-- Mio
-	miotan = {
-		"miotan_none",
-		"miotan_classic",
-	},
-	lantern = {
-		{ name = "lantern_mio", exclusive_char = "miotan" },
-	},
-	-- Dummy
-	dummy = {
-		"dummy_none",
-	},
-	raincoat = {
-		{ name = "raincoat_peggy", exclusive_char = "dummy" },
-	},
-	eyebrellahat = {
-		{ name = "eyebrellahat_peggy", exclusive_char = "dummy" },
-	},
-	-- Common
-	dragonflychest = { "dragonflychest_gingerbread" },
-	hivehat = { "hivehat_pigcrown", "hivehat_pigcrown_willow" },
-	alterguardianhat = {
-		"alterguardianhat_finger",
-		{
-			name = "alterguardianhat_celestial",
-			test_fn = function()
-				local world = GLOBAL.TheWorld
-				return world ~= nil and world.IsCelestialScionDefeated ~= nil and world:IsCelestialScionDefeated()
-			end,
-		},
-	},
-	wx78 = {
-		"wx78_potato",
-	},
-	krampus_sack = { "krampus_sack_invisible" },
-	dreadstonehat = { "dreadstonehat_scrap", "dreadstonehat_trans" },
-	-- Glassic items
-	cane = { "cane_glass", "cane_mossling" },
-	goldenaxe = { "goldenaxe_victorian" },
-	moonglassaxe = { "moonglassaxe_northern", "moonglassaxe_victorian" },
-	moonglasspickaxe = { "moonglasspickaxe_northern" },
-	moonglasshammer = { "moonglasshammer_forge" },
-	orangestaff = { "orangestaff_glass", "orangestaff_mossling" },
-	-- Lunar items
-	lunarplanthat = { "lunarplanthat_trans" },
-	lunarshadow = { "lunarshadow_yoru" },
 })
+Register("wx78", { { name = "wx78_potato" } })
+Register("krampus_sack", { { name = "krampus_sack_invisible" } })
+Register("dreadstonehat", { { name = "dreadstonehat_scrap" }, { name = "dreadstonehat_trans" } })
+
+Register("cane", { { name = "cane_glass" }, { name = "cane_mossling" } })
+Register("goldenaxe", { { name = "goldenaxe_victorian" } })
+Register("moonglassaxe", { { name = "moonglassaxe_northern" }, { name = "moonglassaxe_victorian" } })
+Register("moonglasspickaxe", { { name = "moonglasspickaxe_northern" } })
+Register("moonglasshammer", { { name = "moonglasshammer_forge" } })
+Register("orangestaff", { { name = "orangestaff_glass" }, { name = "orangestaff_mossling" } })
+
+Register("lunarplanthat", { { name = "lunarplanthat_trans" } })
+Register("lunarshadow", { { name = "lunarshadow_yoru" } })

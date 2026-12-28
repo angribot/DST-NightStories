@@ -8,7 +8,7 @@ local prefabs = {
 	"book_fx",
 }
 
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 local HARVEST_CANT_TAGS = { "INLIMBO" }
 
 local function ToggleDownfall(inst, reader)

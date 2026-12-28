@@ -40,11 +40,11 @@ PrefabFiles = {
 	"skilltree_respec_tool",
 }
 
-GlassicAPI.InitCharacterAssets("miotan", "FEMALE", Assets)
-GlassicAPI.InitCharacterAssets("dummy", "FEMALE", Assets)
-GlassicAPI.InitCharacterAssets("civi", "DUCK", Assets)
+GA.Assets.RegisterCharacter("miotan", "FEMALE")
+GA.Assets.RegisterCharacter("dummy", "FEMALE")
+GA.Assets.RegisterCharacter("civi", "DUCK")
 
-GlassicAPI.InitMinimapAtlas("ns_minimap", Assets)
+GA.Assets.RegisterMinimapAtlas("ns_minimap")
 
-GlassicAPI.RegisterItemAtlas("ns_inventoryimages", Assets)
-GlassicAPI.RegisterItemAtlas("hud/dummy_status_health", Assets)
+GA.Assets.RegisterItemAtlas("ns_inventoryimages")
+GA.Assets.RegisterItemAtlas("hud/dummy_status_health")

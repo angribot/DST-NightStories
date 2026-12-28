@@ -6,7 +6,7 @@ local ActionHandler = GLOBAL.ActionHandler
 local FrameEvent = GLOBAL.FrameEvent
 local State = GLOBAL.State
 
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 local cooking = require("cooking")
 local CorruptionUtil = require("nightstories/corruptionutil")
 

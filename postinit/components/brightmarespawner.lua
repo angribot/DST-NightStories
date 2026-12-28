@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local AMBIENT_GESTALT_SUPPRESSION_SEEDS = 100
 

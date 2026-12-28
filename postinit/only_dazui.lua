@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local DUMMY_TAG = "ns_builder_dummy"
 local SPAWNER_RADIUS = 120

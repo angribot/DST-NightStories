@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local function GetStackSize(item)
 	return item.components.stackable and item.components.stackable:StackSize() or 1

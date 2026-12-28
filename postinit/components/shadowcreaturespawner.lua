@@ -1,4 +1,4 @@
-local UpvalueUtil = GlassicAPI.UpvalueUtil
+local UpvalueUtil = require("glassicapi/upvalue")
 
 local function is_only_crystal_insanity(player)
 	local sources = player.components.sanity.inducedinsanity_sources

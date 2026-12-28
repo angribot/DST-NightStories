@@ -39,14 +39,15 @@ Assets = {
 	Asset("ATLAS", "images/hud/dummy_status_health.xml"),
 }
 
-AddModCharacter("miotan", "FEMALE")
-AddModCharacter("dummy", "FEMALE")
-AddModCharacter("civi", "MALE")
-
+modimport("main/glassicapi")
 modimport("main/tuning")
 modimport("main/strings")
 
-modimport("main/clothing")
 modimport("main/prefabskin")
+
+-- Glassic API scripts/glassicapi/internal/skins.lua:Register (4c09dcc): rejects the default skins that Mods In Menu lists in PREFAB_SKINS here
+AddModCharacter("miotan", "FEMALE")
+AddModCharacter("dummy", "FEMALE")
+AddModCharacter("civi", "MALE")
 
 modimport("postinit/widgets/templates")

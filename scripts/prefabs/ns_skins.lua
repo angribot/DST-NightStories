@@ -1,3 +1,5 @@
+local Skins = require("glassicapi").Skins
+
 local prefabs = {}
 -- characters
 table.insert(
@@ -114,7 +116,7 @@ table.insert(
 		build_name_override = "armor_skeleton_none",
 		init_fn = function(inst)
 			inst.foleysound = nil
-			GlassicAPI.BasicInitFn(inst)
+			Skins.BasicInitFn(inst)
 		end,
 		skin_tags = { "ARMORSKELETON", "GLASSIC" },
 	})
@@ -130,7 +132,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/skeletonhat_glass.zip"),
 			Asset("PKGREF", "anim/dynamic/skeletonhat_glass.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "SKELETONHAT", "GLASSIC" },
 	})
 )
@@ -182,7 +184,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/raincoat_peggy.zip"),
 			Asset("PKGREF", "anim/dynamic/raincoat_peggy.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "RAINCOAT", "PEGGY" },
 	})
 )
@@ -199,7 +201,6 @@ table.insert(
 			Asset("PKGREF", "anim/dynamic/dragonflychest_gingerbread.dyn"),
 			Asset("PKGREF", "anim/dynamic/dragonflychest_upgraded_gingerbread.dyn"),
 		},
-		-- init_fn = GlassicAPI.BasicInitFn,
 		init_fn = dragonflychest_gingerbread_init_fn,
 		build_name_override = "dragonflychest_gingerbread",
 		skin_tags = { "DRAGONFLYCHEST" },
@@ -216,7 +217,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/hivehat_pigcrown.zip"),
 			Asset("PKGREF", "anim/dynamic/hivehat_pigcrown.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "HIVEHAT" },
 	})
 )
@@ -231,7 +232,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/hivehat_pigcrown_willow.zip"),
 			Asset("PKGREF", "anim/dynamic/hivehat_pigcrown_willow.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "HIVEHAT" },
 	})
 )
@@ -246,7 +247,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/eyebrellahat_peggy.zip"),
 			Asset("PKGREF", "anim/dynamic/eyebrellahat_peggy.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "EYEBRELLAHAT", "PEGGY" },
 	})
 )
@@ -261,7 +262,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/alterguardianhat_finger.zip"),
 			Asset("PKGREF", "anim/dynamic/alterguardianhat_finger.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "ALTERGUARDIANHAT" },
 	})
 )
@@ -276,7 +277,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/alterguardianhat_celestial.zip"),
 			Asset("PKGREF", "anim/dynamic/alterguardianhat_celestial.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "ALTERGUARDIANHAT" },
 	})
 )
@@ -291,7 +292,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/goldenaxe_victorian.zip"),
 			Asset("PKGREF", "anim/dynamic/goldenaxe_victorian.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "GOLDENAXE", "VICTORIAN" },
 		release_group = 87,
 	})
@@ -307,7 +308,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/cane_glass.zip"),
 			Asset("PKGREF", "anim/dynamic/cane_glass.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "CANE", "GLASSIC" },
 		granted_items = { "orangestaff_glass" },
 	})
@@ -323,7 +324,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/glassaxe_northern.zip"),
 			Asset("PKGREF", "anim/dynamic/glassaxe_northern.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		build_name_override = "glassaxe_northern",
 		skin_tags = { "MOONGLASSAXE", "GLASSIC" },
 		release_group = 87,
@@ -340,7 +341,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/glassaxe_victorian.zip"),
 			Asset("PKGREF", "anim/dynamic/glassaxe_victorian.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		build_name_override = "glassaxe_victorian",
 		skin_tags = { "MOONGLASSAXE", "GLASSIC" },
 		release_group = 87,
@@ -357,7 +358,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/glasshammer_forge.zip"),
 			Asset("PKGREF", "anim/dynamic/glasshammer_forge.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		build_name_override = "glasshammer_forge",
 		skin_tags = { "MOONGLASSHAMMER", "GLASSIC" },
 		release_group = 87,
@@ -410,7 +411,7 @@ table.insert(
 			Asset("DYNAMIC_ANIM", "anim/dynamic/krampus_sack_invisible.zip"),
 			Asset("PKGREF", "anim/dynamic/krampus_sack_invisible.dyn"),
 		},
-		init_fn = GlassicAPI.BasicInitFn,
+		init_fn = Skins.BasicInitFn,
 		skin_tags = { "KRAMPUS_SACK", "GLASSIC" },
 	})
 )
@@ -491,7 +492,7 @@ table.insert(
 		},
 		init_fn = function(inst)
 			cane_init_fn(inst, "cane_mossling")
-			GlassicAPI.UpdateFloaterAnim(inst)
+			Skins.UpdateFloaterAnim(inst)
 		end,
 		skin_tags = { "CANE", "GLASSIC" },
 		granted_items = { "orangestaff_mossling" },
@@ -510,7 +511,7 @@ table.insert(
 		},
 		init_fn = function(inst)
 			orangestaff_init_fn(inst, "orangestaff_mossling")
-			GlassicAPI.UpdateFloaterAnim(inst)
+			Skins.UpdateFloaterAnim(inst)
 		end,
 		skin_sound = {
 			["preteleport"] = "dontstarve_DLC001/creatures/mossling/taunt",
