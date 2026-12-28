@@ -6,16 +6,17 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.0.3"
+version = "2.0.4"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- Civi 主动进入启蒙时不再刷新虚影
-- Civi 主动进入疯狂时不再刷新暗影生物
+- 适配新版本 Glassic API
 
 最近更新：
+- Civi 主动进入启蒙时不再刷新虚影
+- Civi 主动进入疯狂时不再刷新暗影生物
 - 完善澪的腐化施法判定
 - 调整恐惧锁链的特效
 - 修复收获的季节和 THE 潮涌作用位置错误的问题
@@ -34,10 +35,11 @@ changelog = zheng(
 - 移除便携式衣柜
 ]],
 	[[
-- Civi's Lunacy no longer spawns Gestalts
-- Civi's Insanity no longer spawns shadow creatures
+- Adapt to the new version of Glassic API
 
 Recent Changes:
+- Civi's Lunacy no longer spawns Gestalts
+- Civi's Insanity no longer spawns shadow creatures
 - Refine the casting checks of Mio's corruption
 - Adjust the Horror Chain effect
 - Fix the area affected by Season of Harvest and The Wetness
