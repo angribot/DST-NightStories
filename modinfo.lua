@@ -6,16 +6,18 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.0.2"
+version = "2.0.3"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 完善澪的腐化施法判定
-- 调整恐惧锁链的特效
+- Civi 主动进入启蒙时不再刷新虚影
+- Civi 主动进入疯狂时不再刷新暗影生物
 
 最近更新：
+- 完善澪的腐化施法判定
+- 调整恐惧锁链的特效
 - 修复收获的季节和 THE 潮涌作用位置错误的问题
 - Civi 的等级改为可自由配置的水晶共鸣
 - 澪吞噬附身暗影心房可获得梦魇之心
@@ -32,10 +34,12 @@ changelog = zheng(
 - 移除便携式衣柜
 ]],
 	[[
-- Refine the casting checks of Mio's corruption
-- Adjust the Horror Chain effect
+- Civi's Lunacy no longer spawns Gestalts
+- Civi's Insanity no longer spawns shadow creatures
 
 Recent Changes:
+- Refine the casting checks of Mio's corruption
+- Adjust the Horror Chain effect
 - Fix the area affected by Season of Harvest and The Wetness
 - Civi's levels become configurable Crystal Resonance sockets
 - Mio gains the Nightmare Heart by devouring a Possessed Shadow Atrium
