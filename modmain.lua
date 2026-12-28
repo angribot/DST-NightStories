@@ -49,6 +49,7 @@ local postinit = {
 	"components/playercontroller",
 	"components/sanity",
 	"components/sanityaura",
+	"components/shadowcreaturespawner",
 	"components/skilltreeupdater",
 	"components/spellcaster",
 	"components/trader",

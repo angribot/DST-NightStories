@@ -10,6 +10,10 @@ AddComponentPostInit("brightmarespawner", function(self)
 		local spawn_gestalt = UpvalueUtil.GetUpvalue(listener, spawn_path)
 		if spawn_gestalt then
 			UpvalueUtil.SetUpvalue(listener, spawn_path, function(player, ...)
+				local lunacy_sources = player.components.sanity.inducedlunacy_sources
+				if lunacy_sources and lunacy_sources.civi_crystals then
+					return
+				end
 				local inventory = player.components.inventory
 				local hat = inventory and inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HEAD)
 				-- Too Strong Fixed main/modules/enhanced_alterguardianhat.lua:OnEntityReplicated (d55d013): lets the crown's slots hold stacks of seeds
