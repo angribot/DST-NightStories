@@ -6,17 +6,23 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.0.6"
+version = "2.0.7"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- 能源种类可以决定月影的形态
+- 头盔不再锁定月影的形态
+- 月影手动改变形态更快
+- 提高月影的暗影等级
+- 修复骑乘时月影无法改变形态的问题
+- 修复月影有时无法召唤亮茄触手的问题
+
+最近更新：
 - 月影从纯粹辉煌和纯粹恐惧获得的充能减少
 - 月影的能源用完后需要手动补充
 - 修复武器化的颤音对月影无效的问题
-
-最近更新：
 - 改善与 Mods In Menu 的兼容性
 - 适配新版本 Glassic API
 - Civi 主动进入启蒙时不再刷新虚影
@@ -39,11 +45,17 @@ changelog = zheng(
 - 移除便携式衣柜
 ]],
 	[[
+- The type of energy can set Lunar Shadow's state
+- Helms no longer lock Lunar Shadow's state
+- Lunar Shadow switches state faster by hand
+- Raise Lunar Shadow's shadow level
+- Fix Lunar Shadow being unable to switch state while riding
+- Fix Lunar Shadow sometimes failing to summon Brightshade tentacles
+
+Recent Changes:
 - Lunar Shadow gains less charge from Pure Brilliance and Pure Horror
 - Lunar Shadow needs a manual refill once its slot is empty
 - Fix Weaponized Warble having no effect on Lunar Shadow
-
-Recent Changes:
 - Improve compatibility with Mods In Menu
 - Adapt to the new version of Glassic API
 - Civi's Lunacy no longer spawns Gestalts
