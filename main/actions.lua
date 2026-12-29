@@ -13,7 +13,7 @@ local CorruptionUtil = require("nightstories/corruptionutil")
 local NS_ACTIONS = {
 	GEMTRADE = Action({ priority = 3, mount_valid = true }),
 	LUNARSHADOWCHARGE = Action({ mount_valid = true }),
-	LUNARSHADOWSTATE = Action({ priority = 1, mount_valie = true, rmb = true }),
+	LUNARSHADOWSTATE = Action({ priority = 1, mount_valid = true, rmb = true }),
 	MIOFUEL = Action({ priority = 3, mount_valid = true }),
 	MIOCORRUPT = Action({ priority = 1, rmb = true, mount_valid = true }),
 	MIOPURIFY = Action({ priority = 1, rmb = true, mount_valid = true }),
