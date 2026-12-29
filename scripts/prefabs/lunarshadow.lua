@@ -237,31 +237,6 @@ local function get_current_battery(inst)
 	return inst.components.container:GetItemInSlot(1)
 end
 
-local function auto_refill(inst, prev_item_prefab)
-	if not inst.components.container:IsEmpty() then
-		return
-	end
-	local owner = inst.components.inventoryitem.owner
-	local inv = owner.components.inventory
-	local container = inst.components.container
-	local hat = inv and inv:GetEquippedItem(EQUIPSLOTS.HEAD)
-	local hat_container = hat and hat.prefab == "alterguardianhat" and hat.components.container
-	local item_fn = function(item)
-		return item.prefab == prev_item_prefab
-	end
-	local new_item = inv and inv:FindItem(item_fn)
-	if new_item then
-		inv:RemoveItem(new_item, true)
-		container:GiveItem(new_item)
-	elseif hat_container then
-		local new_hat_item = hat_container:FindItem(item_fn)
-		if new_hat_item then
-			hat_container:RemoveItem(new_hat_item, true)
-			container:GiveItem(new_hat_item)
-		end
-	end
-end
-
 local function can_consume_battery(inst)
 	local current_item = get_current_battery(inst)
 	if not current_item then
@@ -300,7 +275,6 @@ local function try_consume_battery(inst)
 		else
 			current_item:Remove()
 		end
-		auto_refill(inst, current_item.prefab)
 		return true
 	end
 end
