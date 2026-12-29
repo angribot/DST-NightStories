@@ -191,6 +191,8 @@ local function set_lunar(inst)
 		inst.components.damagetypebonus:RemoveBonus("lunar_aligned", inst, "lunarshadow")
 		inst.components.damagetypebonus:AddBonus("shadow_aligned", inst, TUNING.LUNARSHADOW.ALIGN_VS_MULT, "lunarshadow")
 		inst:AddComponent("lunarplant_tentacle_weapon")
+		-- Vanilla components/lunarplant_tentacle_weapon.lua:LunarPlant_Tentacle_Weapon (768999): learns its owner only from the weapon's equipped event
+		inst.components.lunarplant_tentacle_weapon:SetOwner(inst._owner)
 		inst:RemoveComponent("shadowlevel")
 		inst:RemoveTag("shadow_item")
 		refresh_bonus(inst)
