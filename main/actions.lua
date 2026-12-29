@@ -396,13 +396,11 @@ NS_ACTIONS.LUNARSHADOWCHARGE.fn = function(act)
 	local target = act.target
 	local item = act.invobject
 	local charges = 1
-	local sound = "aqol/new_test/gem"
+	local power = TUNING.LUNARSHADOW.BATTERIES[item.prefab]
+	local lunar = power > 0
 	if item.components.stackable then
 		local stacks = item.components.stackable:StackSize()
-		local single_charge = math.abs(TUNING.LUNARSHADOW.BATTERIES[item.prefab])
-		if TUNING.LUNARSHADOW.BATTERIES[item.prefab] < 0 then
-			sound = "dontstarve/common/nightmareAddFuel"
-		end
+		local single_charge = math.abs(power)
 		-- total is max uses
 		local max_change_needed = target.components.finiteuses.total - target.components.finiteuses:GetUses()
 		charges = math.clamp(math.ceil(max_change_needed / single_charge), 1, stacks)
@@ -411,7 +409,8 @@ NS_ACTIONS.LUNARSHADOWCHARGE.fn = function(act)
 		act.invobject:Remove()
 	end
 	target:ChargeWithItem(item, charges)
-	doer.SoundEmitter:PlaySound(sound)
+	target:SetLunarState(lunar)
+	doer.SoundEmitter:PlaySound(lunar and "aqol/new_test/gem" or "dontstarve/common/nightmareAddFuel")
 	return true
 end
 
@@ -569,24 +568,10 @@ AddComponentAction("USEITEM", "lunarshadowbattery", function(inst, doer, target,
 end)
 
 AddComponentAction("INVENTORY", "lunarshadowstate", function(inst, doer, actions, right)
-	local force_state
-	local hat = doer.replica.inventory:GetEquippedItem(EQUIPSLOTS.HEAD)
-	if hat and (hat.prefab == "lunarplanthat" or hat.prefab == "voidclothhat") then
-		force_state = true
-	end
 	local equipped = inst.replica.equippable and inst.replica.equippable:IsEquipped()
-	if not doer.components.playercontroller.isclientcontrollerattached and (right or doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)) then
-		if equipped then
-			if not force_state then
-				table.insert(actions, NS_ACTIONS.LUNARSHADOWSTATE)
-			end
-		else
-			table.insert(actions, NS_ACTIONS.LUNARSHADOWSTATE)
-		end
-	else
-		if equipped and not force_state then
-			table.insert(actions, NS_ACTIONS.LUNARSHADOWSTATE)
-		end
+	local controller = doer.components.playercontroller
+	if equipped or not controller.isclientcontrollerattached and (right or controller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)) then
+		table.insert(actions, NS_ACTIONS.LUNARSHADOWSTATE)
 	end
 end)
 
@@ -1052,17 +1037,7 @@ do
 	AddStategraphActionHandler("wilson_client", ActionHandler(action, preview.name, CanCast))
 end
 
-local lunarshadow_state = State({
-	name = "dostatebuild",
-
-	onenter = function(inst)
-		inst.sg:GoToState("dolongaction", 2)
-	end,
-})
-
 for _, sg in ipairs({ "wilson", "wilson_client" }) do
-	AddStategraphState(sg, lunarshadow_state)
-
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOFUEL, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOCORRUPT, "dolongaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MIOPURIFY, "dolongaction"))
@@ -1073,7 +1048,7 @@ for _, sg in ipairs({ "wilson", "wilson_client" }) do
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.MUTATETOTEM, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.TOGGLETOTEM, "doshortaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.LUNARSHADOWCHARGE, "doshortaction"))
-	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.LUNARSHADOWSTATE, "dostatebuild"))
+	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.LUNARSHADOWSTATE, "dolongaction"))
 	AddStategraphActionHandler(sg, ActionHandler(NS_ACTIONS.SPICE, "dolongaction"))
 end
 

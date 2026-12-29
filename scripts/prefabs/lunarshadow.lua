@@ -30,6 +30,16 @@ local function set_bonus_enabled(inst, enabled)
 	end
 end
 
+local HAT_STATES = {
+	lunarplanthat = true,
+	voidclothhat = false,
+}
+
+local function update_set_bonus(inst)
+	local hat = inst._owner.components.inventory:GetEquippedItem(EQUIPSLOTS.HEAD)
+	set_bonus_enabled(inst, hat ~= nil and HAT_STATES[hat.prefab] == inst.state:value())
+end
+
 local function set_bonus_owner(inst, owner)
 	if inst._owner ~= owner then
 		if inst._owner then
@@ -42,16 +52,12 @@ local function set_bonus_owner(inst, owner)
 		inst._owner = owner
 		if owner then
 			inst._onownerequip = function(owner, data)
-				if data then
-					if data.item and data.item.prefab == "lunarplanthat" then
-						set_bonus_enabled(inst, true)
-						inst:SetLunarState(true)
-					elseif data.item and data.item.prefab == "voidclothhat" then
-						set_bonus_enabled(inst, true)
-						inst:SetLunarState(false)
-					elseif data.eslot == EQUIPSLOTS.HEAD then
-						set_bonus_enabled(inst, false)
+				if data and data.eslot == EQUIPSLOTS.HEAD then
+					local state = HAT_STATES[data.item.prefab]
+					if state ~= nil and not owner.components.inventory.isloading then
+						inst:SetLunarState(state)
 					end
+					update_set_bonus(inst)
 				end
 			end
 			inst._onownerunequip = function(owner, data)
@@ -62,16 +68,7 @@ local function set_bonus_owner(inst, owner)
 			inst:ListenForEvent("equip", inst._onownerequip, owner)
 			inst:ListenForEvent("unequip", inst._onownerunequip, owner)
 
-			local hat = owner.components.inventory:GetEquippedItem(EQUIPSLOTS.HEAD)
-			if hat then
-				if hat.prefab == "lunarplanthat" then
-					set_bonus_enabled(inst, true)
-					inst:SetLunarState(true)
-				elseif hat.prefab == "voidclothhat" then
-					set_bonus_enabled(inst, true)
-					inst:SetLunarState(false)
-				end
-			end
+			update_set_bonus(inst)
 		end
 	end
 end
@@ -151,13 +148,7 @@ end
 
 local function refresh_bonus(inst)
 	if inst._owner then
-		local inv = inst._owner.components.inventory
-		local hat = inv and inv:GetEquippedItem(EQUIPSLOTS.HEAD)
-		if hat and hat.prefab == (inst.state:value() and "lunarplanthat" or "voidclothhat") then
-			set_bonus_enabled(inst, true)
-		else
-			set_bonus_enabled(inst, false)
-		end
+		update_set_bonus(inst)
 		inst._owner:PushEvent("equip", { item = inst, eslot = EQUIPSLOTS.HANDS, no_animation = true })
 	end
 end
@@ -224,15 +215,8 @@ local function set_lunarstate(inst, islunar)
 	end
 end
 
-local function validate_battery_value(inst, battery_prefab, set_state)
-	if battery_prefab then
-		local power = TUNING.LUNARSHADOW.BATTERIES[battery_prefab]
-		-- if set_state then
-		--	 set_lunarstate(inst, power > 0)
-		-- end
-		return math.abs(power)
-	end
-	return 0
+local function get_battery_power(battery)
+	return math.abs(TUNING.LUNARSHADOW.BATTERIES[battery.prefab])
 end
 
 local function get_current_battery(inst)
@@ -244,7 +228,7 @@ local function can_consume_battery(inst)
 	if not current_item then
 		return
 	end
-	local power = validate_battery_value(inst, current_item.prefab)
+	local power = get_battery_power(current_item)
 	-- total is max uses
 	return inst.components.finiteuses.total - inst.components.finiteuses:GetUses() >= power
 end
@@ -269,7 +253,7 @@ local function try_consume_battery(inst)
 		return
 	end
 	-- total is max uses
-	local power = validate_battery_value(inst, current_item.prefab)
+	local power = get_battery_power(current_item)
 	if inst.components.finiteuses.total - inst.components.finiteuses:GetUses() >= power then
 		inst:ChargeWithItem(current_item)
 		if current_item.components.stackable then
@@ -386,7 +370,7 @@ end
 
 local function charge_with_item(inst, battery, amount)
 	amount = amount or 1
-	local power = validate_battery_value(inst, battery.prefab, true)
+	local power = get_battery_power(battery)
 	inst.components.finiteuses:Repair(power * amount)
 	set_buffed_atks(inst, inst.buffed_atks + power * amount)
 	if inst.isbroken:value() then
@@ -415,6 +399,7 @@ local function on_battery_change(inst, data)
 			inst.try_charge_task = inst:DoPeriodicTask(1, try_charge_task, math.random(30) * FRAMES)
 		end
 		inst.slotempty:set(false)
+		set_lunarstate(inst, TUNING.LUNARSHADOW.BATTERIES[data.item.prefab] > 0)
 	else
 		inst.slotempty:set(true)
 	end
