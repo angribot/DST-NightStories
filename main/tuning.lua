@@ -136,7 +136,7 @@ TUNING.LUNARSHADOW = {
 		horrorfuel = -40,
 		darkcrystal = -50,
 	},
-	SHADOW_LEVEL = 2,
+	SHADOW_LEVEL = 3,
 }
 
 -- HORROR CHAIN
