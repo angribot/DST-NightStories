@@ -279,19 +279,29 @@ local function try_consume_battery(inst)
 	end
 end
 
-local function do_consume(inst)
+-- Vanilla components/weapon.lua:Weapon:OnAttack (768999): applies both wear multipliers, but not while finiteuses ignores combat durability loss
+local function get_attack_wear(inst, attacker)
+	local wear = inst.components.weapon.attackwearmultipliers:Get()
+	if attacker ~= nil and attacker:IsValid() and attacker.components.efficientuser ~= nil then
+		wear = wear * attacker.components.efficientuser:GetMultiplier(ACTIONS.ATTACK)
+	end
+	return wear
+end
+
+local function do_consume(inst, attacker)
 	local finiteuses = inst.components.finiteuses
 	local uses = finiteuses:GetUses()
-	finiteuses:Use(1)
+	local wear = get_attack_wear(inst, attacker)
+	finiteuses:Use(wear)
 	if finiteuses:GetUses() < uses then
-		set_buffed_atks(inst, inst.buffed_atks - 1)
+		set_buffed_atks(inst, inst.buffed_atks - wear)
 		try_consume_battery(inst)
 	end
 end
 
 local target_testfn = Utils.TargetTestFn
 local function onattack(inst, attacker, target)
-	do_consume(inst)
+	do_consume(inst, attacker)
 	if target and target:IsValid() then
 		local spark = SpawnPrefab("hitsparks_fx")
 		if inst.state:value() then
