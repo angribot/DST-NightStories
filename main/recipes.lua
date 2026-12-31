@@ -299,36 +299,3 @@ AddRecipe2(
 )
 SortAfter("moonglasshammer", "moonglasspickaxe", "CRAFTING_STATION")
 SortAfter("moonglasshammer", "moonglasspickaxe", "TOOLS")
-
-------------------------------------------------
--- 防止改配方出问题的一个修复
-------------------------------------------------
-local function clear_nounlock_recipes(inst)
-	if inst.components.builder then
-		local recipes = inst.components.builder.recipes
-		if recipes then
-			for i = #recipes, 1, -1 do
-				local recipe = GLOBAL.AllRecipes[recipes[i]]
-				if recipe and recipe.nounlock then
-					table.remove(recipes, i)
-				end
-			end
-		end
-	end
-end
-
-AddPlayerPostInit(function(inst)
-	if not GLOBAL.TheWorld.ismastersim then
-		return
-	end
-
-	local onload = inst.OnLoad
-	---@diagnostic disable-next-line
-	inst.OnLoad = function(inst, ...)
-		if onload then
-			onload(inst, ...)
-		end
-		clear_nounlock_recipes(inst)
-	end
-	clear_nounlock_recipes(inst)
-end)
