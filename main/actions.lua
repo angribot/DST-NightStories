@@ -419,7 +419,7 @@ local MIO_FUEL_ACTION_TAGS = { "CAVE_fueled", "BURNABLE_fueled", "WORMLIGHT_fuel
 local function fuel_action_testfn(target, item)
 	local book_uses = book_fuel_uses[target.prefab]
 	if book_uses then
-		return book_uses[item.prefab] ~= nil
+		return book_uses[item.prefab] ~= nil and target:HasTag("finiteusesrepairable")
 	end
 	return target:HasAnyTag(MIO_FUEL_ACTION_TAGS) or fuel_action_prefabs[target.prefab]
 end
