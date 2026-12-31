@@ -1,5 +1,6 @@
 local PRIORITY = 2
 
+-- Vanilla prefabs/foodbuffs.lua:OnTimerDone (768999): local to its file, so the separate buff needs a copy
 local function on_timer_done(inst, data)
 	if data.name == "buffover" then
 		inst.components.debuff:Stop()
@@ -16,13 +17,13 @@ local function on_attached(inst, target, followsymbol, followoffset, duration)
 	-- Vanilla components/debuffable.lua:Debuffable:OnLoad (768999): attaches a saved buff without data, after its timer has loaded
 	if duration ~= nil then
 		inst.components.timer:StartTimer("buffover", duration)
-		if target.components.moistureimmunity == nil then
-			target:PushEvent("foodbuffattached", { buff = "ANNOUNCE_ATTACH_BUFF_MOISTUREIMMUNITY", priority = PRIORITY })
-		end
 	end
 
 	if target.components.moistureimmunity == nil then
 		target:AddComponent("moistureimmunity")
+		if duration ~= nil then
+			target:PushEvent("foodbuffattached", { buff = "ANNOUNCE_ATTACH_BUFF_MOISTUREIMMUNITY", priority = PRIORITY })
+		end
 	end
 	target.components.moistureimmunity:AddSource(inst)
 end
