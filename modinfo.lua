@@ -6,80 +6,32 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.0.8"
+version = "2.1.0"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- 灵魂剥离 Ⅱ 改在暗影术基座解锁
-- 调整达米的死亡掉落物
-
-最近更新：
-- 能源种类可以决定月影的形态
-- 头盔不再锁定月影的形态
-- 月影手动改变形态更快
-- 提高月影的暗影等级
-- 修复骑乘时月影无法改变形态的问题
-- 修复月影有时无法召唤亮茄触手的问题
-- 月影从纯粹辉煌和纯粹恐惧获得的充能减少
-- 月影的能源用完后需要手动补充
-- 修复武器化的颤音对月影无效的问题
-- 改善与 Mods In Menu 的兼容性
-- 适配新版本 Glassic API
-- Civi 主动进入启蒙时不再刷新虚影
-- Civi 主动进入疯狂时不再刷新暗影生物
-- 完善澪的腐化施法判定
-- 调整恐惧锁链的特效
-- 修复收获的季节和 THE 潮涌作用位置错误的问题
-- Civi 的等级改为可自由配置的水晶共鸣
-- 澪吞噬附身暗影心房可获得梦魇之心
-- 澪拥有梦魇之心后可以腐化部分 Boss 和暗影造物，并转化枯萎器官
-- 澪的加速改为消耗储存的梦魇值
-- 澪可以净化和腐化国王魔杖
-- 黑洞法杖改在暗影术基座制作
-- 调整月影、月光粉和梦魇之力的战斗平衡
-- 重做月影、黑洞法杖、恐惧锁链、影背包、友爱戒指和魔术礼装的外观
-- 新增月影皮肤“夜鹭”
-- 重绘角色立绘、头像和名字
-- 重绘 WX-78 的“农作物”皮肤
-- 全面提升角色、物品、建筑和特效的清晰度
-- 移除便携式衣柜
+- 澪吃下噩梦燃料或纯粹恐惧后免疫潮湿
+- 澪加速时身上干得更快
+- 澪潮湿时梦魇值消耗加倍
+- 澪不再自动烘干装备
+- 澪可以手动为寒冰护符和晨星锤充能
+- 澪不再为恐惧锁链、暗影收割者、亮茄剑和亮茄魔杖自动充能
+- 修复螺旋桨自动充能恢复量过低的问题
+- 修复澪为满耐久的书和南瓜灯充能时浪费燃料的问题
+- 修复部分旧存档中黑洞法杖仍显示为已学会的问题
 ]],
 	[[
-- Soul Split Ⅱ is unlocked at the Shadowcraft Plinth
-- Adjust Dummy's death drop
-
-Recent Changes:
-- The type of energy can set Lunar Shadow's state
-- Helms no longer lock Lunar Shadow's state
-- Lunar Shadow switches state faster by hand
-- Raise Lunar Shadow's shadow level
-- Fix Lunar Shadow being unable to switch state while riding
-- Fix Lunar Shadow sometimes failing to summon Brightshade tentacles
-- Lunar Shadow gains less charge from Pure Brilliance and Pure Horror
-- Lunar Shadow needs a manual refill once its slot is empty
-- Fix Weaponized Warble having no effect on Lunar Shadow
-- Improve compatibility with Mods In Menu
-- Adapt to the new version of Glassic API
-- Civi's Lunacy no longer spawns Gestalts
-- Civi's Insanity no longer spawns shadow creatures
-- Refine the casting checks of Mio's corruption
-- Adjust the Horror Chain effect
-- Fix the area affected by Season of Harvest and The Wetness
-- Civi's levels become configurable Crystal Resonance sockets
-- Mio gains the Nightmare Heart by devouring a Possessed Shadow Atrium
-- Mio with the Nightmare Heart can corrupt some bosses and shadow creations, and transmute Blighted organs
-- Mio's boost runs on stored Nightmare
-- Mio can purify and corrupt the King's Staff
-- The Blackhole Staff is crafted at the Shadowcraft Plinth
-- Rebalance Lunar Shadow, Lunar Powder, and Power of Nightmare
-- Redesign Lunar Shadow, the Blackhole Staff, Horror Chain, Night Pack, Ring of Friendship, and Magic Dress
-- Add the Night Heron skin for Lunar Shadow
-- Redraw character portraits, avatars, and names
-- Redraw WX-78's Crop skin
-- Sharpen characters, items, structures, and visual effects
-- Remove the Portable Wardrobe
+- Mio becomes immune to wetness after eating Nightmare Fuel or Pure Horror
+- Mio dries off faster while boosted
+- Mio's Nightmare drains twice as fast while she is wet
+- Mio no longer dries her gear automatically
+- Mio can refuel the Chilled Amulet and Morning Star by hand
+- Mio no longer refuels the Horror Chain, Shadow Reaper, Brightshade Sword, and Brightshade Staff automatically
+- Fix the Iron Wind regaining too little from automatic refueling
+- Fix Mio wasting fuel on full books and Pumpkin Lanterns
+- Fix the Blackhole Staff still showing as learned in some old saves
 ]]
 )
 description = zheng("版本: ", "Version: ")
