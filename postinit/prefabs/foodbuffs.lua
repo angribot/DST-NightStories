@@ -1,19 +1,29 @@
+local function set_duration(inst, duration)
+	local timer = inst.components.timer
+	timer:StopTimer("buffover")
+	timer:StartTimer("buffover", duration)
+end
+
 AddPrefabPostInit("buff_moistureimmunity", function(inst)
 	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
 	local debuff = inst.components.debuff
-	local ondetached = debuff.ondetachedfn
-	debuff:SetDetachedFn(function(inst, target)
-		-- Vanilla prefabs/foodbuffs.lua:moisture_attach (768999): adds no immunity to creatures tagged wet
-		if target.components.moistureimmunity ~= nil then
-			target.components.moistureimmunity:RemoveSource(inst)
+	local onattached, onextended = debuff.onattachedfn, debuff.onextendedfn
+
+	debuff:SetAttachedFn(function(inst, target, followsymbol, followoffset, duration)
+		onattached(inst, target)
+		if duration ~= nil then
+			set_duration(inst, duration)
 		end
-		-- Vanilla prefabs/foodbuffs.lua:MakeBuff (768999): announces the end even while another source keeps the target immune
-		if target.components.moistureimmunity ~= nil then
-			inst:Remove()
-		else
-			ondetached(inst, target)
+	end)
+
+	debuff:SetExtendedFn(function(inst, target, followsymbol, followoffset, duration)
+		local left = inst.components.timer:GetTimeLeft("buffover")
+		if duration == nil then
+			onextended(inst, target)
+			duration = TUNING.BUFF_MOISTUREIMMUNITY_DURATION
 		end
+		set_duration(inst, math.max(left, duration))
 	end)
 end)

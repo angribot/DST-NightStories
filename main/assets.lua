@@ -16,7 +16,6 @@ PrefabFiles = {
 	"blackholestaff",
 	"book_wetness",
 	"buff_glash",
-	"buff_nightfuel",
 	"chesspiece_headuck",
 	"civi_crystal",
 	"civi",

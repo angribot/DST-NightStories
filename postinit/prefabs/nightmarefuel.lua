@@ -21,10 +21,8 @@ local FUEL_PREFAB_MULT = {
 
 local SCALE = 0.4
 local function oneaten(food, eater)
-	if not eater:HasTag("wet") then
-		local moisture = eater.components.moisture and eater.components.moisture:GetMoisture() or 0
-		eater:AddDebuff("buff_nightfuel", "buff_nightfuel", TUNING.BUFF_NIGHTFUEL_DURATION * FUEL_PREFAB_MULT[food.prefab] - moisture)
-	end
+	local moisture = eater.components.moisture and eater.components.moisture:GetMoisture() or 0
+	eater:AddDebuff("buff_moistureimmunity", "buff_moistureimmunity", TUNING.BUFF_NIGHTFUEL_DURATION * FUEL_PREFAB_MULT[food.prefab] - moisture)
 	if eater.prefab == "miotan" then
 		eater:ChangeNightmare(TUNING.MIOTAN_NIGHTMARE_PER_FUEL * FUEL_PREFAB_MULT[food.prefab])
 		local fx = GLOBAL.SpawnPrefab("statue_transition")
