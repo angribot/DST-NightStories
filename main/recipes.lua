@@ -137,17 +137,17 @@ AddCharacterRecipe("dummy_soulsplit_1", { Ingredient(CHARACTER_INGREDIENT.HEALTH
 	actionstr = "SOULSPLIT",
 })
 
-AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.HEALTH, 60, nil, nil, "decrease_sanity.tex") }, TECH.LOST, {
+AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.HEALTH, 60, nil, nil, "decrease_sanity.tex") }, TECH.SHADOWFORGING_TWO, {
 	builder_tag = "ns_builder_dummy",
+	station_tag = "shadow_forge",
+	force_hint = true,
 	product = "horrorfuel",
 	nameoverride = "dummy_soulsplit_2",
 	description = "dummy_soulsplit_2",
 	actionstr = "SOULSPLIT",
-	canbuild = function(recipe, builder)
-		return builder:HasTag("ns_builder_dummy") and GLOBAL.TheWorld._atriumgate_repaired
-	end,
-})
+}, { "CRAFTING_STATION" })
 SortAfter("dummy_soulsplit_2", "dummy_soulsplit_1", "CHARACTER")
+SortAfter("dummy_soulsplit_2", "slingshot_handle_voidcloth", "CRAFTING_STATION")
 
 -- 梦魇之力 --
 local shadowglash = AddCharacterRecipe(

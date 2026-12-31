@@ -1,37 +1,3 @@
-local function SyncAtriumGateProgress(inst, shardid)
-	GLOBAL.SendModRPCToShard(GLOBAL.GetShardModRPC("nightstories", "atriumgateprogress"), shardid, inst._atriumgate_repaired)
-end
-
-local function UnlockSoulSplitRecipe(inst, player)
-	if inst._atriumgate_repaired and player:HasTag("ns_builder_dummy") and player.components.builder ~= nil then
-		player.components.builder:AddRecipe("dummy_soulsplit_2")
-		player:PushEvent("unlockrecipe")
-	end
-end
-
-local function SetAtriumGateRepaired(inst)
-	if inst._atriumgate_repaired then
-		return
-	end
-
-	inst._atriumgate_repaired = true
-	for _, player in ipairs(GLOBAL.AllPlayers) do
-		UnlockSoulSplitRecipe(inst, player)
-	end
-	SyncAtriumGateProgress(inst)
-end
-
-AddShardModRPCHandler("nightstories", "atriumgateprogress", function(shardid, repaired)
-	local world = GLOBAL.TheWorld
-	if world ~= nil and world.SetAtriumGateRepaired ~= nil then
-		if repaired == true then
-			world:SetAtriumGateRepaired()
-		elseif world._atriumgate_repaired then
-			SyncAtriumGateProgress(world, shardid)
-		end
-	end
-end)
-
 local function SyncCelestialScionProgress(inst, shardid)
 	GLOBAL.SendModRPCToShard(GLOBAL.GetShardModRPC("nightstories", "celestialscionprogress"), shardid, inst._celestialscion_defeated)
 end
@@ -71,43 +37,10 @@ local on_shard_connected = GLOBAL.Shard_OnShardConnected
 function GLOBAL.Shard_OnShardConnected(shardid, ...)
 	on_shard_connected(shardid, ...)
 	local world = GLOBAL.TheWorld
-	if world ~= nil and world.SetAtriumGateRepaired ~= nil then
-		SyncAtriumGateProgress(world, shardid)
-	end
 	if world ~= nil and world.SetCelestialScionDefeated ~= nil then
 		SyncCelestialScionProgress(world, shardid)
 	end
 end
-
-AddPrefabPostInit("world", function(inst)
-	if not inst.ismastersim then
-		return
-	end
-
-	inst._atriumgate_repaired = false
-	inst.SetAtriumGateRepaired = SetAtriumGateRepaired
-
-	local onsave = inst.OnSave
-	inst.OnSave = function(inst, data, ...)
-		data.atriumgate_repaired = inst._atriumgate_repaired or nil
-		if onsave ~= nil then
-			return onsave(inst, data, ...)
-		end
-	end
-
-	local onload = inst.OnLoad
-	inst.OnLoad = function(inst, data, ...)
-		if data ~= nil and data.atriumgate_repaired then
-			inst:SetAtriumGateRepaired()
-		end
-		if onload ~= nil then
-			return onload(inst, data, ...)
-		end
-	end
-
-	inst:ListenForEvent("ms_playerjoined", UnlockSoulSplitRecipe)
-	inst:DoTaskInTime(0, SyncAtriumGateProgress)
-end)
 
 AddPrefabPostInit("world", function(inst)
 	inst.IsCelestialScionDefeated = IsCelestialScionDefeated
