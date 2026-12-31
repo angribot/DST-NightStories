@@ -41,12 +41,6 @@ NS_ACTIONS.LUNARSHADOWCHARGE.str = STRINGS.ACTIONS.LUNARSHADOWCHARGE
 NS_ACTIONS.LUNARSHADOWSTATE.str = STRINGS.ACTIONS.LUNARSHADOWSTATE
 NS_ACTIONS.SPICE.str = STRINGS.ACTIONS.SPICE
 
--- NS_ACTIONS.MIOFUEL.stroverridefn = function(act)
--- 	if act.invobject then
--- 		return act.invobject:GetIsWet() and STRINGS.ACTIONS.ADDWETFUEL or STRINGS.ACTIONS.ADDFUEL
--- 	end
--- end
-
 local function is_shadowpoof(act)
 	local doer = act.doer
 	return doer ~= nil and doer.CanShadowpoof ~= nil and doer:CanShadowpoof(act.invobject)
@@ -133,6 +127,8 @@ local fuel_action_prefabs = {
 	pumpkin_lantern = true,
 	ironwind = true, -- Volcano Biome MOD
 	purpleamulet = true,
+	blueamulet = true,
+	nightstick = true,
 }
 
 for i = 1, 8 do
@@ -149,18 +145,19 @@ local function use_fuel(item, target, doer)
 	local book_uses = book_fuel_uses[target.prefab]
 	if book_uses then
 		local uses = book_uses[item.prefab]
-		if uses and target.components.finiteuses then
-			target.components.finiteuses:Repair(uses)
+		local finiteuses = target.components.finiteuses
+		if uses and finiteuses and finiteuses:GetPercent() < 1 then
+			finiteuses:Repair(uses)
 			doer.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
 			return true
 		end
 		return false
 	end
 
-	local wetmult = item:GetIsWet() and TUNING.WET_FUEL_PENALTY or 1
 	local fueled = target.components.fueled
+	local perishable = target.components.perishable
 	if fueled then
-		fueled:DoDelta(item.components.fuel.fuelvalue * fueled.bonusmult * wetmult, doer)
+		fueled:DoDelta(item.components.fuel.fuelvalue * fueled.bonusmult, doer)
 		if fuel_action_prefabs[target.prefab] then
 			doer.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
 		end
@@ -168,23 +165,17 @@ local function use_fuel(item, target, doer)
 			fueled.ontakefuelfn(target)
 		end
 		return true
-	elseif target.components.perishable then
-		target.components.perishable:SetPercent(target.components.perishable:GetPercent() + item.components.fuel.fuelvalue / TUNING.LANTERN_LIGHTTIME * wetmult)
+	elseif perishable and perishable:GetPercent() < 1 then
+		perishable:SetPercent(perishable:GetPercent() + item.components.fuel.fuelvalue / TUNING.LANTERN_LIGHTTIME)
 		return true
 	end
 end
 
 NS_ACTIONS.MIOFUEL.fn = function(act)
-	if act.doer.components.inventory then
-		local fuel = act.doer.components.inventory:RemoveItem(act.invobject)
-		if fuel then
-			if use_fuel(fuel, act.target, act.doer) then
-				fuel:Remove()
-				return true
-			else
-				act.doer.components.inventory:GiveItem(fuel)
-			end
-		end
+	local inventory = act.doer.components.inventory
+	if inventory and use_fuel(act.invobject, act.target, act.doer) then
+		inventory:RemoveItem(act.invobject):Remove()
+		return true
 	end
 end
 

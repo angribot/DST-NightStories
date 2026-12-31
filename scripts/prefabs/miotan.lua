@@ -160,13 +160,7 @@ end
 
 local function check_fuel(inst, data)
 	local num = data.cost or 1
-	local override_fuel = data.override_fuel
-	if override_fuel then
-		if count_fuel(inst, override_fuel) >= num then
-			return override_fuel, 1
-		end
-		return
-	elseif count_fuel(inst, "nightmarefuel") >= num then
+	if count_fuel(inst, "nightmarefuel") >= num then
 		return "nightmarefuel", FUELMULT["nightmarefuel"]
 	elseif count_fuel(inst, "horrorfuel") >= num then
 		return "horrorfuel", FUELMULT["horrorfuel"]
@@ -254,17 +248,13 @@ local AUTO_REFUEL_TABLE = {
 		},
 		boat = {
 			boat_lantern = { trigger = 1 },
-			ironwind = { trigger = 2, cost = 2 },
+			ironwind = { trigger = 2, bonus = 2, cost = 2 },
 		},
 	},
 	FINITEUSES = {
 		player = {
 			orangestaff = { trigger = 1 },
 			orangeamulet = { trigger = 50, bonus = 50 },
-			horrorchain = { trigger = 100, bonus = 100, override_fuel = "horrorfuel" },
-			voidcloth_scythe = { trigger = 100, bonus = 100, override_fuel = "horrorfuel" },
-			sword_lunarplant = { trigger = 100, bonus = 100, override_fuel = "purebrilliance" },
-			staff_lunarplant = { trigger = 25, bonus = 25, override_fuel = "purebrilliance" },
 		},
 	},
 }
