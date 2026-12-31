@@ -130,34 +130,6 @@ local function pay_shadowpoof(inst, staff)
 	return false
 end
 
-local function set_moisture(table)
-	for _, v in pairs(table) do
-		if (v.components.equippable and v.components.equippable:IsEquipped()) and (v.components.inventoryitem and v.components.inventoryitem:IsWet()) then
-			v.components.inventoryitemmoisture:SetMoisture(0)
-		end
-	end
-end
-
-local function dry_equipment(inst)
-	local inv = inst.components.inventory
-	if not inv then
-		return
-	end
-
-	local eslots = inv.equipslots
-	if eslots then
-		set_moisture(eslots)
-	end
-
-	local boat_container = get_boat_container(inst)
-	if boat_container then
-		if boat_container.boatequipslots then
-			set_moisture(boat_container.boatequipslots)
-		end
-		set_moisture(boat_container.slots)
-	end
-end
-
 local function check_fuel(inst, data)
 	local num = data.cost or 1
 	if count_fuel(inst, "nightmarefuel") >= num then
@@ -314,9 +286,10 @@ local function auto_refuel(inst)
 end
 
 local function on_boost(inst)
-	if not inst._dry_task then
+	if not inst:HasTag("mio_boosted_task") then
 		inst:AddTag("mio_boosted_task")
-		inst._dry_task = inst:DoPeriodicTask(0, dry_equipment)
+		local moisture = inst.components.moisture
+		moisture.baseDryingRate = moisture.baseDryingRate + TUNING.MIOTAN_BOOST_DRYING_RATE
 	end
 	local heart = inst:HasNightmareHeart()
 	local speed = heart and TUNING.MIOTAN_HEART_RUN_SPEED or TUNING.MIOTAN_RUN_SPEED
@@ -335,8 +308,8 @@ end
 
 local function end_boost(inst)
 	inst:RemoveTag("mio_boosted_task")
-	inst._dry_task:Cancel()
-	inst._dry_task = nil
+	local moisture = inst.components.moisture
+	moisture.baseDryingRate = moisture.baseDryingRate - TUNING.MIOTAN_BOOST_DRYING_RATE
 	inst.components.playerspeedmult:RemoveSpeedMult("miotan_boost")
 	inst.components.temperature.mintemp = TUNING.MIN_ENTITY_TEMP
 	inst.components.temperature.maxtemp = TUNING.MAX_ENTITY_TEMP
@@ -418,9 +391,10 @@ local function set_nightmare(inst, value, covered, heart, feedback)
 	end
 	classified.nightmare:set(value)
 	classified.underqueentorch:set(covered)
-	if boosted and (not inst._dry_task or tier_changed) then
+	local was_boosted = inst:HasTag("mio_boosted_task")
+	if boosted and (not was_boosted or tier_changed) then
 		on_boost(inst)
-	elseif not boosted and inst._dry_task then
+	elseif not boosted and was_boosted then
 		end_boost(inst)
 	end
 	local pulse = feedback == "pulse" and value ~= old and (value > old and 1 or 2) or nil
@@ -452,13 +426,18 @@ local function reset_coverage(inst)
 	update_nightmare(inst, inst:GetNightmare(), nil, "snapshot")
 end
 
-local function on_long_update(inst, dt)
+local function drain_nightmare(inst, amount)
 	local covered = FindClosestQueenTorch(inst) ~= nil
-	return set_nightmare(inst, inst:GetNightmare() - (covered and 0 or math.floor(dt)), covered)
+	return set_nightmare(inst, inst:GetNightmare() - (covered and 0 or amount), covered)
+end
+
+local function on_long_update(inst, dt)
+	drain_nightmare(inst, math.floor(dt))
 end
 
 local function on_update(inst)
-	if on_long_update(inst, 1) then
+	local wet = inst.components.moisture:GetMoisture() >= TUNING.MOISTURE_WET_THRESHOLD
+	if drain_nightmare(inst, wet and TUNING.MIOTAN_WET_NIGHTMARE_DRAIN or 1) then
 		auto_refuel(inst)
 	end
 end
