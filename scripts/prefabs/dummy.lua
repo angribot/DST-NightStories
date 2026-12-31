@@ -188,9 +188,9 @@ local function on_death(inst, data)
 	if inst:HasTag("playerghost") then
 		return
 	end
-	local deathprefab = inst.components.builder:KnowsRecipe("dummy_soulsplit_2") and "horrorfuel" or "nightmarefuel"
 	if inst.death_task == nil then
 		inst.death_task = inst:DoTaskInTime(2, function(inst)
+			local deathprefab = inst.components.builder:KnowsRecipe("dummy_soulsplit_2") and "horrorfuel" or "nightmarefuel"
 			SpawnPrefab(deathprefab).Transform:SetPosition(inst:GetPosition():Get())
 			inst.death_task = nil
 		end)
