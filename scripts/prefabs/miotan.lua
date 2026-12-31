@@ -130,8 +130,7 @@ local function pay_shadowpoof(inst, staff)
 	return false
 end
 
-local function check_fuel(inst, data)
-	local num = data.cost or 1
+local function check_fuel(inst, num)
 	if count_fuel(inst, "nightmarefuel") >= num then
 		return "nightmarefuel", FUELMULT["nightmarefuel"]
 	elseif count_fuel(inst, "horrorfuel") >= num then
@@ -204,29 +203,29 @@ end
 local AUTO_REFUEL_TABLE = {
 	FUELED = {
 		player = {
-			armorskeleton = { trigger = 1 },
-			lantern = { trigger = 1 },
-			lighter = { trigger = 1 },
-			minerhat = { trigger = 1 },
-			molehat = { trigger = 2, bonus = 2, cost = 2 },
-			nightstick = { trigger = 1 },
-			thurible = { trigger = 1 },
-			yellowamulet = { trigger = 1 },
-			purpleamulet = { trigger = 1 },
-			blueamulet = { trigger = 1 },
-			tophat = { trigger = 1 },
-			nightpack = { trigger = 1 },
-			bottlelantern = { trigger = 1 },
+			armorskeleton = { cost = 1 },
+			lantern = { cost = 1 },
+			lighter = { cost = 1 },
+			minerhat = { cost = 1 },
+			molehat = { cost = 2 },
+			nightstick = { cost = 1 },
+			thurible = { cost = 1 },
+			yellowamulet = { cost = 1 },
+			purpleamulet = { cost = 1 },
+			blueamulet = { cost = 1 },
+			tophat = { cost = 1 },
+			nightpack = { cost = 1 },
+			bottlelantern = { cost = 1 },
 		},
 		boat = {
-			boat_lantern = { trigger = 1 },
-			ironwind = { trigger = 2, bonus = 2, cost = 2 },
+			boat_lantern = { cost = 1 },
+			ironwind = { cost = 2 },
 		},
 	},
 	FINITEUSES = {
 		player = {
-			orangestaff = { trigger = 1 },
-			orangeamulet = { trigger = 50, bonus = 50 },
+			orangestaff = { uses = 1 },
+			orangeamulet = { uses = 50 },
 		},
 	},
 }
@@ -250,30 +249,29 @@ local function auto_refuel(inst)
 	for source, eslots in pairs({ player = player_eslots, boat = boatequipslots }) do
 		for _, target in pairs(eslots) do
 			if fueled_table[source] and fueled_table[source][target.prefab] then
-				local data = fueled_table[source][target.prefab]
-				local bonus = data.bonus or 1
+				local cost = fueled_table[source][target.prefab].cost
 				local fueled = target.components.fueled
-				local fuel, fuelmult = check_fuel(inst, data)
-				if fuel and fuelmult then
-					if fueled and fueled:GetPercent() + TUNING.LARGE_FUEL / fueled.maxfuel * fuelmult * data.trigger * fueled.bonusmult <= 1 then
+				local fuel, fuelmult = check_fuel(inst, cost)
+				if fuel and fueled then
+					local restored = TUNING.LARGE_FUEL * cost * fuelmult * fueled.bonusmult
+					if fueled.currentfuel + restored <= fueled.maxfuel then
 						is_fx_true = true
-						fueled:DoDelta(TUNING.LARGE_FUEL * bonus * fueled.bonusmult * fuelmult)
-						consume_fuel(inst, fuel, data.cost)
+						fueled:DoDelta(restored)
+						consume_fuel(inst, fuel, cost)
 						if fueled.ontakefuelfn then
 							fueled.ontakefuelfn(target)
 						end
 					end
 				end
 			elseif finiteuses_table[source] and finiteuses_table[source][target.prefab] then
-				local data = finiteuses_table[source][target.prefab]
-				local bonus = data.bonus or 1
 				local finiteuses = target.components.finiteuses
-				local fuel, fuelmult = check_fuel(inst, data)
-				if fuel and fuelmult then
-					if finiteuses and finiteuses:GetUses() + data.trigger * fuelmult <= finiteuses.total then
+				local fuel, fuelmult = check_fuel(inst, 1)
+				if fuel and finiteuses then
+					local restored = finiteuses_table[source][target.prefab].uses * fuelmult
+					if finiteuses:GetUses() + restored <= finiteuses.total then
 						is_fx_true = true
-						finiteuses:Use(-bonus * fuelmult)
-						consume_fuel(inst, fuel, data.cost)
+						finiteuses:Use(-restored)
+						consume_fuel(inst, fuel, 1)
 					end
 				end
 			end
