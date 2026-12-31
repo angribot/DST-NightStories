@@ -130,43 +130,8 @@ local function pay_shadowpoof(inst, staff)
 	return false
 end
 
-local function set_moisture(table)
-	for _, v in pairs(table) do
-		if (v.components.equippable and v.components.equippable:IsEquipped()) and (v.components.inventoryitem and v.components.inventoryitem:IsWet()) then
-			v.components.inventoryitemmoisture:SetMoisture(0)
-		end
-	end
-end
-
-local function dry_equipment(inst)
-	local inv = inst.components.inventory
-	if not inv then
-		return
-	end
-
-	local eslots = inv.equipslots
-	if eslots then
-		set_moisture(eslots)
-	end
-
-	local boat_container = get_boat_container(inst)
-	if boat_container then
-		if boat_container.boatequipslots then
-			set_moisture(boat_container.boatequipslots)
-		end
-		set_moisture(boat_container.slots)
-	end
-end
-
-local function check_fuel(inst, data)
-	local num = data.cost or 1
-	local override_fuel = data.override_fuel
-	if override_fuel then
-		if count_fuel(inst, override_fuel) >= num then
-			return override_fuel, 1
-		end
-		return
-	elseif count_fuel(inst, "nightmarefuel") >= num then
+local function check_fuel(inst, num)
+	if count_fuel(inst, "nightmarefuel") >= num then
 		return "nightmarefuel", FUELMULT["nightmarefuel"]
 	elseif count_fuel(inst, "horrorfuel") >= num then
 		return "horrorfuel", FUELMULT["horrorfuel"]
@@ -238,33 +203,29 @@ end
 local AUTO_REFUEL_TABLE = {
 	FUELED = {
 		player = {
-			armorskeleton = { trigger = 1 },
-			lantern = { trigger = 1 },
-			lighter = { trigger = 1 },
-			minerhat = { trigger = 1 },
-			molehat = { trigger = 2, bonus = 2, cost = 2 },
-			nightstick = { trigger = 1 },
-			thurible = { trigger = 1 },
-			yellowamulet = { trigger = 1 },
-			purpleamulet = { trigger = 1 },
-			blueamulet = { trigger = 1 },
-			tophat = { trigger = 1 },
-			nightpack = { trigger = 1 },
-			bottlelantern = { trigger = 1 },
+			armorskeleton = { cost = 1 },
+			lantern = { cost = 1 },
+			lighter = { cost = 1 },
+			minerhat = { cost = 1 },
+			molehat = { cost = 2 },
+			nightstick = { cost = 1 },
+			thurible = { cost = 1 },
+			yellowamulet = { cost = 1 },
+			purpleamulet = { cost = 1 },
+			blueamulet = { cost = 1 },
+			tophat = { cost = 1 },
+			nightpack = { cost = 1 },
+			bottlelantern = { cost = 1 },
 		},
 		boat = {
-			boat_lantern = { trigger = 1 },
-			ironwind = { trigger = 2, cost = 2 },
+			boat_lantern = { cost = 1 },
+			ironwind = { cost = 2 },
 		},
 	},
 	FINITEUSES = {
 		player = {
-			orangestaff = { trigger = 1 },
-			orangeamulet = { trigger = 50, bonus = 50 },
-			horrorchain = { trigger = 100, bonus = 100, override_fuel = "horrorfuel" },
-			voidcloth_scythe = { trigger = 100, bonus = 100, override_fuel = "horrorfuel" },
-			sword_lunarplant = { trigger = 100, bonus = 100, override_fuel = "purebrilliance" },
-			staff_lunarplant = { trigger = 25, bonus = 25, override_fuel = "purebrilliance" },
+			orangestaff = { uses = 1 },
+			orangeamulet = { uses = 50 },
 		},
 	},
 }
@@ -288,30 +249,29 @@ local function auto_refuel(inst)
 	for source, eslots in pairs({ player = player_eslots, boat = boatequipslots }) do
 		for _, target in pairs(eslots) do
 			if fueled_table[source] and fueled_table[source][target.prefab] then
-				local data = fueled_table[source][target.prefab]
-				local bonus = data.bonus or 1
+				local cost = fueled_table[source][target.prefab].cost
 				local fueled = target.components.fueled
-				local fuel, fuelmult = check_fuel(inst, data)
-				if fuel and fuelmult then
-					if fueled and fueled:GetPercent() + TUNING.LARGE_FUEL / fueled.maxfuel * fuelmult * data.trigger * fueled.bonusmult <= 1 then
+				local fuel, fuelmult = check_fuel(inst, cost)
+				if fuel and fueled then
+					local restored = TUNING.LARGE_FUEL * cost * fuelmult * fueled.bonusmult
+					if fueled.currentfuel + restored <= fueled.maxfuel then
 						is_fx_true = true
-						fueled:DoDelta(TUNING.LARGE_FUEL * bonus * fueled.bonusmult * fuelmult)
-						consume_fuel(inst, fuel, data.cost)
+						fueled:DoDelta(restored)
+						consume_fuel(inst, fuel, cost)
 						if fueled.ontakefuelfn then
 							fueled.ontakefuelfn(target)
 						end
 					end
 				end
 			elseif finiteuses_table[source] and finiteuses_table[source][target.prefab] then
-				local data = finiteuses_table[source][target.prefab]
-				local bonus = data.bonus or 1
 				local finiteuses = target.components.finiteuses
-				local fuel, fuelmult = check_fuel(inst, data)
-				if fuel and fuelmult then
-					if finiteuses and finiteuses:GetUses() + data.trigger * fuelmult <= finiteuses.total then
+				local fuel, fuelmult = check_fuel(inst, 1)
+				if fuel and finiteuses then
+					local restored = finiteuses_table[source][target.prefab].uses * fuelmult
+					if finiteuses:GetUses() + restored <= finiteuses.total then
 						is_fx_true = true
-						finiteuses:Use(-bonus * fuelmult)
-						consume_fuel(inst, fuel, data.cost)
+						finiteuses:Use(-restored)
+						consume_fuel(inst, fuel, 1)
 					end
 				end
 			end
@@ -324,9 +284,10 @@ local function auto_refuel(inst)
 end
 
 local function on_boost(inst)
-	if not inst._dry_task then
+	if not inst:HasTag("mio_boosted_task") then
 		inst:AddTag("mio_boosted_task")
-		inst._dry_task = inst:DoPeriodicTask(0, dry_equipment)
+		local moisture = inst.components.moisture
+		moisture.baseDryingRate = moisture.baseDryingRate + TUNING.MIOTAN_BOOST_DRYING_RATE
 	end
 	local heart = inst:HasNightmareHeart()
 	local speed = heart and TUNING.MIOTAN_HEART_RUN_SPEED or TUNING.MIOTAN_RUN_SPEED
@@ -345,8 +306,8 @@ end
 
 local function end_boost(inst)
 	inst:RemoveTag("mio_boosted_task")
-	inst._dry_task:Cancel()
-	inst._dry_task = nil
+	local moisture = inst.components.moisture
+	moisture.baseDryingRate = moisture.baseDryingRate - TUNING.MIOTAN_BOOST_DRYING_RATE
 	inst.components.playerspeedmult:RemoveSpeedMult("miotan_boost")
 	inst.components.temperature.mintemp = TUNING.MIN_ENTITY_TEMP
 	inst.components.temperature.maxtemp = TUNING.MAX_ENTITY_TEMP
@@ -428,9 +389,10 @@ local function set_nightmare(inst, value, covered, heart, feedback)
 	end
 	classified.nightmare:set(value)
 	classified.underqueentorch:set(covered)
-	if boosted and (not inst._dry_task or tier_changed) then
+	local was_boosted = inst:HasTag("mio_boosted_task")
+	if boosted and (not was_boosted or tier_changed) then
 		on_boost(inst)
-	elseif not boosted and inst._dry_task then
+	elseif not boosted and was_boosted then
 		end_boost(inst)
 	end
 	local pulse = feedback == "pulse" and value ~= old and (value > old and 1 or 2) or nil
@@ -462,13 +424,18 @@ local function reset_coverage(inst)
 	update_nightmare(inst, inst:GetNightmare(), nil, "snapshot")
 end
 
-local function on_long_update(inst, dt)
+local function drain_nightmare(inst, amount)
 	local covered = FindClosestQueenTorch(inst) ~= nil
-	return set_nightmare(inst, inst:GetNightmare() - (covered and 0 or math.floor(dt)), covered)
+	return set_nightmare(inst, inst:GetNightmare() - (covered and 0 or amount), covered)
+end
+
+local function on_long_update(inst, dt)
+	drain_nightmare(inst, math.floor(dt))
 end
 
 local function on_update(inst)
-	if on_long_update(inst, 1) then
+	local wet = inst.components.moisture:GetMoisture() >= TUNING.MOISTURE_WET_THRESHOLD
+	if drain_nightmare(inst, wet and TUNING.MIOTAN_WET_NIGHTMARE_DRAIN or 1) then
 		auto_refuel(inst)
 	end
 end

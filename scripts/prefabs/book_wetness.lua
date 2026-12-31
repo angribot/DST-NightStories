@@ -136,6 +136,10 @@ local function MakeBook(def)
 		inst.components.finiteuses:SetUses(def.uses)
 		inst.components.finiteuses:SetOnFinished(inst.Remove)
 
+		-- Vanilla components/finiteuses.lua:onfiniteuses (768999): keeps the finiteusesrepairable tag through this component
+		inst:AddComponent("repairable")
+		inst.components.repairable.noannounce = true
+
 		inst:AddComponent("fuel")
 		inst.components.fuel.fuelvalue = TUNING.MED_FUEL
 

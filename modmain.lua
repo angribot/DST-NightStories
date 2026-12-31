@@ -64,6 +64,7 @@ local postinit = {
 	"prefabs/dragonflychest",
 	"prefabs/dreadstone",
 	"prefabs/flower",
+	"prefabs/foodbuffs",
 	"prefabs/gems",
 	"prefabs/gestalt_guard_evolved",
 	"prefabs/king_cane",
