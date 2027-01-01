@@ -1,5 +1,6 @@
 local CONTAINER = "cookpackage_container"
 
+-- Vanilla prefabs/bundle.lua:MakeContainer (770015): copied the local factory to use the cooking wraps' own container widget
 local function MakeContainer()
 	local assets = {
 		Asset("ANIM", "anim/ui_bundle_2x2.zip"),
@@ -13,7 +14,7 @@ local function MakeContainer()
 
 		inst:AddTag("bundle")
 
-		--V2C: blank string for controller action prompt
+		-- Vanilla prefabs/bundle.lua:MakeContainer (770015): the controller action prompt requires a blank name
 		inst.name = " "
 
 		inst.entity:SetPristine()
@@ -33,10 +34,12 @@ local function MakeContainer()
 	return Prefab(CONTAINER, fn, assets)
 end
 
+-- Vanilla prefabs/bundle.lua:OnStartBundling (770015): the local callback that consumes one wrap is not exported
 local function OnStartBundling(inst)
 	inst.components.stackable:Get():Remove()
 end
 
+-- Vanilla prefabs/bundle.lua:MakeWrap (770015): copied to use a custom build with the original bundle's bank and output prefab
 local function MakeWrap(name, bundle, fuel)
 	local assets = {
 		Asset("ANIM", "anim/" .. name .. ".zip"),
