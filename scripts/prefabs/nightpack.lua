@@ -168,21 +168,31 @@ local function RefreshUsage(inst)
 	inst.replica.inventoryitem:SerializeUsage()
 end
 
-local function OnDepleted(inst)
-	inst:RenewState()
-end
-
 local function StartFuel(inst, percent)
 	inst:AddTag("nofuelsocket")
 	local fueled = inst:AddComponent("fueled")
 	fueled.fueltype = FUELTYPE.NIGHTMARE
 	fueled:InitializeFuelLevel(TUNING.NIGHTPACK_FUEL_CAPACITY)
 	fueled:SetPercent(percent)
-	fueled:SetDepletedFn(OnDepleted)
+	fueled:SetDepletedFn(inst.RenewState)
 	fueled:SetUpdateFn(OnFuelUpdate)
 	fueled:SetFirstPeriod(TUNING.TURNON_FUELED_CONSUMPTION, TUNING.TURNON_FULL_FUELED_CONSUMPTION)
 	fueled.accepting = true
 	fueled:StartConsuming()
+end
+
+local function StopFuel(inst)
+	local depleted = inst.components.fueled:IsEmpty()
+	inst.components.fueled:SetUpdateFn(nil)
+	inst:RemoveComponent("fueled")
+	-- Vanilla components/fueled.lua:Fueled:DoDelta (770015): publishes zero percent after the depletion callback returns.
+	if depleted then
+		inst:DoTaskInTime(0, RefreshUsage)
+	else
+		RefreshUsage(inst)
+	end
+	inst:RemoveTag("nofuelsocket")
+	RemoveLight(inst)
 end
 
 local function EquipForm(inst, owner, state)
@@ -218,62 +228,46 @@ end
 local function EnterForm(inst, state)
 	if state == "red" then
 		local hauntable = inst.components.hauntable
-		inst._oldhaunt = { fn = hauntable.onhaunt, value = hauntable.hauntvalue, persist = hauntable.no_wipe_value }
+		local onhaunt, value, persist = hauntable.onhaunt, hauntable.hauntvalue, hauntable.no_wipe_value
 		hauntable:SetOnHauntFn(OnRedHaunt)
 		hauntable:SetHauntValue(TUNING.HAUNT_INSTANT_REZ)
+		return function()
+			if inst._revivetask then
+				inst._revivetask:Cancel()
+				inst._revivetask = nil
+			end
+			hauntable:SetOnHauntFn(onhaunt)
+			hauntable.hauntvalue = value
+			hauntable.no_wipe_value = persist
+		end
 	elseif state == "blue" or state == "opal" then
-		inst._wasfridge = inst:HasTag("fridge")
-		inst._wasnocool = inst:HasTag("nocool")
+		local fridge, nocool = inst:HasTag("fridge"), inst:HasTag("nocool")
 		inst:AddTag("fridge")
 		inst:AddOrRemoveTag("nocool", state == "blue")
+		return function()
+			inst:AddOrRemoveTag("fridge", fridge)
+			inst:AddOrRemoveTag("nocool", nocool)
+		end
 	elseif state == "purple" then
-		inst._olddapperfn = inst.components.equippable.dapperfn
-		inst.components.equippable:SetDappernessFn(Dapperness)
+		local equippable = inst.components.equippable
+		local dapperfn = equippable.dapperfn
+		equippable:SetDappernessFn(Dapperness)
+		return function()
+			equippable:SetDappernessFn(dapperfn)
+		end
 	elseif state == "yellow" then
-		inst._oldspeed = inst.components.equippable.walkspeedmult
-		inst.components.equippable.walkspeedmult = forms[state].walkspeedmult
+		local equippable = inst.components.equippable
+		local speed = equippable.walkspeedmult
+		equippable.walkspeedmult = forms[state].walkspeedmult
+		return function()
+			equippable.walkspeedmult = speed
+		end
 	elseif state == "light" then
 		SetLight(inst, 0.5, 3)
+		return RemoveLight
 	elseif forms[state].fuel then
 		StartFuel(inst, forms[state].fuel)
-	end
-end
-
-local function ExitForm(inst, state)
-	if state == "red" then
-		if inst._revivetask then
-			inst._revivetask:Cancel()
-			inst._revivetask = nil
-		end
-		local hauntable = inst.components.hauntable
-		hauntable:SetOnHauntFn(inst._oldhaunt.fn)
-		hauntable.hauntvalue = inst._oldhaunt.value
-		hauntable.no_wipe_value = inst._oldhaunt.persist
-		inst._oldhaunt = nil
-	elseif state == "blue" or state == "opal" then
-		inst:AddOrRemoveTag("fridge", inst._wasfridge)
-		inst:AddOrRemoveTag("nocool", inst._wasnocool)
-		inst._wasfridge, inst._wasnocool = nil, nil
-	elseif state == "purple" then
-		inst.components.equippable:SetDappernessFn(inst._olddapperfn)
-		inst._olddapperfn = nil
-	elseif state == "yellow" then
-		inst.components.equippable.walkspeedmult = inst._oldspeed
-		inst._oldspeed = nil
-	elseif state == "light" then
-		RemoveLight(inst)
-	elseif forms[state].fuel then
-		local depleted = inst.components.fueled:IsEmpty()
-		inst.components.fueled:SetUpdateFn(nil)
-		inst:RemoveComponent("fueled")
-		-- Vanilla components/fueled.lua:Fueled:DoDelta (770015): publishes zero percent after the depletion callback returns.
-		if depleted then
-			inst:DoTaskInTime(0, RefreshUsage)
-		else
-			RefreshUsage(inst)
-		end
-		inst:RemoveTag("nofuelsocket")
-		RemoveLight(inst)
+		return StopFuel
 	end
 end
 
@@ -283,43 +277,45 @@ local function OnStateDirty(inst)
 end
 
 local function ChangeForm(inst, state, blighted)
-	local old = inst:GetState()
 	inst.components.timer:StopTimer("state_change")
-	if old == state and not blighted then
+	local old = inst:GetState()
+	local form = forms[state]
+	if old == state then
+		if blighted then
+			inst:AddTag("nightpack_blighted")
+			inst.drawnameoverride = nil
+			-- Vanilla netvars.lua:netvar:set_local (770015): forces the next set to notify clients even if only the blight tag changed.
+			inst._state:set_local(form.id)
+			inst._state:set(form.id)
+			OnStateDirty(inst)
+		end
 		return
 	end
 
 	local owner = inst.components.equippable:IsEquipped() and inst.components.inventoryitem.owner
-	if old ~= state and old then
-		if owner then
-			UnequipForm(inst, owner, old)
-		end
-		ExitForm(inst, old)
+	if old and owner then
+		UnequipForm(inst, owner, old)
+	end
+	if inst._exitform then
+		inst:_exitform()
+		inst._exitform = nil
 	end
 	local hauntable = inst.components.hauntable
-	if old ~= state and hauntable:IsHaunted() then
+	if hauntable:IsHaunted() then
 		hauntable:StopHaunt()
 	end
 
-	local form = forms[state]
 	inst:AddOrRemoveTag("nightpack_blighted", blighted)
-	if old == state then
-		-- Vanilla netvars.lua:netvar:set_local (770015): forces the next set to notify clients even if only the blight tag changed.
-		inst._state:set_local(form.id)
-	end
 	inst._state:set(form and form.id or 0)
-
 	local image = form and form.fuel and "fuel" or state
 	local name = image and "nightpack_" .. image or "nightpack"
-	if old ~= state then
-		inst.components.inventoryitem:ChangeImageName(image and name or nil)
-		inst.MiniMapEntity:SetIcon(name .. ".tex")
-		inst.AnimState:PlayAnimation(image or "anim")
-		if state then
-			EnterForm(inst, state)
-			if owner then
-				EquipForm(inst, owner, state)
-			end
+	inst.components.inventoryitem:ChangeImageName(image and name or nil)
+	inst.MiniMapEntity:SetIcon(name .. ".tex")
+	inst.AnimState:PlayAnimation(image or "anim")
+	if state then
+		inst._exitform = EnterForm(inst, state)
+		if owner then
+			EquipForm(inst, owner, state)
 		end
 	end
 	inst.drawnameoverride = not blighted and rawget(_G, "EncodeStrCode") and EncodeStrCode({ content = "NAMES." .. name:upper() }) or nil
