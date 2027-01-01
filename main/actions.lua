@@ -415,16 +415,11 @@ AddComponentAction("USEITEM", "fuel", function(inst, doer, target, actions, righ
 end)
 
 AddComponentAction("INVENTORY", "nightfuel", function(inst, doer, actions, right)
-	local inventory = doer.replica.inventory
 	local controller = doer.components.playercontroller
-	if inventory and not controller.isclientcontrollerattached and (right or controller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)) then
-		-- Vanilla componentactions.lua:reloaditem (770015): skips CHANGE_TACKLE while heavy lifting
-		local hand = inventory:IsHeavyLifting() and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
-		local container = hand and hand.replica.container
-		if container and container:IsOpenedBy(doer) and container:CanTakeItemInSlot(inst) then
-			table.insert(actions, ACTIONS.CHANGE_TACKLE)
-		end
-	elseif doer:HasTag("nightfueleater") then
+	if doer.replica.inventory and not controller.isclientcontrollerattached and (right or controller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)) then
+		return
+	end
+	if doer:HasTag("nightfueleater") then
 		table.insert(actions, NS_ACTIONS.MIOEATFUEL)
 	end
 end)
@@ -608,7 +603,7 @@ end
 
 local function set_reloaditem_battery(inst)
 	inst:AddTag("reloaditem_lunarshadow")
-	if GLOBAL.TheWorld.ismastersim and not inst.components.reloaditem then
+	if GLOBAL.TheWorld.ismastersim then
 		inst:AddComponent("reloaditem")
 	end
 end
