@@ -1,7 +1,6 @@
 local MakePlayerCharacter = require("prefabs/player_common")
 local Sanity = require("components/sanity")
 local DummyBadge = require("widgets/dummybadge")
-local BUILDER_TAG = "ns_builder_dummy"
 
 local assets = {
 	Asset("SCRIPT", "scripts/prefabs/player_common.lua"),
@@ -156,7 +155,7 @@ local function on_debuff_added(inst, name, ...)
 end
 
 local common_postinit = function(inst)
-	inst:AddTag(BUILDER_TAG)
+	inst:AddTag("ns_builder_dummy")
 	inst:AddTag("insomniac")
 	inst:AddTag("reader")
 	inst:AddTag("nightstorychar")
@@ -230,27 +229,6 @@ local master_postinit = function(inst)
 
 	inst.skeleton_prefab = nil
 	inst:ListenForEvent("death", on_death)
-
-	-- Hack Builder:RemoveIngredients so Dummy won't do anim when crafting costs Sanity-Health.
-	if inst.components.builder then
-		local remove_ingredients = inst.components.builder.RemoveIngredients
-		inst.components.builder.RemoveIngredients = function(self, ingredients, recname, ...)
-			local builder_tag = AllRecipes[recname] and AllRecipes[recname].builder_tag
-			if builder_tag == BUILDER_TAG then
-				local push_event = self.inst.PushEvent
-				self.inst.PushEvent = function(inst, event, ...)
-					if event ~= "consumehealthcost" then
-						return push_event(inst, event, ...)
-					end
-				end
-				local ret = remove_ingredients(self, ingredients, recname, ...)
-				self.inst.PushEvent = push_event
-				return ret
-			else
-				return remove_ingredients(self, ingredients, recname, ...)
-			end
-		end
-	end
 end
 
 return MakePlayerCharacter("dummy", prefabs, assets, common_postinit, master_postinit)

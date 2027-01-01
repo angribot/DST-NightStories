@@ -129,7 +129,7 @@ AddDeconstructRecipe("friendshiptotem_light", { Ingredient("moonrocknugget", 4),
 ---------------------
 
 -- 灵魂剥离 --
-AddCharacterRecipe("dummy_soulsplit_1", { Ingredient(CHARACTER_INGREDIENT.HEALTH, 20, nil, nil, "decrease_sanity.tex") }, TECH.NONE, {
+AddCharacterRecipe("dummy_soulsplit_1", { Ingredient(CHARACTER_INGREDIENT.SANITY, 20) }, TECH.NONE, {
 	builder_tag = "ns_builder_dummy",
 	product = "nightmarefuel",
 	nameoverride = "dummy_soulsplit_1",
@@ -137,7 +137,7 @@ AddCharacterRecipe("dummy_soulsplit_1", { Ingredient(CHARACTER_INGREDIENT.HEALTH
 	actionstr = "SOULSPLIT",
 })
 
-AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.HEALTH, 60, nil, nil, "decrease_sanity.tex") }, TECH.SHADOWFORGING_TWO, {
+AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.SANITY, 60) }, TECH.SHADOWFORGING_TWO, {
 	builder_tag = "ns_builder_dummy",
 	station_tag = "shadow_forge",
 	force_hint = true,
@@ -172,20 +172,10 @@ function shadowglash.ForInventory(inventory)
 end
 
 -- 收获的季节 --
-AddCharacterRecipe(
-	"book_harvest",
-	{ Ingredient("papyrus", 2), Ingredient(CHARACTER_INGREDIENT.HEALTH, 15, nil, nil, "decrease_sanity.tex") },
-	TECH.SCIENCE_TWO,
-	{ builder_tag = "ns_builder_dummy" }
-)
+AddCharacterRecipe("book_harvest", { Ingredient("papyrus", 2), Ingredient(CHARACTER_INGREDIENT.SANITY, 15) }, TECH.SCIENCE_TWO, { builder_tag = "ns_builder_dummy" })
 
 -- 雨神的眷恋 --
-AddCharacterRecipe(
-	"book_toggledownfall",
-	{ Ingredient("papyrus", 2), Ingredient(CHARACTER_INGREDIENT.HEALTH, 30, nil, nil, "decrease_sanity.tex") },
-	TECH.MAGIC_THREE,
-	{ builder_tag = "ns_builder_dummy" }
-)
+AddCharacterRecipe("book_toggledownfall", { Ingredient("papyrus", 2), Ingredient(CHARACTER_INGREDIENT.SANITY, 30) }, TECH.MAGIC_THREE, { builder_tag = "ns_builder_dummy" })
 
 -- 黑洞法杖 --
 AddRecipe2(
