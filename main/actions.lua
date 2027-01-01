@@ -89,23 +89,26 @@ end
 
 local NightPack = require("nightstories/nightpack")
 
+local function GetGemTradeState(item, doer, target)
+	if target == nil or target.prefab ~= "nightpack" or target:HasTag("nightpack_blighted") then
+		return
+	end
+	local state = item and NightPack.bygem[item.prefab]
+	if state and not (NightPack.forms[state].fuel and target:HasTag("nofuelsocket")) and not doer.replica.rider:IsRiding() then
+		return state
+	end
+end
+
 NS_ACTIONS.GEMTRADE.fn = function(act)
-	if act.target == nil or act.target:HasTag("nightpack_blighted") then
+	local state = GetGemTradeState(act.invobject, act.doer, act.target)
+	local inventory = act.doer.components.inventory
+	if not state or not inventory then
 		return false
 	end
-	local doer = act.doer
-	local target = act.target
-	if doer.components.inventory then
-		local item = doer.components.inventory:RemoveItem(act.invobject)
-		if target.OnGemTrade then
-			local gem_type = NightPack.bygem[item.prefab]
-			if gem_type then
-				target:OnGemTrade(gem_type, doer.prefab == "dummy")
-			end
-		end
-		item:Remove()
-		return true
-	end
+	local item = inventory:RemoveItem(act.invobject)
+	act.target:OnGemTrade(state, act.doer.prefab == "dummy")
+	item:Remove()
+	return true
 end
 
 -- [[ Mio: Add Fuel ]] --
@@ -431,18 +434,9 @@ end)
 
 AddComponentAction("USEITEM", "inventoryitem", function(inst, doer, target, actions, right)
 	local staff_action = right and get_staff_action(inst, doer, target)
-	local form = NightPack.forms[NightPack.bygem[inst.prefab]]
 	if staff_action then
 		table.insert(actions, staff_action)
-	elseif
-		right
-		and target.prefab == "nightpack"
-		and not target:HasTag("nightpack_blighted")
-		and form ~= nil
-		and inst:HasTag("nightpackgem")
-		and not doer.replica.rider:IsRiding()
-		and not (target:HasTag("nofuelsocket") and form.fuel)
-	then
+	elseif right and GetGemTradeState(inst, doer, target) then
 		table.insert(actions, NS_ACTIONS.GEMTRADE)
 	elseif
 		doer:HasTag("masterchef")
