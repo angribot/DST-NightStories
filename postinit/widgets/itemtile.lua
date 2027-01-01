@@ -116,6 +116,17 @@ AddClassPostConstruct("widgets/itemtile", function(self)
 		self.inst:ListenForEvent("friendshiptotem.toggledirty", function()
 			update_fx(self, self.item.toggled:value(), FX.LUNAR)
 		end, self.item)
+	elseif self.item.prefab == "nightpack" then
+		-- Vanilla widgets/itemtile.lua:ItemTile:SetPercent (770015): leaves the percentage on the tile when a durability component goes away.
+		local function UpdateFuelMeter()
+			if self.percent and not self.item:HasTag("nofuelsocket") then
+				self.percent:Kill()
+				self.percent = nil
+			end
+		end
+		UpdateFuelMeter()
+		self.inst:ListenForEvent("inventoryitem_updatetooltip", UpdateFuelMeter, self.item)
+		self.inst:ListenForEvent("percentusedchange", UpdateFuelMeter, self.item)
 	elseif self.item.prefab == "king_cane" then
 		self.ToggleShadowFX = toggle_king_cane_shadow_fx
 		self.SetIsEquip = set_is_equip
