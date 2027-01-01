@@ -166,6 +166,7 @@ local common_postinit = function(inst)
 	inst.MiniMapEntity:SetIcon("dummy.tex")
 
 	inst._resource_rate = net_float(inst.GUID, "dummy.resource_rate")
+	inst._inducedinsanity = net_bool(inst.GUID, "dummy.inducedinsanity")
 
 	if not (TheNet:GetServerGameMode() == "lavaarena" or TheNet:GetServerGameMode() == "quagmire" or TheNet:IsDedicated()) then
 		inst.CreateHealthBadge = DummyBadge
@@ -219,6 +220,9 @@ local master_postinit = function(inst)
 
 	inst:ListenForEvent("respawnfromghost", on_respawn_from_ghost)
 	inst:ListenForEvent("healthdelta", on_health_sanity_change)
+	inst:ListenForEvent("inducedinsanity", function(inst, induced)
+		inst._inducedinsanity:set(induced == true)
+	end)
 	local gamemode = TheNet:GetServerGameMode()
 	if gamemode ~= "lavaarena" and gamemode ~= "quagmire" then
 		inst:AddComponent("dummyhealthrate")
