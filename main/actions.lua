@@ -384,26 +384,7 @@ end
 -- [[ Lunar Shadow ]] --
 
 NS_ACTIONS.LUNARSHADOWCHARGE.fn = function(act)
-	local doer = act.doer
-	local target = act.target
-	local item = act.invobject
-	local charges = 1
-	local power = TUNING.LUNARSHADOW.BATTERIES[item.prefab]
-	local lunar = power > 0
-	if item.components.stackable then
-		local stacks = item.components.stackable:StackSize()
-		local single_charge = math.abs(power)
-		-- total is max uses
-		local max_change_needed = target.components.finiteuses.total - target.components.finiteuses:GetUses()
-		charges = math.clamp(math.ceil(max_change_needed / single_charge), 1, stacks)
-		item.components.stackable:Get(charges):Remove()
-	else
-		act.invobject:Remove()
-	end
-	target:ChargeWithItem(item, charges)
-	target:SetLunarState(lunar)
-	doer.SoundEmitter:PlaySound(lunar and "aqol/new_test/gem" or "dontstarve/common/nightmareAddFuel")
-	return true
+	return act.target:ChargeWithItem(act.invobject, act.doer)
 end
 
 NS_ACTIONS.LUNARSHADOWSTATE.fn = function(act)
@@ -437,13 +418,13 @@ AddComponentAction("USEITEM", "fuel", function(inst, doer, target, actions, righ
 end)
 
 AddComponentAction("INVENTORY", "nightfuel", function(inst, doer, actions, right)
-	if
-		doer.replica.inventory
-		and not doer.components.playercontroller.isclientcontrollerattached
-		and (right or doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT))
-	then
-		local hand_item = doer.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
-		if hand_item and hand_item.replica.container and hand_item.replica.container:IsOpenedBy(doer) and hand_item.replica.container:CanTakeItemInSlot(inst) then
+	local inventory = doer.replica.inventory
+	local controller = doer.components.playercontroller
+	if inventory and not controller.isclientcontrollerattached and (right or controller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)) then
+		-- Vanilla componentactions.lua:reloaditem (770015): skips CHANGE_TACKLE while heavy lifting
+		local hand = inventory:IsHeavyLifting() and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
+		local container = hand and hand.replica.container
+		if container and container:IsOpenedBy(doer) and container:CanTakeItemInSlot(inst) then
 			table.insert(actions, ACTIONS.CHANGE_TACKLE)
 		end
 	elseif doer:HasTag("nightfueleater") then
@@ -559,9 +540,9 @@ AddComponentAction("INVENTORY", "wardrobe", function(inst, doer, actions, right)
 	end
 end)
 
-AddComponentAction("USEITEM", "lunarshadowbattery", function(inst, doer, target, actions, right)
-	if target.prefab == "lunarshadow" then
-		table.insert(actions, ACTIONS.LUNARSHADOWCHARGE)
+AddComponentAction("USEITEM", "reloaditem", function(inst, doer, target, actions)
+	if target.prefab == "lunarshadow" and TUNING.LUNARSHADOW.BATTERIES[inst.prefab] ~= nil then
+		table.insert(actions, NS_ACTIONS.LUNARSHADOWCHARGE)
 	end
 end)
 
@@ -1052,14 +1033,11 @@ end
 
 --------------------------------------------------------------------------------
 
--- right click to set battery --
 local function set_reloaditem_battery(inst)
 	inst:AddTag("reloaditem_lunarshadow")
-	if not GLOBAL.TheWorld.ismastersim then
-		return
+	if GLOBAL.TheWorld.ismastersim and not inst.components.reloaditem then
+		inst:AddComponent("reloaditem")
 	end
-	inst:AddComponent("reloaditem")
-	inst:AddComponent("lunarshadowbattery")
 end
 
 for prefab in pairs(TUNING.LUNARSHADOW.BATTERIES) do

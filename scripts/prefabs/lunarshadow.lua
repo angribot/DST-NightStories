@@ -1,5 +1,3 @@
-local Utils = require("nightstories/utils")
-
 local assets = {
 	Asset("ANIM", "anim/lunarshadow.zip"),
 	Asset("ANIM", "anim/inventory_fx_lunar.zip"),
@@ -215,22 +213,19 @@ local function set_lunarstate(inst, islunar)
 	end
 end
 
-local function get_battery_power(battery)
-	return math.abs(TUNING.LUNARSHADOW.BATTERIES[battery.prefab])
+local function missing_uses(inst)
+	local uses = inst.components.finiteuses
+	return uses.total - uses:GetUses()
 end
 
-local function get_current_battery(inst)
-	return inst.components.container:GetItemInSlot(1)
-end
-
-local function can_consume_battery(inst)
-	local current_item = get_current_battery(inst)
-	if not current_item then
-		return
+local function get_consumable_battery(inst)
+	local item = inst.components.container:GetItemInSlot(1)
+	if item then
+		local power = math.abs(TUNING.LUNARSHADOW.BATTERIES[item.prefab])
+		if missing_uses(inst) >= power then
+			return item, power
+		end
 	end
-	local power = get_battery_power(current_item)
-	-- total is max uses
-	return inst.components.finiteuses.total - inst.components.finiteuses:GetUses() >= power
 end
 
 local function set_buffed_atks(inst, amount)
@@ -245,59 +240,6 @@ local function set_buffed_atks(inst, amount)
 		inst.components.planardamage:RemoveBonus(inst, "buffed")
 	end
 	inst.components.weapon:SetDamage(inst._bonusenabled and inst.base_damage * TUNING.LUNARSHADOW.SETBONUS_DAMAGE_MULT or inst.base_damage)
-end
-
-local function try_consume_battery(inst)
-	local current_item = get_current_battery(inst)
-	if not current_item then
-		return
-	end
-	-- total is max uses
-	local power = get_battery_power(current_item)
-	if inst.components.finiteuses.total - inst.components.finiteuses:GetUses() >= power then
-		inst:ChargeWithItem(current_item)
-		if current_item.components.stackable then
-			current_item.components.stackable:Get():Remove()
-		else
-			current_item:Remove()
-		end
-		return true
-	end
-end
-
--- Vanilla components/weapon.lua:Weapon:OnAttack (768999): applies both wear multipliers, but not while finiteuses ignores combat durability loss
-local function get_attack_wear(inst, attacker)
-	local wear = inst.components.weapon.attackwearmultipliers:Get()
-	if attacker ~= nil and attacker:IsValid() and attacker.components.efficientuser ~= nil then
-		wear = wear * attacker.components.efficientuser:GetMultiplier(ACTIONS.ATTACK)
-	end
-	return wear
-end
-
-local function do_consume(inst, attacker)
-	local finiteuses = inst.components.finiteuses
-	local uses = finiteuses:GetUses()
-	local wear = get_attack_wear(inst, attacker)
-	finiteuses:Use(wear)
-	if finiteuses:GetUses() < uses then
-		set_buffed_atks(inst, inst.buffed_atks - wear)
-		try_consume_battery(inst)
-	end
-end
-
-local target_testfn = Utils.TargetTestFn
-local function onattack(inst, attacker, target)
-	do_consume(inst, attacker)
-	if target and target:IsValid() then
-		local spark = SpawnPrefab("hitsparks_fx")
-		if inst.state:value() then
-			spark:Setup(attacker, target)
-		else
-			local hitsparks_fx_colouroverride = { 1, 0, 0 }
-			spark:Setup(attacker, target, nil, hitsparks_fx_colouroverride)
-			spark.black:set(true)
-		end
-	end
 end
 
 local FLOAT_SCALE_BROKEN = { 1, 0.7, 1 }
@@ -368,13 +310,77 @@ local function onrepaired(inst)
 	end
 end
 
-local function charge_with_item(inst, battery, amount)
-	amount = amount or 1
-	local power = get_battery_power(battery)
-	inst.components.finiteuses:Repair(power * amount)
-	set_buffed_atks(inst, inst.buffed_atks + power * amount)
+local function apply_charge(inst, power)
+	inst.components.finiteuses:Repair(power)
+	set_buffed_atks(inst, inst.buffed_atks + power)
 	if inst.isbroken:value() then
 		onrepaired(inst)
+	end
+end
+
+local function consume_item(item, amount)
+	if item.components.stackable then
+		item.components.stackable:Get(amount):Remove()
+	else
+		item:Remove()
+	end
+end
+
+local function try_consume_battery(inst)
+	local item, power = get_consumable_battery(inst)
+	if item then
+		apply_charge(inst, power)
+		consume_item(item)
+		return true
+	end
+end
+
+local function charge_with_item(inst, item, doer)
+	local power = TUNING.LUNARSHADOW.BATTERIES[item.prefab]
+	local lunar = power > 0
+	power = math.abs(power)
+	local amount = 1
+	if item.components.stackable then
+		amount = math.clamp(math.ceil(missing_uses(inst) / power), 1, item.components.stackable:StackSize())
+	end
+	consume_item(item, amount)
+	apply_charge(inst, power * amount)
+	inst:SetLunarState(lunar)
+	doer.SoundEmitter:PlaySound(lunar and "aqol/new_test/gem" or "dontstarve/common/nightmareAddFuel")
+	return true
+end
+
+-- Vanilla components/weapon.lua:Weapon:OnAttack (768999): applies both wear multipliers, but not while finiteuses ignores combat durability loss
+local function get_attack_wear(inst, attacker)
+	local wear = inst.components.weapon.attackwearmultipliers:Get()
+	if attacker ~= nil and attacker:IsValid() and attacker.components.efficientuser ~= nil then
+		wear = wear * attacker.components.efficientuser:GetMultiplier(ACTIONS.ATTACK)
+	end
+	return wear
+end
+
+local function do_consume(inst, attacker)
+	local finiteuses = inst.components.finiteuses
+	local uses = finiteuses:GetUses()
+	local wear = get_attack_wear(inst, attacker)
+	finiteuses:Use(wear)
+	if finiteuses:GetUses() < uses then
+		set_buffed_atks(inst, inst.buffed_atks - wear)
+		try_consume_battery(inst)
+	end
+end
+
+local function onattack(inst, attacker, target)
+	do_consume(inst, attacker)
+	if target and target:IsValid() then
+		local spark = SpawnPrefab("hitsparks_fx")
+		if inst.state:value() then
+			spark:Setup(attacker, target)
+		else
+			local hitsparks_fx_colouroverride = { 1, 0, 0 }
+			spark:Setup(attacker, target, nil, hitsparks_fx_colouroverride)
+			spark.black:set(true)
+		end
 	end
 end
 
@@ -387,7 +393,7 @@ end
 
 local function try_charge_task(inst)
 	try_consume_battery(inst)
-	if not can_consume_battery(inst) then
+	if not get_consumable_battery(inst) then
 		cancel_charge_task(inst)
 	end
 end
@@ -395,7 +401,7 @@ end
 local function on_battery_change(inst, data)
 	cancel_charge_task(inst)
 	if data and data.item then
-		if can_consume_battery(inst) then
+		if get_consumable_battery(inst) then
 			inst.try_charge_task = inst:DoPeriodicTask(1, try_charge_task, math.random(30) * FRAMES)
 		end
 		inst.slotempty:set(false)
