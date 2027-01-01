@@ -3,6 +3,7 @@ AddPrefabPostInit("antlion", function(inst)
 		return
 	end
 
+	inst.components.trader:SetAcceptStacks()
 	local on_given_item = inst.components.trader.onaccept
 	inst.components.trader.onaccept = function(inst, giver, item, ...)
 		local stacksize = item.components.stackable and item.components.stackable.stacksize or 1

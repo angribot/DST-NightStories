@@ -11,6 +11,11 @@ local function target_testfn(target)
 		and not target:HasTag("wall")
 end
 
+local BLACKHOLE_EXCLUDE_TAGS = { "INLIMBO", "NOCLICK", "catchable", "fire", "minesprung", "mineactive", "smallcreature" }
+local function CanCastBlackholeStaff(doer, target)
+	return target == nil or target == doer or (target:HasTag("_inventoryitem") and not target:HasAnyTag(BLACKHOLE_EXCLUDE_TAGS))
+end
+
 local attack_source
 
 local function restore_attack_source(previous, ...)
@@ -30,6 +35,7 @@ end
 
 return {
 	TargetTestFn = target_testfn,
+	CanCastBlackholeStaff = CanCastBlackholeStaff,
 	WithAttackSource = with_attack_source,
 	IsAttackSource = is_attack_source,
 }

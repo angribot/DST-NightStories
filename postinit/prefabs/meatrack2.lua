@@ -1,28 +1,5 @@
 local UpvalueUtil = require("glassicapi/upvalue")
 
-local function OnEntityReplicated(inst)
-	if inst.replica.container then
-		inst.replica.container.acceptsstacks = true
-	end
-end
-
-local function AcceptStacks(inst)
-	if not GLOBAL.TheWorld.ismastersim then
-		inst.OnEntityReplicated = OnEntityReplicated
-		return
-	end
-
-	local container = inst.components.container
-	GLOBAL.removesetter(container, "acceptsstacks")
-	inst.components.container.acceptsstacks = true
-	if inst.replica.container then
-		inst.replica.container.acceptsstacks = true
-	end
-	GLOBAL.makereadonly(container, "acceptsstacks")
-end
-
-AddPrefabPostInit("meatrack", AcceptStacks)
-
 local function SpawnSalt(count)
 	local salt = GLOBAL.SpawnPrefab("saltrock")
 	salt.components.stackable:SetStackSize(count)
@@ -81,7 +58,6 @@ local HERMIT_UPVALUES = {
 }
 
 AddPrefabPostInit("meatrack_hermit_multi", function(inst)
-	AcceptStacks(inst)
 	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end

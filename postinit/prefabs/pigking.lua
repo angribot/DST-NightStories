@@ -102,7 +102,18 @@ AddPrefabPostInit("pigking", function(inst)
 	if not GLOBAL.TheWorld.ismastersim then
 		return
 	end
-	local onaccept = inst.components.trader.onaccept
+
+	local trader = inst.components.trader
+	local AcceptGift = trader.AcceptGift
+	function trader:AcceptGift(giver, item, count)
+		local tradable = item.components.tradable
+		if item.components.stackable and tradable and (tradable.goldvalue > 0 or (tradable.halloweencandyvalue or 0) > 0) then
+			count = item.components.stackable.stacksize
+		end
+		return AcceptGift(self, giver, item, count)
+	end
+
+	local onaccept = trader.onaccept
 	if devassert(UpvalueUtil.GetUpvalue(onaccept, "ontradeforgold"), "Could not find ontradeforgold") then
 		UpvalueUtil.SetUpvalue(onaccept, "ontradeforgold", ontradeforitem)
 	end

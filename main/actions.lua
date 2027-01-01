@@ -9,6 +9,7 @@ local State = GLOBAL.State
 local UpvalueUtil = require("glassicapi/upvalue")
 local cooking = require("cooking")
 local CorruptionUtil = require("nightstories/corruptionutil")
+local Utils = require("nightstories/utils")
 
 local NS_ACTIONS = {
 	GEMTRADE = Action({ priority = 3, mount_valid = true }),
@@ -498,6 +499,12 @@ end)
 AddComponentAction("INVENTORY", "friendshiptotem", function(inst, doer, actions, right)
 	if doer.replica.inventory and not doer.replica.inventory:IsHeavyLifting() then
 		table.insert(actions, NS_ACTIONS.TOGGLETOTEM)
+	end
+end)
+
+AddComponentAction("EQUIPPED", "spellcaster", function(inst, doer, target, actions, right)
+	if right and inst.prefab == "blackholestaff" and Utils.CanCastBlackholeStaff(doer, target) then
+		table.insert(actions, ACTIONS.CASTSPELL)
 	end
 end)
 

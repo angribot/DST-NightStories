@@ -532,11 +532,13 @@ local master_postinit = function(inst)
 	inst:ListenForEvent("sanitydelta", set_sanity_dapperness)
 	inst:ListenForEvent("isinsanitymodedirty", set_sanity_dapperness)
 
-	if inst.components.eater then
-		inst.components.eater.stale_hunger = TUNING.MIOTAN_STALE_HUNGER_RATE
-		inst.components.eater.stale_health = TUNING.MIOTAN_STALE_HEALTH_RATE
-		inst.components.eater.spoiled_hunger = TUNING.MIOTAN_SPOILED_HUNGER_RATE
-		inst.components.eater.spoiled_health = TUNING.MIOTAN_SPOILED_HEALTH_RATE
+	local eater = inst.components.eater
+	if eater then
+		eater:SetDiet(eater.caneat, { FOODTYPE.NIGHTMAREFUEL, unpack(eater.preferseating) })
+		eater.stale_hunger = TUNING.MIOTAN_STALE_HUNGER_RATE
+		eater.stale_health = TUNING.MIOTAN_STALE_HEALTH_RATE
+		eater.spoiled_hunger = TUNING.MIOTAN_SPOILED_HUNGER_RATE
+		eater.spoiled_health = TUNING.MIOTAN_SPOILED_HEALTH_RATE
 	end
 
 	inst._maintenance_task = inst:DoPeriodicTask(1, on_update)
