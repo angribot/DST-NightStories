@@ -13,37 +13,13 @@ local prefabs = {
 	"atrium_portal_fx",
 }
 
-local STATE_NAMES = {
-	"red",
-	"blue",
-	"purple",
-	"yellow",
-	"orange",
-	"green",
-	"opal",
-	"dark", -- Deprecated
-	"light", -- Deprecated
-	"nightmare",
-	"horror",
-}
-
-local FUEL_STATES = {
-	nightmare = true,
-	horror = true,
-}
-
-local STATE_IDS = table.invert(STATE_NAMES)
-
-local function SetState(inst, state)
-	inst._state:set(STATE_IDS[state] or 0)
-end
+local NightPack = require("nightstories/nightpack")
+local forms = NightPack.forms
 
 local function GetState(inst)
-	local id = inst._state:value()
-	return id ~= 0 and STATE_NAMES[id] or nil
+	return NightPack.byid[inst._state:value()]
 end
 
--- function RED --
 local function IsValidVictim(victim)
 	return not (
 			victim:HasTag("veggie")
@@ -101,59 +77,39 @@ local function OnRedHaunt(inst, haunter)
 		return false
 	end
 	-- Vanilla components/hauntable.lua:Hauntable:DoHaunt (762172): revives the ghost with this pack as the source after onhaunt returns
-	inst:DoTaskInTime(0, function()
+	inst._revivetask = inst:DoTaskInTime(0, function()
+		inst._revivetask = nil
 		inst:RenewState(nil, nil, nil, true)
 	end)
 	return true
 end
 
-local function RemoveListen(inst, owner)
-	if inst._onentitydroplootfn ~= nil then
-		inst:RemoveEventCallback("entity_droploot", inst._onentitydroplootfn, TheWorld)
-		inst._onentitydroplootfn = nil
-	end
-	if inst._onentitydeathfn ~= nil then
-		inst:RemoveEventCallback("entity_death", inst._onentitydeathfn, TheWorld)
-		inst._onentitydeathfn = nil
-	end
-	if inst._onstarvedtrapsoulsfn ~= nil then
-		inst:RemoveEventCallback("starvedtrapsouls", inst._onstarvedtrapsoulsfn, TheWorld)
-		inst._onstarvedtrapsoulsfn = nil
-	end
-	if inst._onmurderedfn ~= nil then
-		inst:RemoveEventCallback("murdered", inst._onmurderedfn, owner)
-		inst._onmurderedfn = nil
-	end
-end
-
 local function ActivateListen(inst, owner)
-	if inst._onentitydroplootfn == nil then
-		inst._onentitydroplootfn = function(src, data)
-			OnHealing(owner, data)
-		end
-		inst:ListenForEvent("entity_droploot", inst._onentitydroplootfn, TheWorld)
+	inst._onloot = function(_, data)
+		OnHealing(owner, data)
 	end
-	if inst._onentitydeathfn == nil then
-		inst._onentitydeathfn = function(src, data)
-			OnEntityDeath(owner, data)
-		end
-		inst:ListenForEvent("entity_death", inst._onentitydeathfn, TheWorld)
+	inst._ondeath = function(_, data)
+		OnEntityDeath(owner, data)
 	end
-	if inst._onstarvedtrapsoulsfn == nil then
-		inst._onstarvedtrapsoulsfn = function(src, data)
-			OnStarvedTrapSouls(owner, data)
-		end
-		inst:ListenForEvent("starvedtrapsouls", inst._onstarvedtrapsoulsfn, TheWorld)
+	inst._ontrapsouls = function(_, data)
+		OnStarvedTrapSouls(owner, data)
 	end
-	if inst._onmurderedfn == nil then
-		inst._onmurderedfn = function(src, data)
-			OnMurdered(owner, data)
-		end
-		inst:ListenForEvent("murdered", inst._onmurderedfn, owner)
+	inst:ListenForEvent("entity_droploot", inst._onloot, TheWorld)
+	inst:ListenForEvent("entity_death", inst._ondeath, TheWorld)
+	inst:ListenForEvent("starvedtrapsouls", inst._ontrapsouls, TheWorld)
+	inst:ListenForEvent("murdered", OnMurdered, owner)
+end
+
+local function RemoveListen(inst, owner)
+	if inst._onloot then
+		inst:RemoveEventCallback("entity_droploot", inst._onloot, TheWorld)
+		inst:RemoveEventCallback("entity_death", inst._ondeath, TheWorld)
+		inst:RemoveEventCallback("starvedtrapsouls", inst._ontrapsouls, TheWorld)
+		inst:RemoveEventCallback("murdered", OnMurdered, owner)
+		inst._onloot, inst._ondeath, inst._ontrapsouls = nil, nil, nil
 	end
 end
 
--- function ORANGE --
 local function pickup(inst, owner)
 	local item = FindPickupableItem(owner, TUNING.ORANGEAMULET_RANGE, false)
 	if item == nil then
@@ -186,172 +142,184 @@ local function pickup(inst, owner)
 	end
 end
 
-local function onfuelupdate(inst)
-	local owner = inst.components.inventoryitem.owner
+local function RemoveLight(inst)
+	if inst._light ~= nil and inst._light:IsValid() then
+		inst._light:Remove()
+	end
+	inst._light = nil
+end
+
+local function SetLight(inst, intensity, radius)
 	if inst._light == nil or not inst._light:IsValid() then
 		inst._light = SpawnPrefab("lanternlight")
 	end
-	if inst._light ~= nil and inst._light:IsValid() then
-		local fuelpercent = inst.components.fueled:GetPercent()
-		inst._light.Light:SetIntensity(Lerp(0.3, 0.5, fuelpercent))
-		inst._light.Light:SetRadius(Lerp(1.75, 2.25, fuelpercent))
-		inst._light.Light:SetFalloff(0.7)
-		inst._light.entity:SetParent((owner or inst).entity)
-	end
+	inst._light.Light:SetIntensity(intensity)
+	inst._light.Light:SetRadius(radius)
+	inst._light.Light:SetFalloff(0.7)
+	inst._light.entity:SetParent((inst.components.inventoryitem.owner or inst).entity)
 end
 
-local function nofuel(inst)
+local function OnFuelUpdate(inst)
+	local percent = inst.components.fueled:GetPercent()
+	SetLight(inst, Lerp(0.3, 0.5, percent), Lerp(1.75, 2.25, percent))
+end
+
+local function RefreshUsage(inst)
+	inst.replica.inventoryitem:SerializeUsage()
+end
+
+local function StartFuel(inst, percent)
+	inst:AddTag("nofuelsocket")
+	local fueled = inst:AddComponent("fueled")
+	fueled.fueltype = FUELTYPE.NIGHTMARE
+	fueled:InitializeFuelLevel(TUNING.NIGHTPACK_FUEL_CAPACITY)
+	fueled:SetPercent(percent)
+	fueled:SetDepletedFn(inst.RenewState)
+	fueled:SetUpdateFn(OnFuelUpdate)
+	fueled:SetFirstPeriod(TUNING.TURNON_FUELED_CONSUMPTION, TUNING.TURNON_FULL_FUELED_CONSUMPTION)
+	fueled.accepting = true
+	fueled:StartConsuming()
+end
+
+local function StopFuel(inst)
+	local depleted = inst.components.fueled:IsEmpty()
 	inst.components.fueled:SetUpdateFn(nil)
 	inst:RemoveComponent("fueled")
-	if inst:HasTag("nofuelsocket") then
-		inst:RemoveTag("nofuelsocket")
+	-- Vanilla components/fueled.lua:Fueled:DoDelta (770015): publishes zero percent after the depletion callback returns.
+	if depleted then
+		inst:DoTaskInTime(0, RefreshUsage)
+	else
+		RefreshUsage(inst)
 	end
-	inst:RenewState()
+	inst:RemoveTag("nofuelsocket")
+	RemoveLight(inst)
 end
 
-local function try_reopen(inst, owner)
-	if owner and inst.components.container:IsOpen() then
-		inst.components.container:Close()
-		inst.components.container:Open(owner)
+local function EquipForm(inst, owner, state)
+	if state == "red" and not owner:HasTag("equipmentmodel") then
+		ActivateListen(inst, owner)
+	elseif state == "orange" then
+		inst.pickup_task = inst:DoPeriodicTask(forms[state].pickupinterval, pickup, nil, owner)
+	elseif state == "dark" and owner.components.combat then
+		owner.components.combat.externaldamagemultipliers:SetModifier(inst, forms[state].damagemult, "nightpack")
+	elseif inst._light ~= nil and inst._light:IsValid() then
+		inst._light.entity:SetParent(owner.entity)
 	end
 end
 
-local StateFns = {
+local function UnequipForm(inst, owner, state)
+	if state == "red" then
+		RemoveListen(inst, owner)
+	elseif state == "orange" then
+		inst.pickup_task:Cancel()
+		inst.pickup_task = nil
+	elseif state == "dark" and owner.components.combat then
+		owner.components.combat.externaldamagemultipliers:RemoveModifier(inst, "nightpack")
+	elseif inst._light ~= nil and inst._light:IsValid() then
+		inst._light.entity:SetParent(inst.entity)
+	end
+end
 
-	red = function(inst, owner)
-		inst.components.hauntable:SetOnHauntFn(OnRedHaunt)
-		inst.components.hauntable:SetHauntValue(TUNING.HAUNT_INSTANT_REZ)
-		if owner and not owner:HasTag("equipmentmodel") then
-			ActivateListen(inst, owner)
-		end
-	end,
+local function Dapperness(inst)
+	local _, jewel_count = inst.components.container:Has("lunar_seed", 1)
+	return math.max(-TUNING.CRAZINESS_SMALL, TUNING.LUNAR_SEED_DAPPERNESS * jewel_count)
+end
 
-	blue = function(inst, owner)
-		if not inst:HasTag("fridge") then
-			inst:AddTag("fridge")
+local function EnterForm(inst, state)
+	if state == "red" then
+		local hauntable = inst.components.hauntable
+		local onhaunt, value, persist = hauntable.onhaunt, hauntable.hauntvalue, hauntable.no_wipe_value
+		hauntable:SetOnHauntFn(OnRedHaunt)
+		hauntable:SetHauntValue(TUNING.HAUNT_INSTANT_REZ)
+		return function()
+			if inst._revivetask then
+				inst._revivetask:Cancel()
+				inst._revivetask = nil
+			end
+			hauntable:SetOnHauntFn(onhaunt)
+			hauntable.hauntvalue = value
+			hauntable.no_wipe_value = persist
 		end
-		if not inst:HasTag("nocool") then
-			inst:AddTag("nocool")
+	elseif state == "blue" or state == "opal" then
+		local fridge, nocool = inst:HasTag("fridge"), inst:HasTag("nocool")
+		inst:AddTag("fridge")
+		inst:AddOrRemoveTag("nocool", state == "blue")
+		return function()
+			inst:AddOrRemoveTag("fridge", fridge)
+			inst:AddOrRemoveTag("nocool", nocool)
 		end
-	end,
+	elseif state == "purple" then
+		local equippable = inst.components.equippable
+		local dapperfn = equippable.dapperfn
+		equippable:SetDappernessFn(Dapperness)
+		return function()
+			equippable:SetDappernessFn(dapperfn)
+		end
+	elseif state == "yellow" then
+		local equippable = inst.components.equippable
+		local speed = equippable.walkspeedmult
+		equippable.walkspeedmult = forms[state].walkspeedmult
+		return function()
+			equippable.walkspeedmult = speed
+		end
+	elseif state == "light" then
+		SetLight(inst, 0.5, 3)
+		return RemoveLight
+	elseif forms[state].fuel then
+		StartFuel(inst, forms[state].fuel)
+		return StopFuel
+	end
+end
 
-	purple = function(inst)
-		inst.components.equippable:SetDappernessFn(function(pack)
-			local _, jewel_count = pack.components.container:Has("lunar_seed", 1)
-			return math.max(-TUNING.CRAZINESS_SMALL, TUNING.LUNAR_SEED_DAPPERNESS * jewel_count)
-		end)
-	end,
-
-	yellow = function(inst, owner)
-		inst.components.equippable.walkspeedmult = 1.2
-	end,
-
-	orange = function(inst, owner)
-		if inst.pickup_task ~= nil then
-			inst.pickup_task:Cancel()
-			inst.pickup_task = nil
-		end
-		if owner then
-			inst.pickup_task = inst:DoPeriodicTask(TUNING.ORANGEAMULET_ICD / 2, pickup, nil, owner)
-		end
-	end,
-
-	green = function(inst, owner)
-		inst.components.container:WidgetSetup("piggyback")
-		if owner and not TheNet:IsDedicated() then -- For client host
-			try_reopen(inst, owner)
-		end
-	end,
-
-	opal = function(inst, owner)
-		if not inst:HasTag("fridge") then
-			inst:AddTag("fridge")
-		end
-		if inst:HasTag("nocool") then
-			inst:RemoveTag("nocool")
-		end
-	end,
-
-	dark = function(inst, owner)
-		if owner and owner.components.combat then
-			owner.components.combat.externaldamagemultipliers:SetModifier(inst, 1.2, "nightpack")
-		end
-	end,
-
-	light = function(inst, owner)
-		if inst._light == nil or not inst._light:IsValid() then
-			inst._light = SpawnPrefab("lanternlight")
-		end
-		if inst._light ~= nil or inst._light:IsValid() then
-			inst._light.Light:SetIntensity(0.5)
-			inst._light.Light:SetRadius(3)
-			inst._light.Light:SetFalloff(0.7)
-			inst._light.entity:SetParent((owner or inst).entity)
-		end
-	end,
-
-	nightmare = function(inst, owner)
-		if not inst:HasTag("nofuelsocket") then
-			inst:AddTag("nofuelsocket")
-		end
-		if inst.components.fueled == nil then
-			inst:AddComponent("fueled")
-			inst.components.fueled.fueltype = FUELTYPE.NIGHTMARE
-			inst.components.fueled:InitializeFuelLevel(360)
-			inst.components.fueled:SetPercent(0.5)
-			inst.components.fueled:SetDepletedFn(nofuel)
-			inst.components.fueled:SetUpdateFn(onfuelupdate)
-			inst.components.fueled:SetFirstPeriod(TUNING.TURNON_FUELED_CONSUMPTION, TUNING.TURNON_FULL_FUELED_CONSUMPTION)
-			inst.components.fueled.accepting = true
-
-			inst.components.fueled:StartConsuming()
-		end
-	end,
-
-	horror = function(inst, owner)
-		if not inst:HasTag("nofuelsocket") then
-			inst:AddTag("nofuelsocket")
-		end
-		if inst.components.fueled == nil then
-			inst:AddComponent("fueled")
-			inst.components.fueled.fueltype = FUELTYPE.NIGHTMARE
-			inst.components.fueled:InitializeFuelLevel(360)
-			inst.components.fueled:SetPercent(1)
-			inst.components.fueled:SetDepletedFn(nofuel)
-			inst.components.fueled:SetUpdateFn(onfuelupdate)
-			inst.components.fueled:SetFirstPeriod(TUNING.TURNON_FUELED_CONSUMPTION, TUNING.TURNON_FULL_FUELED_CONSUMPTION)
-			inst.components.fueled.accepting = true
-
-			inst.components.fueled:StartConsuming()
-		end
-	end,
-}
-
-local function UpdateOrbLight(inst)
+local function OnStateDirty(inst)
 	inst.AnimState:SetSymbolLightOverride("orb", inst:GetState() ~= nil and 1 or 0)
+	inst:PushEvent("inventoryitem_updatetooltip")
 end
 
-local function ApplyState(inst, override_state)
-	local state = override_state or inst:GetState()
-	if not state then
-		print("error: trying to apply nil state on", inst)
+local function ChangeForm(inst, state, blighted)
+	inst.components.timer:StopTimer("state_change")
+	local old = inst:GetState()
+	local form = forms[state]
+	if old == state then
+		if blighted then
+			inst:AddTag("nightpack_blighted")
+			inst.drawnameoverride = nil
+			-- Vanilla netvars.lua:netvar:set_local (770015): forces the next set to notify clients even if only the blight tag changed.
+			inst._state:set_local(form.id)
+			inst._state:set(form.id)
+			OnStateDirty(inst)
+		end
 		return
 	end
-	local image_state = FUEL_STATES[state] and "fuel" or state
-	inst.components.inventoryitem:ChangeImageName("nightpack_" .. image_state)
-	inst.MiniMapEntity:SetIcon("nightpack_" .. image_state .. ".tex")
-	inst.AnimState:PlayAnimation(image_state)
-	UpdateOrbLight(inst)
 
-	local state_fn = StateFns[state]
-	if state_fn then
-		state_fn(inst, inst.components.inventoryitem.owner)
+	local owner = inst.components.equippable:IsEquipped() and inst.components.inventoryitem.owner
+	if old and owner then
+		UnequipForm(inst, owner, old)
+	end
+	if inst._exitform then
+		inst:_exitform()
+		inst._exitform = nil
+	end
+	local hauntable = inst.components.hauntable
+	if hauntable:IsHaunted() then
+		hauntable:StopHaunt()
 	end
 
-	inst.drawnameoverride = not inst:HasTag("nightpack_blighted")
-			and rawget(_G, "EncodeStrCode")
-			and EncodeStrCode({ content = state and "NAMES.NIGHTPACK_" .. image_state:upper() or "NAMES.NIGHTPACK" })
-		or nil
+	inst:AddOrRemoveTag("nightpack_blighted", blighted)
+	inst._state:set(form and form.id or 0)
+	local image = form and form.fuel and "fuel" or state
+	local name = image and "nightpack_" .. image or "nightpack"
+	inst.components.inventoryitem:ChangeImageName(image and name or nil)
+	inst.MiniMapEntity:SetIcon(name .. ".tex")
+	inst.AnimState:PlayAnimation(image or "anim")
+	if state then
+		inst._exitform = EnterForm(inst, state)
+		if owner then
+			EquipForm(inst, owner, state)
+		end
+	end
+	inst.drawnameoverride = not blighted and rawget(_G, "EncodeStrCode") and EncodeStrCode({ content = "NAMES." .. name:upper() }) or nil
+	OnStateDirty(inst)
 end
 
 local function BlightedName(inst, name)
@@ -375,33 +343,31 @@ local function ImmortalDisplayNameFn(inst)
 	end)
 end
 
-local function RenewState(inst, gemtype, isdummy, blighted, force)
-	if inst:HasTag("nightpack_blighted") and not (blighted or force) then
-		return
+local function GetWidget(state)
+	return forms[state] and forms[state].widget or "backpack"
+end
+
+local function Expand(inst, widget)
+	inst:AddTag("nightpack_expanded")
+	inst.components.container:WidgetSetup(widget)
+end
+
+-- Vanilla components/container.lua:Container:SetNumSlots (770015): a container cannot shrink.
+local function Resize(inst, widget, blighted)
+	local owner = inst.components.inventoryitem.owner
+	local container = inst.components.container
+	local isopen = container:IsOpen()
+	local newpack = SpawnPrefab("nightpack", inst.skinname, inst.skin_id)
+	local destination = newpack.components.container
+	if widget ~= "backpack" then
+		Expand(newpack, widget)
 	end
-	local owner = inst.components.inventoryitem and inst.components.inventoryitem.owner
-	-- healing --
-	RemoveListen(inst, owner)
-	-- dark --
-	if owner and owner.components.combat then
-		owner.components.combat.externaldamagemultipliers:RemoveModifier(inst, "nightpack")
-	end
-	-- light
-	if inst._light ~= nil then
-		if inst._light:IsValid() then
-			inst._light:Remove()
-		end
-		inst._light = nil
-	end
-	-- <renew pack> --
-	local isopen = inst.components.container:IsOpen()
-	local newpack = SpawnPrefab("nightpack")
 	if owner ~= nil then
 		if owner.components.inventory ~= nil then
 			owner.components.inventory:Unequip(EQUIPSLOTS.BODY)
 			owner.components.inventory:Equip(newpack)
 			if not isopen then
-				newpack.replica.container:Close()
+				destination:Close()
 			end
 		end
 	else
@@ -410,138 +376,85 @@ local function RenewState(inst, gemtype, isdummy, blighted, force)
 
 	if blighted then
 		CorruptionUtil.PlayCorruptionFx(newpack)
-		-- Set the destination capacity before moving items, including green-to-green corruption.
-		newpack:OnChangeState(gemtype)
-		newpack:AddTag("nightpack_blighted")
-		newpack.drawnameoverride = nil
 	end
-
-	local slots = inst.components.container.slots
-	local need_compress = newpack.components.container:GetNumSlots() < inst.components.container:GetNumSlots()
-	for _, slot, item in sorted_pairs(slots) do
-		if need_compress then
-			if not newpack.components.container:IsFull() or owner == nil then
-				newpack.components.container:GiveItem(item)
-			else
-				owner.components.inventory:GiveItem(item, nil, owner:GetPosition())
-			end
+	local compress = destination:GetNumSlots() < container:GetNumSlots()
+	for _, slot, item in sorted_pairs(container.slots) do
+		if not compress then
+			destination:GiveItem(item, slot)
+		elseif not destination:IsFull() or owner == nil then
+			destination:GiveItem(item)
 		else
-			newpack.components.container:GiveItem(item, slot)
+			owner.components.inventory:GiveItem(item, nil, owner:GetPosition())
 		end
 	end
 
-	local setImmortal = false
-	if inst:HasTag("keepfresh") and newpack.setImmortal then
-		setImmortal = true
-	end
+	local immortal = inst:HasTag("keepfresh") and newpack.setImmortal
 	inst:Remove()
-
-	if gemtype and not blighted then
-		newpack:OnGemTrade(gemtype, isdummy, true)
-	end
-
-	if setImmortal then
+	if immortal then
 		newpack:setImmortal()
 		ImmortalDisplayNameFn(newpack)
 	end
 	return newpack
 end
 
-local CORRUPTED_STATES = { red = true, blue = true, purple = true, yellow = true, orange = true, green = true }
+local function RenewState(inst, state, isdummy, blighted, force)
+	if inst:HasTag("nightpack_blighted") and not (blighted or force) then
+		return
+	end
+
+	local widget = GetWidget(state)
+	if widget ~= GetWidget(inst:GetState()) then
+		inst = Resize(inst, widget, blighted)
+	elseif blighted then
+		CorruptionUtil.PlayCorruptionFx(inst)
+	end
+
+	ChangeForm(inst, state, blighted)
+	if state and not blighted then
+		local fx = SpawnPrefab("pandorachest_reset")
+		if fx ~= nil then
+			fx.entity:SetParent((inst.components.inventoryitem.owner or inst).entity)
+		end
+		local form = forms[state]
+		inst.SoundEmitter:PlaySound(form.fuel and "dontstarve/common/nightmareAddFuel" or "dontstarve/common/telebase_gemplace")
+		if form.duration then
+			inst.components.timer:StartTimer("state_change", form.duration * (isdummy and TUNING.NIGHTPACK_DUMMY_DURATION_MULT or 1))
+		end
+	end
+	return inst
+end
+
 local function CorruptWithGem(inst, state)
-	if not CORRUPTED_STATES[state] or (inst:HasTag("nightpack_blighted") and inst:GetState() == state) then
+	if not NightPack.CanBlight(state) or (inst:HasTag("nightpack_blighted") and inst:GetState() == state) then
 		return false
 	end
 	return inst:RenewState(state, false, true) ~= nil
 end
 
-local function OnChangeState(inst, state, duration)
-	if inst:HasTag("nightpack_blighted") then
-		return
-	end
-	inst:SetState(state)
-	inst.components.timer:StopTimer("state_change")
-	if duration then
-		inst.components.timer:StartTimer("state_change", duration)
-	end
-	inst:ApplyState()
-end
-
-local days = TUNING.TOTAL_DAY_TIME
-local GEM_DURATIONS = {
-	red = 1.2 * days,
-	dark = 1.2 * days,
-	purple = 2.4 * days,
-	light = 2.4 * days,
-	blue = 4.8 * days,
-	yellow = 3.6 * days,
-	orange = 1.2 * days,
-	green = 12 * days,
-	opal = 12 * days,
-}
-
-local function OnGemTrade(inst, gemtype, isdummy, from_renew)
-	if inst:HasTag("nightpack_blighted") then
-		return
-	end
-	local owner = inst.components.inventoryitem.owner
-	if not from_renew then
-		if inst:GetState() ~= gemtype then
-			inst:RenewState(gemtype, isdummy)
-			return
-		else
-			try_reopen(inst, owner)
-		end
-	end
-
-	local fx = SpawnPrefab("pandorachest_reset")
-	if fx ~= nil then
-		fx.entity:SetParent((owner or inst).entity)
-	end
-	if gemtype == "nightmare" or gemtype == "horror" then
-		inst.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
-	else
-		inst.SoundEmitter:PlaySound("dontstarve/common/telebase_gemplace")
-	end
-	inst:OnChangeState(gemtype, GEM_DURATIONS[gemtype] and GEM_DURATIONS[gemtype] * (isdummy and 1.5 or 1))
+local function OnGemTrade(inst, gemtype, isdummy)
+	inst:RenewState(gemtype, isdummy)
 end
 
 local function onequip(inst, owner)
-	if inst.components.container ~= nil and not owner:HasTag("equipmentmodel") then
+	if not owner:HasTag("equipmentmodel") then
 		inst.components.container:Open(owner)
 	end
-	if inst:GetState() then
-		inst:ApplyState()
-	end
+	EquipForm(inst, owner, inst:GetState())
 end
 
 local function onunequip(inst, owner)
-	if inst.components.container then
-		inst.components.container:Close(owner)
-	end
-	-- healing --
-	RemoveListen(inst, owner)
-	-- dark --
-	if owner.components.combat then
-		owner.components.combat.externaldamagemultipliers:RemoveModifier(inst, "nightpack")
-	end
-	if inst.pickup_task ~= nil then
-		inst.pickup_task:Cancel()
-		inst.pickup_task = nil
-	end
-	-- light
-	if inst._light ~= nil and inst._light:IsValid() then
-		inst._light.entity:SetParent(inst.entity)
-	end
+	inst.components.container:Close(owner)
+	UnequipForm(inst, owner, inst:GetState())
 end
 
 local function OnPreLoad(inst, data)
-	if data and type(data._state) == "string" then -- for old buggy codes...
-		if data.blighted and CORRUPTED_STATES[data._state] then
-			inst:AddTag("nightpack_blighted")
+	local state = data and data._state
+	local form = forms[state]
+	if form then
+		if form.widget then
+			Expand(inst, form.widget)
 		end
-		inst:SetState(data._state)
-		inst:ApplyState()
+		ChangeForm(inst, state, data.blighted and form.blight)
 	end
 end
 
@@ -550,37 +463,22 @@ local function OnSave(inst, data)
 	data.blighted = inst:HasTag("nightpack_blighted") or nil
 end
 
-local function OnRemove(inst)
-	if inst._light ~= nil then
-		inst._light:Remove()
+local function on_timerdone(inst, data)
+	if data.name == "state_change" then
+		inst:RenewState()
 	end
-end
-
-local function on_timerdone(inst)
-	inst:RenewState()
 end
 
 local function OnEntityReplicated(inst)
-	inst.replica.container:WidgetSetup("backpack")
-	UpdateOrbLight(inst)
+	-- Vanilla entityreplica.lua:EntityScript:ReplicateEntity (770015): initial tags are available before OnEntityReplicated.
+	-- Vanilla prefabs/container_classified.lua:InitializeSlots (770015): slots cannot be reinitialized after RegisterNetListeners.
+	inst.replica.container:WidgetSetup(GetWidget(inst:HasTag("nightpack_expanded") and "green" or inst:GetState()))
+	OnStateDirty(inst)
 end
 
-local function OnStateDirty(inst)
-	UpdateOrbLight(inst)
-	if inst:GetState() == "green" then
-		if not inst.is_greenpack then
-			inst.replica.container:WidgetSetup("piggyback")
-			inst.is_greenpack = true
-		end
-	elseif inst.is_greenpack then
-		inst.replica.container:WidgetSetup("backpack")
-		inst.is_greenpack = false
-	end
-end
-
-local function getstatus(inst, viwer)
+local function getstatus(inst)
 	local state = inst:GetState()
-	return state and (FUEL_STATES[state] and "FUEL" or state:upper())
+	return state and (forms[state].fuel and "FUEL" or state:upper())
 end
 
 local function fn()
@@ -617,7 +515,6 @@ local function fn()
 	inst.entity:SetPristine()
 
 	if not TheWorld.ismastersim then
-		inst.is_greenpack = false
 		inst.OnEntityReplicated = OnEntityReplicated
 		inst:ListenForEvent("statedirty", OnStateDirty)
 		return inst
@@ -645,16 +542,13 @@ local function fn()
 
 	MakeHauntableLaunchAndDropFirstItem(inst)
 
-	inst.SetState = SetState
 	inst.OnGemTrade = OnGemTrade
 	inst.CorruptWithGem = CorruptWithGem
-	inst.ApplyState = ApplyState
 	inst.RenewState = RenewState
-	inst.OnChangeState = OnChangeState
 
 	inst.OnSave = OnSave
 	inst.OnPreLoad = OnPreLoad
-	inst.OnRemoveEntity = OnRemove
+	inst.OnRemoveEntity = RemoveLight
 
 	inst:ListenForEvent("immortalchangenamedirty", function(_inst)
 		if _inst:HasTag("keepfresh") and _inst.immortalchangename:value() then
