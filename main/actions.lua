@@ -87,17 +87,8 @@ end
 
 -- [[ Gem Trade ]] --
 
-local GEM_MAP = {
-	horrorfuel = "horror",
-	nightmarefuel = "nightmare",
-	redgem = "red",
-	bluegem = "blue",
-	purplegem = "purple",
-	yellowgem = "yellow",
-	orangegem = "orange",
-	greengem = "green",
-	opalpreciousgem = "opal",
-}
+local NightPack = require("nightstories/nightpack")
+
 NS_ACTIONS.GEMTRADE.fn = function(act)
 	if act.target == nil or act.target:HasTag("nightpack_blighted") then
 		return false
@@ -107,7 +98,7 @@ NS_ACTIONS.GEMTRADE.fn = function(act)
 	if doer.components.inventory then
 		local item = doer.components.inventory:RemoveItem(act.invobject)
 		if target.OnGemTrade then
-			local gem_type = GEM_MAP[item.prefab]
+			local gem_type = NightPack.bygem[item.prefab]
 			if gem_type then
 				target:OnGemTrade(gem_type, doer.prefab == "dummy")
 			end
@@ -440,15 +431,17 @@ end)
 
 AddComponentAction("USEITEM", "inventoryitem", function(inst, doer, target, actions, right)
 	local staff_action = right and get_staff_action(inst, doer, target)
+	local form = NightPack.forms[NightPack.bygem[inst.prefab]]
 	if staff_action then
 		table.insert(actions, staff_action)
 	elseif
 		right
 		and target.prefab == "nightpack"
 		and not target:HasTag("nightpack_blighted")
+		and form ~= nil
 		and inst:HasTag("nightpackgem")
 		and not doer.replica.rider:IsRiding()
-		and not (target:HasTag("nofuelsocket") and (inst.prefab == "nightmarefuel" or inst.prefab == "horrorfuel"))
+		and not (target:HasTag("nofuelsocket") and form.fuel)
 	then
 		table.insert(actions, NS_ACTIONS.GEMTRADE)
 	elseif

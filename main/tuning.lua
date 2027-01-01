@@ -84,6 +84,23 @@ TUNING.SALTLICK_DREADSTONE_RECIPE_COST = 6
 TUNING.HEALTH_FUELPOCKETWATCH_COST = -30
 TUNING.HEALTH_FUELPOCKETWATCH_COST_MORE = -50
 
+local day = TUNING.TOTAL_DAY_TIME
+TUNING.NIGHTPACK_FORMS = {
+	red = { id = 1, gem = "redgem", duration = 1.2 * day, blight = true },
+	blue = { id = 2, gem = "bluegem", duration = 4.8 * day, blight = true },
+	purple = { id = 3, gem = "purplegem", duration = 2.4 * day, blight = true },
+	yellow = { id = 4, gem = "yellowgem", duration = 3.6 * day, blight = true },
+	orange = { id = 5, gem = "orangegem", duration = 1.2 * day, blight = true },
+	green = { id = 6, gem = "greengem", duration = 12 * day, blight = true, widget = "piggyback" },
+	opal = { id = 7, gem = "opalpreciousgem", duration = 12 * day },
+	dark = { id = 8, duration = 1.2 * day },
+	light = { id = 9, duration = 2.4 * day },
+	nightmare = { id = 10, gem = "nightmarefuel", fuel = 0.5 },
+	horror = { id = 11, gem = "horrorfuel", fuel = 1 },
+}
+TUNING.NIGHTPACK_FUEL_CAPACITY = 360
+TUNING.NIGHTPACK_DUMMY_DURATION_MULT = 1.5
+
 TUNING.LUNAR_SEED_DAPPERNESS = -TUNING.CRAZINESS_SMALL * 0.4
 
 TUNING.BLACKHOLESTAFF_USES = 10

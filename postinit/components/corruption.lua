@@ -1,16 +1,10 @@
 local CorruptionUtil = require("nightstories/corruptionutil")
 
-local GEM_STATES = {
-	redgem = "red",
-	bluegem = "blue",
-	purplegem = "purple",
-	yellowgem = "yellow",
-	orangegem = "orange",
-	greengem = "green",
-}
+local NightPack = require("nightstories/nightpack")
 
 local function GetState(staff)
-	return staff and staff.prefab == "king_cane" and staff._gem and GEM_STATES[staff._gem:value()] or nil
+	local state = staff and staff.prefab == "king_cane" and staff._gem and NightPack.bygem[staff._gem:value()]
+	return NightPack.CanBlight(state) and state or nil
 end
 
 local function CanCorrupt(staff, target)

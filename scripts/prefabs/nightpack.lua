@@ -13,34 +13,16 @@ local prefabs = {
 	"atrium_portal_fx",
 }
 
-local STATE_NAMES = {
-	"red",
-	"blue",
-	"purple",
-	"yellow",
-	"orange",
-	"green",
-	"opal",
-	"dark", -- Deprecated
-	"light", -- Deprecated
-	"nightmare",
-	"horror",
-}
-
-local FUEL_STATES = {
-	nightmare = true,
-	horror = true,
-}
-
-local STATE_IDS = table.invert(STATE_NAMES)
+local NightPack = require("nightstories/nightpack")
+local forms = NightPack.forms
 
 local function SetState(inst, state)
-	inst._state:set(STATE_IDS[state] or 0)
+	local form = forms[state]
+	inst._state:set(form and form.id or 0)
 end
 
 local function GetState(inst)
-	local id = inst._state:value()
-	return id ~= 0 and STATE_NAMES[id] or nil
+	return NightPack.byid[inst._state:value()]
 end
 
 -- function RED --
@@ -337,7 +319,7 @@ local function ApplyState(inst, override_state)
 		print("error: trying to apply nil state on", inst)
 		return
 	end
-	local image_state = FUEL_STATES[state] and "fuel" or state
+	local image_state = forms[state].fuel and "fuel" or state
 	inst.components.inventoryitem:ChangeImageName("nightpack_" .. image_state)
 	inst.MiniMapEntity:SetIcon("nightpack_" .. image_state .. ".tex")
 	inst.AnimState:PlayAnimation(image_state)
@@ -447,9 +429,8 @@ local function RenewState(inst, gemtype, isdummy, blighted, force)
 	return newpack
 end
 
-local CORRUPTED_STATES = { red = true, blue = true, purple = true, yellow = true, orange = true, green = true }
 local function CorruptWithGem(inst, state)
-	if not CORRUPTED_STATES[state] or (inst:HasTag("nightpack_blighted") and inst:GetState() == state) then
+	if not NightPack.CanBlight(state) or (inst:HasTag("nightpack_blighted") and inst:GetState() == state) then
 		return false
 	end
 	return inst:RenewState(state, false, true) ~= nil
@@ -466,19 +447,6 @@ local function OnChangeState(inst, state, duration)
 	end
 	inst:ApplyState()
 end
-
-local days = TUNING.TOTAL_DAY_TIME
-local GEM_DURATIONS = {
-	red = 1.2 * days,
-	dark = 1.2 * days,
-	purple = 2.4 * days,
-	light = 2.4 * days,
-	blue = 4.8 * days,
-	yellow = 3.6 * days,
-	orange = 1.2 * days,
-	green = 12 * days,
-	opal = 12 * days,
-}
 
 local function OnGemTrade(inst, gemtype, isdummy, from_renew)
 	if inst:HasTag("nightpack_blighted") then
@@ -498,12 +466,13 @@ local function OnGemTrade(inst, gemtype, isdummy, from_renew)
 	if fx ~= nil then
 		fx.entity:SetParent((owner or inst).entity)
 	end
-	if gemtype == "nightmare" or gemtype == "horror" then
+	local form = forms[gemtype]
+	if form.fuel then
 		inst.SoundEmitter:PlaySound("dontstarve/common/nightmareAddFuel")
 	else
 		inst.SoundEmitter:PlaySound("dontstarve/common/telebase_gemplace")
 	end
-	inst:OnChangeState(gemtype, GEM_DURATIONS[gemtype] and GEM_DURATIONS[gemtype] * (isdummy and 1.5 or 1))
+	inst:OnChangeState(gemtype, form.duration and form.duration * (isdummy and TUNING.NIGHTPACK_DUMMY_DURATION_MULT or 1))
 end
 
 local function onequip(inst, owner)
@@ -537,7 +506,7 @@ end
 
 local function OnPreLoad(inst, data)
 	if data and type(data._state) == "string" then -- for old buggy codes...
-		if data.blighted and CORRUPTED_STATES[data._state] then
+		if data.blighted and NightPack.CanBlight(data._state) then
 			inst:AddTag("nightpack_blighted")
 		end
 		inst:SetState(data._state)
@@ -580,7 +549,7 @@ end
 
 local function getstatus(inst, viwer)
 	local state = inst:GetState()
-	return state and (FUEL_STATES[state] and "FUEL" or state:upper())
+	return state and (forms[state].fuel and "FUEL" or state:upper())
 end
 
 local function fn()

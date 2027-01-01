@@ -2,17 +2,6 @@ local function add_tag(inst)
 	inst:AddTag("nightpackgem")
 end
 
-local NIGHTPACK_GEMS = {
-	"horrorfuel",
-	"nightmarefuel",
-	"redgem",
-	"bluegem",
-	"purplegem",
-	"yellowgem",
-	"orangegem",
-	"greengem",
-	"opalpreciousgem",
-}
-for _, prefab in ipairs(NIGHTPACK_GEMS) do
+for prefab in pairs(require("nightstories/nightpack").bygem) do
 	AddPrefabPostInit(prefab, add_tag)
 end
