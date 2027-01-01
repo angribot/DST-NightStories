@@ -10,6 +10,11 @@ local prefabs = {
 local BOOK_WETNESS_RANGE = 64 * 1.2 -- this is our "outer" sleep radius
 local MAX_WETNESS = 100 -- same as MAX_WETNESS in weather.lua :angri: :ducky_smile_dyn:
 
+local function IsWaterproof(ent)
+	local moisture = ent and ent.components.moisture
+	return moisture and moisture:GetWaterproofness() >= 1
+end
+
 local book_defs = {
 	{
 		name = "book_wetness",
@@ -36,7 +41,9 @@ local book_defs = {
 						fx.Transform:SetPosition(ent.Transform:GetWorldPosition())
 						fx.Transform:SetRotation(ent.Transform:GetRotation())
 					else
-						ent.components.moisture:SetPercent(1)
+						if not IsWaterproof(ent) then
+							ent.components.moisture:SetPercent(1)
+						end
 						local fx = SpawnPrefab(ent.components.rider and ent.components.rider:IsRiding() and "fx_book_rain_mount" or "fx_book_rain")
 						fx.Transform:SetPosition(ent.Transform:GetWorldPosition())
 						fx.Transform:SetRotation(ent.Transform:GetRotation())
@@ -44,7 +51,7 @@ local book_defs = {
 				elseif ent.components.inventoryitemmoisture then
 					if should_dry then
 						ent.components.inventoryitemmoisture:SetMoisture(0)
-					else
+					elseif not IsWaterproof(ent.components.inventoryitem:GetGrandOwner()) then
 						ent.components.inventoryitemmoisture:SetMoisture(MAX_WETNESS)
 					end
 				end
