@@ -220,9 +220,8 @@ function DummyBadge:HideEffigy(effigy_type)
 end
 
 function DummyBadge:DoTransition()
-	local sanity = self.owner.replica.sanity
-	local new_sanity_mode = sanity:GetSanityMode()
-	self.inducedinsanity = sanity:GetIsInducedInsanity() == true
+	local new_sanity_mode = self.owner.replica.sanity:GetSanityMode()
+	self.inducedinsanity = self.owner._inducedinsanity:value()
 	self.target_sanitymode = new_sanity_mode
 	self.target_inducedinsanity = self.inducedinsanity
 	if self.sanitymode ~= new_sanity_mode then
@@ -297,9 +296,8 @@ function DummyBadge:OnUpdate(dt)
 		return
 	end
 
-	local sanity = self.owner.replica.sanity
-	local sanitymode = sanity:GetSanityMode()
-	local inducedinsanity = sanity:GetIsInducedInsanity() == true
+	local sanitymode = self.owner.replica.sanity:GetSanityMode()
+	local inducedinsanity = self.owner._inducedinsanity:value()
 	if self.target_sanitymode ~= sanitymode or self.target_inducedinsanity ~= inducedinsanity then
 		self.target_sanitymode = sanitymode
 		self.target_inducedinsanity = inducedinsanity

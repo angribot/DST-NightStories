@@ -1,6 +1,6 @@
 local MakePlayerCharacter = require("prefabs/player_common")
+local Sanity = require("components/sanity")
 local DummyBadge = require("widgets/dummybadge")
-local BUILDER_TAG = "ns_builder_dummy"
 
 local assets = {
 	Asset("SCRIPT", "scripts/prefabs/player_common.lua"),
@@ -53,53 +53,6 @@ local function get_equippable_dapperness(owner, equippable)
 	return dapperness
 end
 
-local function check_insanity(inst)
-	local sanity = inst.components.sanity
-	if not sanity then
-		return
-	end
-
-	local percent_ignoresinduced = sanity.current / sanity.max
-	if sanity.mode == SANITY_MODE_INSANITY then
-		if sanity.sane and percent_ignoresinduced <= TUNING.SANITY_BECOME_INSANE_THRESH then --30
-			sanity.sane = false
-		elseif not sanity.sane and percent_ignoresinduced >= TUNING.SANITY_BECOME_SANE_THRESH then --35
-			sanity.sane = true
-		end
-	else
-		if sanity.sane and percent_ignoresinduced >= TUNING.SANITY_BECOME_ENLIGHTENED_THRESH then
-			sanity.sane = false
-		elseif not sanity.sane and percent_ignoresinduced <= TUNING.SANITY_LOSE_ENLIGHTENMENT_THRESH then
-			sanity.sane = true
-		end
-	end
-
-	if sanity:IsSane() ~= sanity._oldissane then
-		sanity._oldissane = sanity:IsSane()
-		if sanity._oldissane then
-			if sanity.onSane ~= nil then
-				sanity.onSane(sanity.inst)
-			end
-			sanity.inst:PushEvent("gosane")
-			ProfileStatsSet("went_sane", true)
-		else
-			if sanity.mode == SANITY_MODE_INSANITY then
-				if sanity.onInsane ~= nil then
-					sanity.onInsane(sanity.inst)
-				end
-				sanity.inst:PushEvent("goinsane")
-				ProfileStatsSet("went_insane", true)
-			else --sanity.mode == SANITY_MODE_LUNACY
-				if sanity.onEnlightened ~= nil then
-					sanity.onEnlightened(sanity.inst)
-				end
-				sanity.inst:PushEvent("goenlightened")
-				ProfileStatsSet("went_enlightened", true)
-			end
-		end
-	end
-end
-
 local function do_hunger_rate_change(inst)
 	if inst:HasTag("playerghost") or inst.components.health:IsDead() then
 		return
@@ -131,28 +84,20 @@ local function do_hunger_rate_change(inst)
 end
 
 local function on_health_sanity_change(inst)
-	if inst.components.sanity and inst.components.health then
-		local sanity = inst.components.sanity
-		sanity.current = inst.components.health.currenthealth
-		sanity.inst:PushEvent("sanitydelta", {
-			oldpercent = sanity._oldpercent,
-			newpercent = sanity:GetPercent(),
-			overtime = true,
-			sanitymode = sanity.mode,
-		})
-		sanity._oldpercent = sanity:GetPercent()
-	end
-	check_insanity(inst)
+	local sanity = inst.components.sanity
+	local redirect, ignore = sanity.redirect, sanity.ignore
+	sanity.redirect, sanity.ignore = nil, false
+	sanity.current = inst.components.health.currenthealth
+	Sanity.DoDelta(sanity, 0, true)
+	sanity.redirect, sanity.ignore = redirect, ignore
 	do_hunger_rate_change(inst)
 end
 
-local function redirect_to_health(inst, amount, overtime, ...)
-	if inst:HasTag("playerghost") then
-		return
+local function redirect_to_health(inst, amount, overtime)
+	local health = inst.components.health
+	if not inst:HasTag("playerghost") and (amount < 0 or not health:IsDead()) then
+		health:DoDelta(amount, overtime, "lose_sanity", true, nil, true)
 	end
-	return inst.components.health
-		and (amount and amount < 0 or inst.components.health.currenthealth > 0)
-		and inst.components.health:DoDelta(amount, overtime, "lose_sanity", true, nil, true)
 end
 
 local MIN_REVIVE_HEALTH = 5
@@ -210,7 +155,7 @@ local function on_debuff_added(inst, name, ...)
 end
 
 local common_postinit = function(inst)
-	inst:AddTag(BUILDER_TAG)
+	inst:AddTag("ns_builder_dummy")
 	inst:AddTag("insomniac")
 	inst:AddTag("reader")
 	inst:AddTag("nightstorychar")
@@ -220,6 +165,7 @@ local common_postinit = function(inst)
 	inst.MiniMapEntity:SetIcon("dummy.tex")
 
 	inst._resource_rate = net_float(inst.GUID, "dummy.resource_rate")
+	inst._inducedinsanity = net_bool(inst.GUID, "dummy.inducedinsanity")
 
 	if not (TheNet:GetServerGameMode() == "lavaarena" or TheNet:GetServerGameMode() == "quagmire" or TheNet:IsDedicated()) then
 		inst.CreateHealthBadge = DummyBadge
@@ -243,13 +189,19 @@ local master_postinit = function(inst)
 
 	inst.components.health:SetMaxHealth(TUNING.DUMMY_HEALTH)
 	inst.components.hunger:SetMax(TUNING.DUMMY_HUNGER)
-	inst.components.sanity:SetMax(TUNING.DUMMY_HEALTH)
-
-	inst.components.sanity.dapperness = TUNING.DAPPERNESS_MED
-	inst.components.sanity.night_drain_mult = TUNING.DUMMY_NIGHT_SANITY_MULT
-	inst.components.sanity.neg_aura_modifiers:SetModifier(inst, TUNING.DUMMY_SANITY_MULT, "dummy")
-	inst.components.sanity.redirect = redirect_to_health
-	inst.components.sanity.get_equippable_dappernessfn = get_equippable_dapperness
+	local sanity = inst.components.sanity
+	sanity:SetMax(TUNING.DUMMY_HEALTH)
+	sanity.dapperness = TUNING.DAPPERNESS_MED
+	sanity.night_drain_mult = TUNING.DUMMY_NIGHT_SANITY_MULT
+	sanity.neg_aura_modifiers:SetModifier(inst, TUNING.DUMMY_SANITY_MULT, "dummy")
+	sanity.get_equippable_dappernessfn = get_equippable_dapperness
+	sanity.GetPercent = sanity.GetRealPercent
+	-- Vanilla components/sanity.lua:Sanity:OnUpdate (770015): ignore skips recalculation unless redirect is set.
+	sanity.redirect = redirect_to_health
+	-- Vanilla components/sanity.lua:Sanity:DoDelta (770015): sanitydelta listeners can change sanity again before the call returns.
+	function sanity:DoDelta(amount, overtime)
+		redirect_to_health(self.inst, amount, overtime)
+	end
 
 	inst.components.health.disable_penalty = true
 
@@ -267,6 +219,9 @@ local master_postinit = function(inst)
 
 	inst:ListenForEvent("respawnfromghost", on_respawn_from_ghost)
 	inst:ListenForEvent("healthdelta", on_health_sanity_change)
+	inst:ListenForEvent("inducedinsanity", function(inst, induced)
+		inst._inducedinsanity:set(induced == true)
+	end)
 	local gamemode = TheNet:GetServerGameMode()
 	if gamemode ~= "lavaarena" and gamemode ~= "quagmire" then
 		inst:AddComponent("dummyhealthrate")
@@ -274,27 +229,6 @@ local master_postinit = function(inst)
 
 	inst.skeleton_prefab = nil
 	inst:ListenForEvent("death", on_death)
-
-	-- Hack Builder:RemoveIngredients so Dummy won't do anim when crafting costs Sanity-Health.
-	if inst.components.builder then
-		local remove_ingredients = inst.components.builder.RemoveIngredients
-		inst.components.builder.RemoveIngredients = function(self, ingredients, recname, ...)
-			local builder_tag = AllRecipes[recname] and AllRecipes[recname].builder_tag
-			if builder_tag == BUILDER_TAG then
-				local push_event = self.inst.PushEvent
-				self.inst.PushEvent = function(inst, event, ...)
-					if event ~= "consumehealthcost" then
-						return push_event(inst, event, ...)
-					end
-				end
-				local ret = remove_ingredients(self, ingredients, recname, ...)
-				self.inst.PushEvent = push_event
-				return ret
-			else
-				return remove_ingredients(self, ingredients, recname, ...)
-			end
-		end
-	end
 end
 
 return MakePlayerCharacter("dummy", prefabs, assets, common_postinit, master_postinit)
