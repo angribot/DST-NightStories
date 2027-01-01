@@ -3,13 +3,6 @@ AddPrefabPostInit("player_classified", function(inst)
 	inst.inducedinsanity = GLOBAL.net_bool(inst.GUID, "sanity.inducedinsanity")
 end)
 local Sanity = require("components/sanity")
-local sanity_get_percent = Sanity.GetPercent
-function Sanity:GetPercent()
-	if self.inst.prefab == "dummy" then
-		return self:GetRealPercent()
-	end
-	return sanity_get_percent(self)
-end
 
 -- Dummy's sanity mirrors her health.
 local transfer_component = Sanity.TransferComponent
