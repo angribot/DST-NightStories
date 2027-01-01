@@ -5,14 +5,6 @@ local foodvalue = {
 }
 
 GLOBAL.FOODTYPE.NIGHTMAREFUEL = "NIGHTMAREFUEL"
-local Eater = require("components/eater")
-local prefers_to_eat = Eater.PrefersToEat
-function Eater:PrefersToEat(food)
-	if food and food.components.nightfuel and self.inst:HasTag("nightfueleater") then
-		return true
-	end
-	return prefers_to_eat(self, food)
-end
 
 local FUEL_PREFAB_MULT = {
 	["nightmarefuel"] = 1,
