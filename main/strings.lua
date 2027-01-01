@@ -1,11 +1,5 @@
 local STRINGS = GLOBAL.STRINGS
 
-local SPEECHES = {
-	civi = require("speech_civi"),
-	miotan = require("speech_miotan"),
-	dummy = require("speech_dummy"),
-}
-
 local strings = {
 	ANNOUNCE_GLASSIC_BROKE = "WEAPON BREAK!",
 	ACTIONS = {
@@ -282,9 +276,9 @@ local strings = {
 				COOKGIFTWRAP = "That's a cooker's wrap!",
 			},
 		},
-		CIVI = GLOBAL.deepcopy(SPEECHES["civi"]),
-		MIOTAN = GLOBAL.deepcopy(SPEECHES["miotan"]),
-		DUMMY = GLOBAL.deepcopy(SPEECHES["dummy"]),
+		CIVI = require("speech_civi"),
+		MIOTAN = require("speech_miotan"),
+		DUMMY = require("speech_dummy"),
 		WICKERBOTTOM = {
 			ACTIONFAIL = {
 				READ = {
@@ -369,26 +363,3 @@ GLOBAL.scheduler:ExecuteInTime(0, function()
 		STRCODE_TALKER[STRINGS.ANNOUNCE_GLASSIC_BROKE] = "ANNOUNCE_GLASSIC_BROKE"
 	end
 end)
-
-local function MergeCharacterSpeech(char, source)
-	local file, errormsg = GLOBAL.io.open(MODROOT .. "scripts/speech_" .. char .. ".lua", "w")
-	if not file then
-		print("Can't update " .. MODROOT .. "scripts/speech_" .. char .. ".lua" .. "\n" .. tostring(errormsg))
-		return
-	end
-	require("glassicapi/tools/translation").MergeSpeechFile(SPEECHES[char], file, source)
-end
-
-function GLOBAL.UpdateNsStrings(update_speech)
-	if update_speech then
-		MergeCharacterSpeech("miotan", "speech_wortox")
-		MergeCharacterSpeech("dummy", "speech_wendy")
-		MergeCharacterSpeech("civi")
-	end
-	local file, errormsg = GLOBAL.io.open(MODROOT .. "languages/strings.pot", "w")
-	if not file then
-		print("Can't generate " .. MODROOT .. "languages/strings.pot" .. "\n" .. tostring(errormsg))
-		return
-	end
-	require("glassicapi/tools/translation").MakePOTFromStrings(file, strings)
-end
