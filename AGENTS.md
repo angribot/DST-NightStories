@@ -12,6 +12,8 @@ Target the latest game build. Add compatibility code for older builds or third-p
 
 Name game and mod content by its in-game string in the language you are writing, in replies as well as files: English from `STRINGS` (the game's `strings.lua`, this mod's `main/strings.lua`), other languages from the matching `.po` (the game's `languages/`, this mod's `languages/`). An empty `msgstr` means the game shows the English name (e.g. Civi).
 
+Keep English Lua sources and `languages/chinese_s.po` in sync: update the matching Chinese `msgctxt`/`msgid` entry whenever a user-visible English string changes, and preserve placeholder names and order.
+
 ## Code layout
 
 Mirror the vanilla `scripts/` layout.
