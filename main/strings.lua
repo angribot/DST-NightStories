@@ -1,5 +1,17 @@
 local STRINGS = GLOBAL.STRINGS
 
+ACTION_LABELS = {
+	FUELPOCKETWATCH = "Hack",
+	LUNARSHADOWCHARGE = "Charge",
+	LUNARSHADOWSTATE = "Switch State",
+	MIODEVOUR = "Devour",
+	MIOPURIFY = "Purify",
+	TOGGLETOTEM = {
+		ON = "Activate",
+		OFF = "Deactivate",
+	},
+}
+
 local strings = {
 	ANNOUNCE_GLASSIC_BROKE = "WEAPON BREAK!",
 	ACTIONS = {
@@ -13,16 +25,6 @@ local strings = {
 			BATTERY = "Set Battery",
 		},
 		COOKPACKAGE = "Pacook",
-		FUELPOCKETWATCH = "Hack",
-		-- MOONLIGHTSHADOW_CHARGE = "Charge",
-		LUNARSHADOWCHARGE = "Charge",
-		LUNARSHADOWSTATE = "Switch State",
-		MIODEVOUR = "Devour",
-		MIOPURIFY = "Purify",
-		TOGGLETOTEM = {
-			ON = "Activate",
-			OFF = "Deactivate",
-		},
 	},
 	UI = {
 		CRAFTING = {
@@ -355,6 +357,11 @@ GA.Strings.Merge(strings)
 GA.Strings.Merge(require("speech_wortox"), STRINGS.CHARACTERS.MIOTAN, true)
 GA.Strings.Merge(require("speech_wendy"), STRINGS.CHARACTERS.DUMMY, true)
 GA.Strings.LoadPO(MODROOT .. "languages")
+
+GLOBAL.TranslateStringTable({ ACTIONS = ACTION_LABELS })
+if GLOBAL.IsInFrontEnd() then
+	GA.Strings.Merge(ACTION_LABELS, STRINGS.ACTIONS)
+end
 
 -- Wait for DST Fixed
 GLOBAL.scheduler:ExecuteInTime(0, function()
