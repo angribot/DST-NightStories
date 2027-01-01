@@ -189,9 +189,9 @@ local function EquipForm(inst, owner, state)
 	if state == "red" and not owner:HasTag("equipmentmodel") then
 		ActivateListen(inst, owner)
 	elseif state == "orange" then
-		inst.pickup_task = inst:DoPeriodicTask(TUNING.ORANGEAMULET_ICD / 2, pickup, nil, owner)
+		inst.pickup_task = inst:DoPeriodicTask(forms[state].pickupinterval, pickup, nil, owner)
 	elseif state == "dark" and owner.components.combat then
-		owner.components.combat.externaldamagemultipliers:SetModifier(inst, 1.2, "nightpack")
+		owner.components.combat.externaldamagemultipliers:SetModifier(inst, forms[state].damagemult, "nightpack")
 	elseif inst._light ~= nil and inst._light:IsValid() then
 		inst._light.entity:SetParent(owner.entity)
 	end
@@ -231,7 +231,7 @@ local function EnterForm(inst, state)
 		inst.components.equippable:SetDappernessFn(Dapperness)
 	elseif state == "yellow" then
 		inst._oldspeed = inst.components.equippable.walkspeedmult
-		inst.components.equippable.walkspeedmult = 1.2
+		inst.components.equippable.walkspeedmult = forms[state].walkspeedmult
 	elseif state == "light" then
 		SetLight(inst, 0.5, 3)
 	elseif forms[state].fuel then
