@@ -51,7 +51,6 @@ local postinit = {
 	"components/shadowcreaturespawner",
 	"components/skilltreeupdater",
 	"components/spellcaster",
-	"components/trader",
 	"components/wagpunk_arena_manager",
 	-- prefabs
 	"prefabs/alterguardianhat",

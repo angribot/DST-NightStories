@@ -58,6 +58,15 @@ AddPrefabPostInit("birdcage", function(inst)
 	end
 
 	local trader = inst.components.trader
+	local AcceptGift = trader.AcceptGift
+	function trader:AcceptGift(giver, item, count)
+		local edible = item.components.edible
+		if item.components.stackable and edible and (edible.foodtype ~= GLOBAL.FOODTYPE.LUNAR_SHARDS or item.prefab == "moonglass_charged") then
+			count = item.components.stackable.stacksize
+		end
+		return AcceptGift(self, giver, item, count)
+	end
+
 	if digest_food == nil then
 		digest_food = devassert(UpvalueUtil.GetUpvalue(trader.onaccept, "DigestFood"), "Could not find DigestFood")
 		if digest_food == nil then
