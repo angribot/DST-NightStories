@@ -1,11 +1,5 @@
 local STRINGS = GLOBAL.STRINGS
 
-local SPEECHES = {
-	civi = require("speech_civi"),
-	miotan = require("speech_miotan"),
-	dummy = require("speech_dummy"),
-}
-
 local strings = {
 	ANNOUNCE_GLASSIC_BROKE = "WEAPON BREAK!",
 	ACTIONS = {
@@ -282,9 +276,9 @@ local strings = {
 				COOKGIFTWRAP = "That's a cooker's wrap!",
 			},
 		},
-		CIVI = GLOBAL.deepcopy(SPEECHES["civi"]),
-		MIOTAN = GLOBAL.deepcopy(SPEECHES["miotan"]),
-		DUMMY = GLOBAL.deepcopy(SPEECHES["dummy"]),
+		CIVI = require("speech_civi"),
+		MIOTAN = require("speech_miotan"),
+		DUMMY = require("speech_dummy"),
 		WICKERBOTTOM = {
 			ACTIONFAIL = {
 				READ = {
