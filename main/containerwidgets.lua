@@ -1,6 +1,9 @@
 local cooking = require("cooking")
 local params = require("containers").params
 
+params.meatrack.acceptsstacks = true
+params.meatrack_hermit_multi.acceptsstacks = true
+
 params.lunarshadow = GLOBAL.deepcopy(params.slingshot)
 params.lunarshadow.widget.slotbg = nil
 params.lunarshadow.excludefromcrafting = false
