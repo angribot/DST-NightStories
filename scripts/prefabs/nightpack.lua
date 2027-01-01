@@ -250,9 +250,6 @@ local function ExitForm(inst, state)
 		hauntable.hauntvalue = inst._oldhaunt.value
 		hauntable.no_wipe_value = inst._oldhaunt.persist
 		inst._oldhaunt = nil
-		if hauntable:IsHaunted() then
-			hauntable:StopHaunt()
-		end
 	elseif state == "blue" or state == "opal" then
 		inst:AddOrRemoveTag("fridge", inst._wasfridge)
 		inst:AddOrRemoveTag("nocool", inst._wasnocool)
@@ -298,6 +295,10 @@ local function ChangeForm(inst, state, blighted)
 			UnequipForm(inst, owner, old)
 		end
 		ExitForm(inst, old)
+	end
+	local hauntable = inst.components.hauntable
+	if old ~= state and hauntable:IsHaunted() then
+		hauntable:StopHaunt()
 	end
 
 	local form = forms[state]
