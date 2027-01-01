@@ -1,3 +1,5 @@
+local Utils = require("nightstories/utils")
+
 local assets = {
 	Asset("ANIM", "anim/blackholestaff.zip"),
 }
@@ -92,12 +94,7 @@ local function pickup(staff, target, pos)
 	end
 	staff.components.finiteuses:Use(1)
 end
----------Can Cast Fn---------
--- local function can_cast_fn(doer, target, pos)
---	 return target and target.components.inventoryitem or target:HasTag("player")
--- end
 
----------COMMON FUNCTIONS---------
 -- Vanilla prefabs/staff_lunarplant.lua:SetFxOwner (765779): copied, local there; the fx draws the held and floating staff over an empty swap symbol
 local function SetFxOwner(inst, owner)
 	if inst._fxowner ~= nil and inst._fxowner.components.colouradder ~= nil then
@@ -166,11 +163,15 @@ local function SetupComponents(inst)
 	inst.components.equippable:SetOnUnequip(onunequip)
 
 	inst:AddComponent("spellcaster")
-	inst.components.spellcaster.canuseonpoint = true
-	inst.components.spellcaster.canuseonpoint_water = true
-	inst.components.spellcaster.canuseontargets = false
-	inst.components.spellcaster.canusefrominventory = true
-	inst.components.spellcaster:SetSpellFn(pickup)
+	local spellcaster = inst.components.spellcaster
+	spellcaster.canuseonpoint = true
+	spellcaster.canuseonpoint_water = true
+	spellcaster.canuseontargets = true
+	spellcaster.canusefrominventory = true
+	spellcaster:SetCanCastFn(Utils.CanCastBlackholeStaff)
+	spellcaster:SetSpellFn(pickup)
+	-- Vanilla componentactions.lua:COMPONENT_ACTIONS (770015): castontargets offers CASTSPELL without checking the custom target filter
+	inst:RemoveTag("castontargets")
 end
 
 local function DisableComponents(inst)
