@@ -9,7 +9,6 @@ Usage:
 
 Reports Lua comments that break .lint/comments.yml. By default it checks only
 the lines added in the staged diff; --all checks every tracked Lua file.
-Speech files are skipped: their commented lines are vanilla speech templates.
 
 Allowed comments:
   ---@<annotation>
@@ -58,11 +57,11 @@ FILES=()
 if [[ "$ALL" == true ]]; then
     while IFS= read -r -d '' file; do
         FILES+=("$file")
-    done < <(git ls-files -z -- '*.lua' ':!:scripts/speech_*.lua')
+    done < <(git ls-files -z -- '*.lua')
 else
     while IFS= read -r -d '' file; do
         FILES+=("$file")
-    done < <(git diff --cached -z --name-only --diff-filter=ACMR -- '*.lua' ':!:scripts/speech_*.lua')
+    done < <(git diff --cached -z --name-only --diff-filter=ACMR -- '*.lua')
 fi
 ((${#FILES[@]} > 0)) || exit 0
 
