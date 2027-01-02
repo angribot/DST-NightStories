@@ -6,17 +6,19 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.1.3"
+version = "2.1.4"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
+- 优化模组性能
+- 修复达米的制作菜单刷新不及时的问题
+
+最近更新：
 - 澪的暗影传送用黑烟代替沙尘
 - 修复达米能作祟已死亡或正在复活的玩家的问题
 - 优化澪的自动充能性能
-
-最近更新：
 - 优化影背包的形态切换
 - 达米的疯狂与启蒙状态判定与原版一致
 - 达米的专属配方统一显示理智消耗
@@ -33,11 +35,13 @@ changelog = zheng(
 - 修复部分旧存档中黑洞法杖仍显示为已学会的问题
 ]],
 	[[
+- Improve mod performance
+- Fix delayed updates in Dummy's crafting menu
+
+Recent Changes:
 - Mio's Shadowpoof replaces sand with black smoke
 - Fix Dummy being able to haunt dead or reviving players
 - Improve the performance of Mio's automatic refueling
-
-Recent Changes:
 - Improve Night Pack form switching
 - Dummy follows vanilla insanity and enlightenment rules
 - Dummy's character-specific recipes consistently display sanity costs
