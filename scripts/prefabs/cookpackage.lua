@@ -106,20 +106,17 @@ local function OnStartBundling(inst, doer)
 
 	local bundler = doer.components.bundler
 	local container = bundler.bundlinginst.components.container
-	local overridden = rawget(bundler, "OnFinishBundling")
-	local on_finish_bundling = bundler.OnFinishBundling
-	local function OnFinishBundling(self, ...)
+	local previous_override = rawget(bundler, "OnFinishBundling")
+	local finish_bundling = bundler.OnFinishBundling
+	function bundler:OnFinishBundling(...)
 		if container:IsFull() then
 			CookIngredients(container, doer)
 		end
-		return on_finish_bundling(self, ...)
+		return finish_bundling(self, ...)
 	end
-	bundler.OnFinishBundling = OnFinishBundling
 
 	container.inst:ListenForEvent("onremove", function()
-		if bundler.OnFinishBundling == OnFinishBundling then
-			bundler.OnFinishBundling = overridden
-		end
+		bundler.OnFinishBundling = previous_override
 	end)
 end
 
