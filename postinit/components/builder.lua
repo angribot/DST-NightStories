@@ -73,5 +73,9 @@ end
 
 local replica_has_ingredients = BuilderReplica.HasIngredients
 function BuilderReplica:HasIngredients(recipe, ...)
-	return replica_has_ingredients(self, resolve_recipe(recipe, self.inst.replica.inventory), ...)
+	-- Vanilla components/builder_replica.lua:Builder:HasIngredients (770015): delegates to the server component on the host
+	if self.inst.components.builder == nil then
+		recipe = resolve_recipe(recipe, self.inst.replica.inventory)
+	end
+	return replica_has_ingredients(self, recipe, ...)
 end
