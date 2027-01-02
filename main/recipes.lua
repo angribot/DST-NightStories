@@ -146,7 +146,7 @@ function shadowglash.GetFuel(inventory)
 	return inventory:Has("horrorfuel", 1, true) and "horrorfuel" or "nightmarefuel"
 end
 
--- Keep the shared recipe immutable: each player's available fuel can differ.
+-- Vanilla recipe.lua:GetValidRecipe (770015): returns the shared AllRecipes entry, so a player-specific fuel choice must not mutate it.
 function shadowglash.ForInventory(inventory)
 	return GLOBAL.setmetatable({ ingredients = SHADOWGLASH_INGREDIENTS[shadowglash.GetFuel(inventory)] }, { __index = shadowglash })
 end

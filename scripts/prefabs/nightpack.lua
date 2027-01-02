@@ -129,12 +129,12 @@ local function pickup(inst, owner)
 		end
 	end
 
-	--Amulet will only ever pick up items one at a time. Even from stacks.
 	SpawnPrefab("shadow_puff").Transform:SetPosition(item.Transform:GetWorldPosition())
 
 	if not didpickup then
 		local item_pos = item:GetPosition()
 		if item.components.stackable ~= nil then
+			-- Vanilla components/stackable.lua:Stackable:Get (770015): omitting the count takes one item even from a larger stack.
 			item = item.components.stackable:Get()
 		end
 
@@ -284,7 +284,7 @@ local function ChangeForm(inst, state, blighted)
 		if blighted then
 			inst:AddTag("nightpack_blighted")
 			inst.drawnameoverride = nil
-			-- Vanilla netvars.lua:netvar:set_local (770015): forces the next set to notify clients even if only the blight tag changed.
+			-- Vanilla netvars.lua:net_event:push (770015): set_local followed by set forces a dirty event even when the value is unchanged.
 			inst._state:set_local(form.id)
 			inst._state:set(form.id)
 			OnStateDirty(inst)

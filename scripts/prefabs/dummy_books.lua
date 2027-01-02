@@ -128,7 +128,7 @@ local book_defs = {
 					for slot = 1, container:GetNumSlots() do
 						local item = container:GetItemInSlot(slot)
 						if item and item.components.dryable == nil then
-							-- Take the slot's salt first, so the Large Drying Rack does not put it back into the emptied slot.
+							-- Vanilla prefabs/meatrack2.lua:hermit_DoItemTaken (770015): puts any remaining salt back into the emptied slot.
 							local saltcount = saltcollector and saltcollector:RemoveSalt(slot)
 							item = container:RemoveItemBySlot(slot)
 							-- Vanilla components/inventory.lua:Inventory:GiveItem (762172): puts an item back into its open prevcontainer; Container:MoveItemFromAllOfSlot clears it first

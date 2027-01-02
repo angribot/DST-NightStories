@@ -140,11 +140,11 @@ local function onsave(inst, data)
 	data.materialid = inst.materialid
 end
 
+-- Vanilla prefabs/chesspieces.lua:onload (770015): copy without the full moon and forced struggle listeners that this sculpture omits.
 local function onload(inst, data)
 	if data ~= nil then
 		SetMaterial(inst, data.materialid or 1)
 
-		-- The moonglass sculptures don't need any of the shadow creature stuff.
 		if inst.materialid ~= nil and MATERIALS[inst.materialid].name == MOONGLASS_NAME then
 			inst:RemoveTag("chess_moonevent")
 			inst:RemoveTag("event_trigger")

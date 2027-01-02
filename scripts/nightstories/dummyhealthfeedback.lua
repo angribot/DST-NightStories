@@ -1,4 +1,4 @@
--- Separate flags, so an overtime pulse in the same batch cannot overwrite a hit or an audible heal.
+-- Vanilla prefabs/player_classified.lua:OnHealthDelta (770015): clearing pulses on overtime changes can lose hits before the next network tick.
 local PULSES = {
 	{ field = "_dummyhealquiet", event = "dummyhealthpulseup", silent = true },
 	{ field = "_dummyheal", event = "dummyhealthpulseup", silent = false },
@@ -38,7 +38,7 @@ local function OnHealthDirty(inst)
 end
 
 local function RegisterListener(inst)
-	-- Initial deserialization is state, not a new feedback event.
+	-- Vanilla prefabs/player_classified.lua:RegisterNetListeners (770015): clients reset pulse flags before listening for changes.
 	for _, pulse in ipairs(PULSES) do
 		inst[pulse.field]:set_local(false)
 	end

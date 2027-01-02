@@ -8,7 +8,8 @@ local prefabs = {
 }
 
 local BOOK_WETNESS_RANGE = 64 * 1.2
-local MAX_WETNESS = 100 -- same as MAX_WETNESS in weather.lua :angri: :ducky_smile_dyn:
+-- Vanilla components/weather.lua:OnDeltaWetness (770015): clamps the result to the world wetness bounds, so a full-range delta reaches either limit.
+local MAX_WETNESS = 100
 
 local function IsWaterproof(ent)
 	local moisture = ent and ent.components.moisture

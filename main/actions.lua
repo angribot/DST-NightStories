@@ -49,7 +49,7 @@ local function FuelPocketWatch(act)
 	return true
 end
 
--- Vanilla modutil.lua:AddAction (770015): action codes follow registration order within each mod.
+-- Vanilla modutil.lua:env.AddAction (770015): action codes follow registration order within each mod.
 GA.Actions.Register("FUELPOCKETWATCH", {
 	str = ACTION_LABELS.FUELPOCKETWATCH,
 	priority = 3,
@@ -402,7 +402,7 @@ GA.Actions.Register("MUTATETOTEM", {
 	fn = MutateTotem,
 })
 
--- Vanilla strings.lua:STRINGS.ACTIONS.SPICE (770015): COOK already uses this label.
+-- Vanilla actions.lua:ACTIONS.COOK.stroverridefn (770015): COOK uses STRINGS.ACTIONS.SPICE for a Portable Seasoning Station.
 local spice_action = Action({ mount_valid = true })
 spice_action.id = "SPICE"
 spice_action.str = STRINGS.ACTIONS.SPICE

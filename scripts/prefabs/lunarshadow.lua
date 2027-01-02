@@ -104,11 +104,12 @@ local function push_idle_loop(inst)
 	end
 end
 
+-- Vanilla prefabs/sword_lunarplant.lua:OnStopFloating (770015): defers the idle loop to avoid racing the blade frame reset.
 local function on_stop_floating(inst)
 	if inst.components.finiteuses:GetUses() > 0 then
 		inst.blade1.AnimState:SetFrame(0)
 		inst.blade2.AnimState:SetFrame(0)
-		inst:DoTaskInTime(0, push_idle_loop) --#V2C: #HACK restore the looping anim, timing issues
+		inst:DoTaskInTime(0, push_idle_loop)
 	end
 end
 
@@ -179,7 +180,7 @@ local function set_lunar(inst)
 		inst.components.damagetypebonus:RemoveBonus("lunar_aligned", inst, "lunarshadow")
 		inst.components.damagetypebonus:AddBonus("shadow_aligned", inst, TUNING.LUNARSHADOW.ALIGN_VS_MULT, "lunarshadow")
 		inst:AddComponent("lunarplant_tentacle_weapon")
-		-- Vanilla components/lunarplant_tentacle_weapon.lua:LunarPlant_Tentacle_Weapon (768999): learns its owner only from the weapon's equipped event
+		-- Vanilla components/lunarplant_tentacle_weapon.lua:self._equipped_callback (770015): adding the component after equip misses the owner update.
 		inst.components.lunarplant_tentacle_weapon:SetOwner(inst._owner)
 		inst:RemoveComponent("shadowlevel")
 		inst:RemoveTag("shadow_item")
@@ -494,7 +495,8 @@ local function fn()
 	inst:AddComponent("finiteuses")
 	inst.components.finiteuses:SetMaxUses(TUNING.LUNARSHADOW.USES)
 	inst.components.finiteuses:SetUses(TUNING.LUNARSHADOW.USES)
-	inst.components.finiteuses:SetIgnoreCombatDurabilityLoss(true) -- We handle this ourselfs
+	-- Vanilla components/weapon.lua:Weapon:OnAttack (770015): charges wear after the callback unless the weapon handles durability itself.
+	inst.components.finiteuses:SetIgnoreCombatDurabilityLoss(true)
 
 	inst.base_damage = TUNING.LUNARSHADOW.BASE_DAMAGE
 	inst.buffed_atks = 0

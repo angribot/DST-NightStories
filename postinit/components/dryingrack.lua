@@ -122,6 +122,7 @@ local function InstantDry(item, container)
 	end
 end
 
-function DryingRack:OnBurnt() --Called by DefaultStructureBurntFn
+-- Vanilla standardcomponents.lua:DefaultBurntStructureFn (770015): calls OnBurnt before removing the rack and its container.
+function DryingRack:OnBurnt()
 	self.container:ForEachItem(InstantDry, self.container)
 end

@@ -23,7 +23,7 @@ local function get_glash(attacker, glash_prefab, enhanced)
 	end
 	local key = enhanced == true and "enhanced" or "normal"
 	local cached = weapons[key]
-	-- Never reuse a glash mid-attack, e.g. from nested damage callbacks.
+	-- Vanilla components/combat.lua:Combat:GetAttacked_Internal (770015): onhitother can start another hit before the current weapon callback runs.
 	if cached ~= nil and cached:IsValid() and not cached._ns_in_attack then
 		return cached
 	end

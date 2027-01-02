@@ -179,7 +179,8 @@ local function fn()
 	inst:AddTag("shadow_item")
 	inst:AddTag("show_broken_ui")
 
-	inst:AddTag("whip") -- ATK SG
+	-- Vanilla stategraphs/SGwilson.lua:attack (770015): the whip tag selects the whip animation and its action frame.
+	inst:AddTag("whip")
 	inst:AddTag("weapon")
 
 	inst:AddTag("shadowlevel")

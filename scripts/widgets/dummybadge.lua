@@ -192,10 +192,10 @@ function DummyBadge:ShowEffigy(effigy_type)
 	self.effigy = true
 end
 
+-- Vanilla widgets/healthbadge.lua:PlayEffigyBreakSound (770015): the break sound needs a positional emitter rather than the front end.
 local function PlayEffigyBreakSound(inst, self)
 	inst.task = nil
 	if self:IsVisible() and inst.AnimState:IsCurrentAnimation("effigy_deactivate") then
-		--Don't use FE sound since it's not a 2D sfx
 		TheFocalPoint.SoundEmitter:PlaySound(self.effigybreaksound)
 	end
 end

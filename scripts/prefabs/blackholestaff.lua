@@ -165,7 +165,7 @@ local function SetupComponents(inst)
 	spellcaster.canusefrominventory = true
 	spellcaster:SetCanCastFn(Utils.CanCastBlackholeStaff)
 	spellcaster:SetSpellFn(pickup)
-	-- Vanilla componentactions.lua:COMPONENT_ACTIONS (770015): castontargets offers CASTSPELL without checking the custom target filter
+	-- Vanilla componentactions.lua:spellcaster (770015): USEITEM offers CASTSPELL for castontargets without calling the custom target filter.
 	inst:RemoveTag("castontargets")
 end
 
