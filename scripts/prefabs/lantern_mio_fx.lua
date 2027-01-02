@@ -60,9 +60,9 @@ end
 local function CheckMoving(inst)
 	local parent = inst.entity:GetParent()
 	if parent ~= nil then
-		local newpos = parent:GetPosition()
-		inst.ismoving = inst.prevpos ~= nil and inst.prevpos ~= newpos
-		inst.prevpos = newpos
+		local x, y, z = parent.Transform:GetWorldPosition()
+		inst.ismoving = inst.prevx ~= nil and (inst.prevx ~= x or inst.prevy ~= y or inst.prevz ~= z)
+		inst.prevx, inst.prevy, inst.prevz = x, y, z
 	else
 		inst.ismoving = false
 	end
