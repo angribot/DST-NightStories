@@ -12,8 +12,6 @@ local prefabs = {
 	},
 }
 
----------- BLACKHOLE STAFF ----------
-
 local PICKUP_MUST_TAGS = { "_inventoryitem" }
 local PICKUP_CANT_TAGS = {
 	"INLIMBO",
@@ -56,17 +54,15 @@ local function pickup(staff, target, pos)
 
 	local ba = caster:GetBufferedAction()
 	local ents = TheSim:FindEntities(px, py, pz, prange, PICKUP_MUST_TAGS, PICKUP_CANT_TAGS)
-	--for i=1, #ents do
 	for i, v in ipairs(ents) do
 		if
-			v.components.container == nil -- Containers are most likely sorted and placed by the player do not pick them up.
+			v.components.container == nil
 			and v.components.inventoryitem ~= nil
 			and v.components.inventoryitem.canbepickedup
 			and v.components.inventoryitem.cangoincontainer
 			and not v.components.inventoryitem:IsHeld()
-			and (v.components.bait == nil or v.components.bait.trap == nil) -- Do not steal baits.
+			and (v.components.bait == nil or v.components.bait.trap == nil)
 			and (t_prefab == nil or (v.prefab == t_prefab))
-			--local num = v.components.stackable and v.components.stackable.stacksize or 1
 			and caster.components.inventory:CanAcceptCount(v, 60) > 0
 			and (ba == nil or (ba.action ~= ACTIONS.PICKUP and ba.action ~= ACTIONS.CHECKTRAP) or ba.target ~= v)
 		then
@@ -79,7 +75,6 @@ local function pickup(staff, target, pos)
 				local num = caster.components.inventory:CanAcceptCount(v, 60)
 				v = v.components.stackable:Get(num)
 			end
-			--end
 
 			if v.components.trap and v.components.trap:IsSprung() and v.components.trap:HasLoot() then
 				v.components.trap:Harvest(caster)
@@ -235,7 +230,6 @@ local function OnRepaired(inst)
 	end
 end
 
----------- SPECIFIC FUNC ----------
 local function blackhole()
 	local inst = CreateEntity()
 
@@ -259,9 +253,6 @@ local function blackhole()
 	inst.isbroken = net_bool(inst.GUID, "blackholestaff.isbroken", "isbrokendirty")
 	SetIsBroken(inst, false)
 
-	-- inst.drawatlasoverride = "images/inventoryimages/blackholestaff.xml"
-	-- inst.drawimageoverride = "blackholestaff"
-
 	inst.entity:SetPristine()
 	if not TheWorld.ismastersim then
 		inst:ListenForEvent("isbrokendirty", OnIsBrokenDirty)
@@ -282,8 +273,6 @@ local function blackhole()
 	inst:AddComponent("inspectable")
 
 	inst:AddComponent("inventoryitem")
-	-- inst.components.inventoryitem.imagename = "blackholestaff"
-	-- inst.components.inventoryitem.atlasname = resolvefilepath("images/inventoryimages/blackholestaff.xml")
 
 	inst:AddComponent("tradable")
 
@@ -326,6 +315,4 @@ local function fx()
 	return inst
 end
 
--- return Prefab("blackholestaff", blackhole, assets, prefabs.blackhole),
---	 Prefab("nightmarestaff", nightmare, assets, prefabs.nightmare)
 return Prefab("blackholestaff", blackhole, assets, prefabs.blackhole), Prefab("blackholestaff_fx", fx, assets)

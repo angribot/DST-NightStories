@@ -21,10 +21,6 @@ local function GetFxProxyPrefab(color)
 	return "friendshiptotem_" .. color .. "_fx_proxy"
 end
 
-----------------------------------------------------------------
--------------------------- TOGGLE FX ---------------------------
-----------------------------------------------------------------
-
 local WAVE_FX_LEN = 0.5
 local function WaveFxOnUpdate(inst, dt)
 	inst.t = inst.t + dt
@@ -44,7 +40,6 @@ local function CreateWaveFX()
 	local inst = CreateEntity()
 
 	inst:AddTag("FX")
-	--[[Non-networked entity]]
 	inst.entity:SetCanSleep(false)
 	inst.persists = false
 
@@ -71,7 +66,6 @@ local function CreateDomeFX()
 	local inst = CreateEntity()
 
 	inst:AddTag("FX")
-	--[[Non-networked entity]]
 	inst.entity:SetCanSleep(false)
 	inst.persists = false
 
@@ -107,10 +101,6 @@ local function SERVER_TriggerFX(inst)
 	end
 end
 
-----------------------------------------------------------------
---------------------------- RANGE FX ---------------------------
-----------------------------------------------------------------
-
 -- Vanilla prefabs/alterguardian_phase3circle.lua:spawn_fx (762172): copy that rings the totem range in the totem's colour
 local RANGE_FX_PERIOD = 3 * FRAMES
 local RANGE_FX_POINT_COUNT = 72
@@ -127,7 +117,6 @@ local function CreateRangeSmokeFX(color)
 
 	inst:AddTag("FX")
 	inst:AddTag("NOCLICK")
-	--[[Non-networked entity]]
 	inst.entity:SetCanSleep(false)
 	inst.persists = false
 
@@ -183,10 +172,6 @@ local function SERVER_SetRangeFX(inst, active)
 		CLIENT_OnRangeFxDirty(inst.fx_proxy)
 	end
 end
-
-----------------------------------------------------------------
------------------------- TOTEM FUNCTION ------------------------
-----------------------------------------------------------------
 
 local function turn_on(inst)
 	if not inst.toggled:value() then
@@ -255,9 +240,6 @@ local totemfn = {
 	end,
 }
 
----------------------------------------------------------------
------------------------- RING FUNCTION ------------------------
----------------------------------------------------------------
 local AIBO_TAGS = { "eyeturret", "catapult", "bigbernie", "vault_pillar_guard", "wagdrone_rolling" }
 
 local function get_aibo(player)
@@ -293,10 +275,8 @@ end
 
 local function oneat(inst, owner, data)
 	local food = data and data.food
-	-- local owner = inst.components.inventoryitem.owner
 	if food then
 		local oneatenfn = food.components.edible.oneaten
-		-- print("oneatenfn", inst, owner, oneatenfn)
 		if oneatenfn then
 			local x, y, z = owner.Transform:GetWorldPosition()
 			local players = FindPlayersInRange(x, y, z, TUNING.TOTEM_BUFF_RANGE, true)
@@ -368,7 +348,6 @@ local function update_fx_parent(inst)
 	inst.fx_proxy.entity:SetParent(owner.entity)
 end
 
--- Going in / swap to another container
 local function on_in_inventory(inst, owner)
 	turn_off(inst)
 
@@ -399,10 +378,6 @@ local function OnSave(inst, data)
 	data.toggled = inst.toggled:value()
 end
 
----------------------------------------------------------------
------------------------ COMMON FUNCTION -----------------------
----------------------------------------------------------------
-
 local function common_fn()
 	local inst = CreateEntity()
 
@@ -428,9 +403,6 @@ local function common_fn()
 
 	inst:AddComponent("inspectable")
 
-	-- inst:DoTaskInTime(0, function(inst)
-	--	 inst.drawnameoverride = rawget(_G, "EncodeStrCode") and EncodeStrCode({content = "NAMES." .. string.upper(inst.prefab)})
-	-- end)
 	if rawget(_G, "EncodeDrawNameCode") then
 		EncodeDrawNameCode(inst)
 	end

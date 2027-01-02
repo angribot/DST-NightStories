@@ -20,7 +20,7 @@ end
 local DummyBadge = Class(Badge, function(self, owner)
 	Badge._ctor(self, nil, owner, SANITY_TINT, "status_sanity", nil, nil, true)
 
-	self.OVERRIDE_SYMBOL_BUILD = {} -- modders can add symbols-build pairs to this table by calling SetBuildForSymbol
+	self.OVERRIDE_SYMBOL_BUILD = {}
 	self.default_symbol_build = "status_abigail"
 
 	self.sanitymode = SANITY_MODE_INSANITY
@@ -109,7 +109,7 @@ local DummyBadge = Class(Badge, function(self, owner)
 	self.poisonanim:GetAnimState():PlayAnimation("deactivate")
 	self.poisonanim:Hide()
 	self.poisonanim:SetClickable(false)
-	self.poison = false -- So it doesn't trigger on load
+	self.poison = false
 
 	self.inst:ListenForEvent("isacidsizzling", function(owner, isacidsizzling)
 		if isacidsizzling == nil then

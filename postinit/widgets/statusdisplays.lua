@@ -1,4 +1,3 @@
--- Dummy Badge --
 local StatusDisplays = require("widgets/statusdisplays")
 function StatusDisplays:HideDummyBrain()
 	if self.owner and self.owner.prefab == "dummy" then

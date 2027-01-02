@@ -1,6 +1,5 @@
 local function OnUpdateDapperness(owner)
 	local inst = owner and owner.components.inventory and owner.components.inventory.equipslots and owner.components.inventory.equipslots[GLOBAL.EQUIPSLOTS.HEAD]
-	-- if inst.components.equippable == nil then return end
 	if inst then
 		if inst.lunarseedsmaxed then
 			local _, jewel_count = inst.components.container:Has("lunar_seed", 5)

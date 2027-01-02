@@ -2,7 +2,6 @@ local TEMPLATES = require("widgets/redux/templates")
 
 local MakeUIStatusBadge = TEMPLATES.MakeUIStatusBadge
 function TEMPLATES.MakeUIStatusBadge(_status_name, c, ...)
-	-- print("TEMPLATES.MakeUIStatusBadge", _status_name, c)
 	local status = MakeUIStatusBadge(_status_name, c, ...)
 	local ChangeCharacter = status.ChangeCharacter
 	status.ChangeCharacter = function(self, character, ...)

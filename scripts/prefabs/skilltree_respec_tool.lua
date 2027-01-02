@@ -1,6 +1,5 @@
 local SKILLTREE_DEFS = require("prefabs/skilltree_defs").SKILLTREE_DEFS
 
--- Clean up only what this respec removes; old saves are out of scope.
 local function RefreshWillow(player, removed)
 	if removed.willow_controlled_burn_1 then
 		player:RemoveTag("controlled_burner")
@@ -153,7 +152,6 @@ local function ResetSkillTree(player)
 	end
 	local builder = player.components.builder
 
-	-- Insight XP is kept.
 	local skills, removed = {}, {}
 	for skill in pairs(updater:GetActivatedSkills() or {}) do
 		skills[#skills + 1] = skill

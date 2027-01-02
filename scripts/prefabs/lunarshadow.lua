@@ -91,7 +91,6 @@ local function set_fx_owner(inst, owner)
 	else
 		inst.blade1.entity:SetParent(inst.entity)
 		inst.blade2.entity:SetParent(inst.entity)
-		--For floating
 		inst.blade1.Follower:FollowSymbol(inst.GUID, "swap_spear", nil, nil, nil, true, nil, 0, 3)
 		inst.blade2.Follower:FollowSymbol(inst.GUID, "swap_spear", nil, nil, nil, true, nil, 5, 8)
 		inst.blade1.components.highlightchild:SetOwner(inst)
@@ -283,7 +282,7 @@ end
 local function onbroken(inst)
 	if inst.components.equippable ~= nil then
 		local owner = inst.components.inventoryitem.owner
-		if owner then -- FTK MEMES
+		if owner then
 			if owner.components.talker then
 				owner.components.talker:Say(STRINGS.ANNOUNCE_GLASSIC_BROKE, nil, true)
 			end
@@ -420,7 +419,7 @@ local function onload(inst, data)
 		if data.buffed_atks then
 			set_buffed_atks(inst, data.buffed_atks)
 		end
-		if data.state ~= nil then -- DO NOT DELETE "~= nil"
+		if data.state ~= nil then
 			set_lunarstate(inst, data.state)
 		end
 	end
@@ -453,7 +452,6 @@ local function fn()
 
 	inst:SetPrefabName("lunarshadow")
 
-	--weapon (from weapon component) added to pristine state for optimization
 	inst:AddTag("weapon")
 	inst:AddTag("sharp")
 	inst:AddTag("show_broken_ui")

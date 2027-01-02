@@ -37,8 +37,6 @@ for _, recipe in pairs(spicedfoods) do
 	end
 end
 
-------------------------------------------------
-
 local AnimState = GLOBAL.AnimState
 local anim_state_override_symbol = AnimState.OverrideSymbol
 function AnimState:OverrideSymbol(symbol, override_build, override_symbol, ...)

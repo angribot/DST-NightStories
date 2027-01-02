@@ -2,7 +2,6 @@ local CHARACTER_INGREDIENT = GLOBAL.CHARACTER_INGREDIENT
 
 local SHADOWGLASH = "shadowglash_builder"
 
--- Dummy's sanity is her health, so check sanity costs as health costs.
 local function resolve_character_ingredient(ingredient, inst)
 	if ingredient.type == CHARACTER_INGREDIENT.SANITY and inst.prefab == "dummy" then
 		return GLOBAL.setmetatable({ type = CHARACTER_INGREDIENT.HEALTH }, { __index = ingredient })
@@ -37,7 +36,6 @@ function Builder:GetIngredients(recname, ...)
 	end
 
 	local fuel = GLOBAL.AllRecipes[SHADOWGLASH].GetFuel(self.inst.components.inventory)
-	-- Record the selected material before consumption, including the last Pure Horror.
 	if self.shadowglash_build ~= nil then
 		self.shadowglash_build.fuel = fuel
 	end

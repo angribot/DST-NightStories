@@ -1,12 +1,9 @@
--- Civi
 local armor_skeleton_clear_fn = GLOBAL.armorskeleton_clear_fn
 function GLOBAL.armorskeleton_clear_fn(inst)
 	inst.foleysound = "dontstarve/movement/foley/bone"
 	armor_skeleton_clear_fn(inst)
 end
 
--- Mio
--- fix lantern reskin in inventory
 local _lantern_init_fn = GLOBAL.lantern_init_fn
 GLOBAL.lantern_init_fn = function(inst, ...)
 	_lantern_init_fn(inst, ...)
@@ -23,20 +20,16 @@ GLOBAL.lantern_clear_fn = function(inst, ...)
 	end
 end
 
--- [[ Glassic Item Skins ]] --
--- Moon Glass Axe
 if not GLOBAL.rawget(GLOBAL, "moonglassaxe_clear_fn") then
 	GLOBAL.moonglassaxe_clear_fn = function(inst)
 		GLOBAL.basic_clear_fn(inst, "glassaxe")
 	end
 end
 
--- Moon Glass Hammer
 GLOBAL.moonglasshammer_clear_fn = function(inst)
 	GLOBAL.basic_clear_fn(inst, "glasshammer")
 end
 
--- Moon Glass Pickaxe
 local function set_moonglasspickaxe_bank(inst, bank)
 	local floater = inst.components.floater
 	floater:SetSwapData({ sym_build = "glasspickaxe", sym_name = "swap_glasspickaxe", bank = bank })
@@ -95,7 +88,6 @@ local function show_head(owner)
 	end
 end
 
--- [[ Dreadstone Hat ]] --
 local function dreadstonehat_onequip(inst, data)
 	local owner = data and data.owner
 	if owner == nil then
@@ -107,7 +99,6 @@ local function dreadstonehat_onequip(inst, data)
 	end
 end
 
--- local _dreadstonehat_init_fn = dreadstonehat_init_fn
 function GLOBAL.ns_dreadstonehat_init_fn(inst)
 	if not GLOBAL.TheWorld.ismastersim then
 		return
@@ -143,8 +134,6 @@ function GLOBAL.dreadstonehat_clear_fn(inst)
 	inst:RemoveEventCallback("equipped", dreadstonehat_onequip)
 end
 
--- [[ Lunarplant Item Skins ]] --
--- Brightshade Helm
 local function lunarplanthat_onequip(inst, data)
 	local owner = data and data.owner
 	if owner == nil then
@@ -182,7 +171,6 @@ GLOBAL.lunarshadow_clear_fn = function(inst)
 	inst:SetSkinBuild()
 end
 
--- Dragonfly Chest Gingerbread --
 local function gingerbread_upgrade_visuals(inst)
 	inst.AnimState:SetBank("chest_upgraded")
 	inst.AnimState:SetBuild("chest_upgraded")
@@ -209,8 +197,6 @@ GLOBAL.dragonflychest_gingerbread_init_fn = function(inst)
 	inst.AnimState:SetBank(inst._chestupgrade_stacksize and "chest_upgraded" or "chest")
 	inst.AnimState:SetScale(1.2, 1.2, 1.2)
 end
-
-------------------------------------------------------------------------------
 
 local Register = GA.Skins.Register
 

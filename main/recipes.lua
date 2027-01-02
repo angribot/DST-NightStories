@@ -25,10 +25,6 @@ STRINGS.NAMES.CIVI_BLUEGEM = STRINGS.NAMES.BLUEGEM
 STRINGS.NAMES.CIVI_DARKCRYSTAL = STRINGS.NAMES.DARKCRYSTAL
 STRINGS.NAMES.CIVI_LIGHTCRYSTAL = STRINGS.NAMES.LIGHTCRYSTAL
 
---------------------
-------- Civi -------
---------------------
--- 红宝石 --
 AddCharacterRecipe("civi_redgem", { Ingredient("bluegem", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, {
 	builder_tag = "ns_builder_civi",
 	product = "redgem",
@@ -36,7 +32,6 @@ AddCharacterRecipe("civi_redgem", { Ingredient("bluegem", 1), Ingredient("nightm
 SortBefore("civi_redgem", "purplegem", "MAGIC")
 SortBefore("civi_redgem", "purplegem", "REFINE")
 
--- 蓝宝石 --
 AddCharacterRecipe("civi_bluegem", { Ingredient("redgem", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, {
 	builder_tag = "ns_builder_civi",
 	product = "bluegem",
@@ -44,7 +39,6 @@ AddCharacterRecipe("civi_bluegem", { Ingredient("redgem", 1), Ingredient("nightm
 SortAfter("civi_bluegem", "civi_redgem", "MAGIC")
 SortAfter("civi_bluegem", "civi_redgem", "REFINE")
 
--- 黑水晶
 AddCharacterRecipe(
 	"darkcrystal",
 	{ Ingredient("purplegem", 1), Ingredient("nightmarefuel", 4) },
@@ -55,7 +49,6 @@ AddCharacterRecipe(
 SortAfter("darkcrystal", "purplegem", "MAGIC")
 SortAfter("darkcrystal", "purplegem", "REFINE")
 
--- 白水晶
 AddCharacterRecipe(
 	"lightcrystal",
 	{ Ingredient("purplegem", 1), Ingredient("moonglass", 4) },
@@ -66,7 +59,6 @@ AddCharacterRecipe(
 SortAfter("lightcrystal", "darkcrystal", "MAGIC")
 SortAfter("lightcrystal", "darkcrystal", "REFINE")
 
--- 纯粹辉煌
 AddRecipe2("civi_purebrilliance", { Ingredient("horrorfuel", 1), Ingredient("moonglass", 1) }, TECH.LUNARFORGING_TWO, {
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
@@ -75,7 +67,6 @@ AddRecipe2("civi_purebrilliance", { Ingredient("horrorfuel", 1), Ingredient("moo
 })
 SortAfter("civi_purebrilliance", "lunarplant_kit", "CRAFTING_STATION")
 
--- 亮茄外壳
 AddRecipe2("civi_lunarplant_husk", { Ingredient("voidcloth", 1), Ingredient("purebrilliance", 1) }, TECH.LUNARFORGING_TWO, {
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
@@ -84,7 +75,6 @@ AddRecipe2("civi_lunarplant_husk", { Ingredient("voidcloth", 1), Ingredient("pur
 })
 SortAfter("civi_lunarplant_husk", "civi_purebrilliance", "CRAFTING_STATION")
 
--- 纯粹恐惧
 AddRecipe2("civi_horrorfuel", { Ingredient("purebrilliance", 1), Ingredient("nightmarefuel", 1) }, TECH.SHADOWFORGING_TWO, {
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
@@ -93,7 +83,6 @@ AddRecipe2("civi_horrorfuel", { Ingredient("purebrilliance", 1), Ingredient("nig
 })
 SortAfter("civi_horrorfuel", "voidcloth_kit", "CRAFTING_STATION")
 
--- 暗影碎布
 AddRecipe2("civi_voidcloth", { Ingredient("lunarplant_husk", 1), Ingredient("horrorfuel", 1) }, TECH.SHADOWFORGING_TWO, {
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
@@ -102,7 +91,6 @@ AddRecipe2("civi_voidcloth", { Ingredient("lunarplant_husk", 1), Ingredient("hor
 })
 SortAfter("civi_voidcloth", "civi_horrorfuel", "CRAFTING_STATION")
 
--- 影背包 --
 AddRecipe2("nightpack", { Ingredient("darkcrystal", 1), Ingredient("lightcrystal", 1), Ingredient("nightmarefuel", 5) }, CIVITECH_ONE, {
 	nounlock = true,
 	builder_tag = "ns_builder_civi",
@@ -111,7 +99,6 @@ AddRecipe2("nightpack", { Ingredient("darkcrystal", 1), Ingredient("lightcrystal
 	end,
 })
 
--- 友爱戒指
 AddRecipe2(
 	"friendshipring",
 	{ Ingredient("moonrocknugget", 4), Ingredient("moonglass", 4), Ingredient("nightmarefuel", 4) },
@@ -120,15 +107,9 @@ AddRecipe2(
 )
 SortAfter("friendshipring", "nightpack", "CRAFTING_STATION")
 
--- 注能图腾
 AddDeconstructRecipe("friendshiptotem_dark", { Ingredient("moonrocknugget", 4), Ingredient("moonglass", 4), Ingredient("nightmarefuel", 4), Ingredient("darkcrystal", 1) })
 AddDeconstructRecipe("friendshiptotem_light", { Ingredient("moonrocknugget", 4), Ingredient("moonglass", 4), Ingredient("nightmarefuel", 4), Ingredient("lightcrystal", 1) })
 
----------------------
-------- Dummy -------
----------------------
-
--- 灵魂剥离 --
 AddCharacterRecipe("dummy_soulsplit_1", { Ingredient(CHARACTER_INGREDIENT.SANITY, 20) }, TECH.NONE, {
 	builder_tag = "ns_builder_dummy",
 	product = "nightmarefuel",
@@ -149,7 +130,6 @@ AddCharacterRecipe("dummy_soulsplit_2", { Ingredient(CHARACTER_INGREDIENT.SANITY
 SortAfter("dummy_soulsplit_2", "dummy_soulsplit_1", "CHARACTER")
 SortAfter("dummy_soulsplit_2", "slingshot_handle_voidcloth", "CRAFTING_STATION")
 
--- 梦魇之力 --
 local shadowglash = AddCharacterRecipe(
 	"shadowglash_builder",
 	{ Ingredient("nightmarefuel", 1) },
@@ -171,13 +151,10 @@ function shadowglash.ForInventory(inventory)
 	return GLOBAL.setmetatable({ ingredients = SHADOWGLASH_INGREDIENTS[shadowglash.GetFuel(inventory)] }, { __index = shadowglash })
 end
 
--- 收获的季节 --
 AddCharacterRecipe("book_harvest", { Ingredient("papyrus", 2), Ingredient(CHARACTER_INGREDIENT.SANITY, 15) }, TECH.SCIENCE_TWO, { builder_tag = "ns_builder_dummy" })
 
--- 雨神的眷恋 --
 AddCharacterRecipe("book_toggledownfall", { Ingredient("papyrus", 2), Ingredient(CHARACTER_INGREDIENT.SANITY, 30) }, TECH.MAGIC_THREE, { builder_tag = "ns_builder_dummy" })
 
--- 黑洞法杖 --
 AddRecipe2(
 	"blackholestaff",
 	{ Ingredient("horrorfuel", 4), Ingredient("orangegem", 2), Ingredient("voidcloth", 2) },
@@ -185,15 +162,10 @@ AddRecipe2(
 	{ nounlock = true, station_tag = "shadow_forge", builder_tag = "ns_builder_dummy" }
 )
 SortAfter("blackholestaff", "voidcloth_boomerang", "CRAFTING_STATION")
----------------------
-------- Other -------
----------------------
 
--- Reset Skill Tree --
 AddCharacterRecipe("skilltree_respec_tool", { Ingredient("moonglass", 1), Ingredient("nightmarefuel", 1) }, TECH.NONE, { builder_tag = "skilltree_characters" })
 SortBefore("skilltree_respec_tool", "transmute_log", "CHARACTER")
 
--- 月影 --
 AddRecipe2("lunarshadow", { Ingredient("coolant", 3), Ingredient("sword_lunarplant", 1), Ingredient("voidcloth_scythe", 1) }, TECH.WAGPUNK_WORKSTATION_TWO, {
 	nounlock = true,
 	no_deconstruction = function(inst)
@@ -202,11 +174,9 @@ AddRecipe2("lunarshadow", { Ingredient("coolant", 3), Ingredient("sword_lunarpla
 })
 SortAfter("lunarshadow", "wagpunk_workstation_security_pulse_cage", "CRAFTING_STATION")
 
--- 恐惧锁链 --
 AddRecipe2("horrorchain", { Ingredient("horrorfuel", 4), Ingredient("voidcloth", 2) }, TECH.SHADOWFORGING_TWO, { nounlock = true, station_tag = "shadow_forge" })
 SortAfter("horrorchain", "voidcloth_scythe", "CRAFTING_STATION")
 
--- 厨师礼物包装 & 厨师包锅
 AddCharacterRecipe(
 	"cookpackagewrap",
 	{ Ingredient("portablecookpot_item", 1), Ingredient("bundlewrap", 4) },
@@ -220,7 +190,6 @@ AddCharacterRecipe("cookgiftwrap", { Ingredient("portablecookpot_item", 1), Ingr
 SortAfter("cookgiftwrap", "cookpackagewrap", "CHARACTER")
 SortAfter("cookgiftwrap", "cookpackagewrap", "COOKING")
 
--- 仙人掌粉 --
 AddRecipe2(
 	"spice_cactus",
 	{ Ingredient("cactus_meat", 2), Ingredient("cactus_flower", 1) },
@@ -229,7 +198,6 @@ AddRecipe2(
 )
 SortAfter("spice_cactus", "spice_salt", "CRAFTING_STATION")
 
--- 月光粉 --
 AddRecipe2(
 	"spice_moonglass",
 	{ Ingredient("purebrilliance", 3) },
@@ -251,7 +219,6 @@ AddRecipe2(
 SortAfter("saltlick_dreadstone", "saltlick_improved", "STRUCTURES")
 SortAfter("saltlick_dreadstone", "saltlick_improved", "RIDING")
 
--- 鸭子雕像 --
 AddRecipe2(
 	"chesspiece_headuck_builder",
 	{ Ingredient(GLOBAL.TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2) },
@@ -259,7 +226,6 @@ AddRecipe2(
 	{ nounlock = true, actionstr = "SCULPTING", image = "chesspiece_headuck.tex" }
 )
 
--- THE 潮涌 --
 AddRecipe2(
 	"book_wetness",
 	{ Ingredient("book_rain", 1), Ingredient("book_temperature", 1), Ingredient("malbatross_feather", 10) },
@@ -269,7 +235,6 @@ AddRecipe2(
 )
 SortAfter("book_wetness", "book_rain", "CHARACTER")
 
--- 月镐和月锤 --
 AddRecipe2(
 	"moonglasspickaxe",
 	{ Ingredient("twigs", 2), Ingredient("moonglass", 3) },

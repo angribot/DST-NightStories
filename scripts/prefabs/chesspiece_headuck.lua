@@ -283,8 +283,6 @@ local function makepiece(pieceid, materialid)
 	return Prefab(prefabname, fn, assets, prefabs)
 end
 
---------------------------------------------------------------------------
-
 local function builderonbuilt(inst, builder)
 	local prototyper = builder.components.builder.current_prototyper
 	if prototyper ~= nil and prototyper.CreateItem ~= nil then
@@ -305,10 +303,8 @@ local function makebuilder(pieceid)
 
 		inst:AddTag("CLASSIFIED")
 
-		--[[Non-networked entity]]
 		inst.persists = false
 
-		--Auto-remove if not spawned by builder
 		inst:DoTaskInTime(0, inst.Remove)
 
 		if not TheWorld.ismastersim then
@@ -323,8 +319,6 @@ local function makebuilder(pieceid)
 
 	return Prefab("chesspiece_" .. PIECES[pieceid].name .. "_builder", fn, nil, { "chesspiece_" .. PIECES[pieceid].name })
 end
-
---------------------------------------------------------------------------
 
 local chesspieces = {}
 for p = 1, #PIECES do

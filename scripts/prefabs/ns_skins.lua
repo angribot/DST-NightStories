@@ -1,7 +1,6 @@
 local Skins = require("glassicapi").Skins
 
 local prefabs = {}
--- characters
 table.insert(
 	prefabs,
 	CreatePrefabSkin("civi_none", {
@@ -102,7 +101,6 @@ table.insert(
 		rarity = "Glassic",
 	})
 )
--- items
 table.insert(
 	prefabs,
 	CreatePrefabSkin("armorskeleton_none", {
@@ -454,7 +452,6 @@ table.insert(
 		type = "item",
 		rarity = "Glassic",
 		assets = {
-			-- Asset( "ANIM", "anim/lunarplanthat_trans.zip" ),
 			Asset("DYNAMIC_ANIM", "anim/dynamic/lunarplanthat_trans.zip"),
 			Asset("PKGREF", "anim/dynamic/lunarplanthat_trans.dyn"),
 		},

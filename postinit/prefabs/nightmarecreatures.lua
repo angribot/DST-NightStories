@@ -2,7 +2,7 @@ local nightmare_prefabs = {
 	"crawlinghorror",
 	"terrorbeak",
 	"oceanhorror",
-	"swimminghorror", -- IA
+	"swimminghorror",
 }
 
 local function sanity_reward_postinit(inst)

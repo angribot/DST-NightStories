@@ -3,10 +3,6 @@ local UpvalueUtil = require("glassicapi/upvalue")
 local function get_reward(giver, item)
 	if giver ~= nil and giver.prefab == "miotan" then
 		return "nightmarefuel", 2
-		--[[ Removed due to new feature.
-	elseif TheWorld.state.isalterawake then
-		return TheWorld.state.islunarhailing and item and item.components.tradable.goldvalue > 1 and "moonglass_charged" or "moonglass", 1
-	]]
 	end
 	return "goldnugget"
 end
@@ -34,7 +30,6 @@ local function ontradeforitem(inst, item, giver, ...)
 		giver = nil
 	end
 
-	-- CHANGED PART --
 	local stacksize = item.components.stackable and item.components.stackable.stacksize or 1
 	local reward, max_num = get_reward(giver, item)
 	local amount = max_num and math.min(max_num, item.components.tradable.goldvalue) or item.components.tradable.goldvalue
@@ -58,11 +53,9 @@ local function ontradeforitem(inst, item, giver, ...)
 
 	if GLOBAL.IsSpecialEventActive(GLOBAL.SPECIAL_EVENTS.HALLOWED_NIGHTS) then
 		for k = 1, stacksize do
-			-- pick out up to 3 types of candies to throw out
 			local candytypes = { math.random(GLOBAL.NUM_HALLOWEENCANDY), math.random(GLOBAL.NUM_HALLOWEENCANDY), math.random(GLOBAL.NUM_HALLOWEENCANDY) }
 			local numcandies = (item.components.tradable.halloweencandyvalue or 1) + math.random(2) + 2
 
-			-- only people in costumes get a good amount of candy!
 			if giver ~= nil and giver.components.skinner ~= nil then
 				for _, item in pairs(giver.components.skinner:GetClothing()) do
 					if GLOBAL.DoesItemHaveTag(item, "COSTUME") or GLOBAL.DoesItemHaveTag(item, "HALLOWED") then
@@ -95,7 +88,6 @@ local function ontradeforitem(inst, item, giver, ...)
 			end
 		end
 	end
-	-- end --
 end
 
 AddPrefabPostInit("pigking", function(inst)

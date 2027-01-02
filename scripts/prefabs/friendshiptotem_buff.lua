@@ -23,10 +23,6 @@ local function totem_do_trail(target)
 	end
 end
 
--------------------------------------------------------------------------
--------------------------- dark totem functions -------------------------
--------------------------------------------------------------------------
-
 local function attack_attach(inst, target)
 	if target.components.combat then
 		target.components.combat.externaldamagemultipliers:SetModifier(inst, TUNING.BUFF_ATTACK_MULTIPLIER, "friendshiptotem_dark")
@@ -45,9 +41,6 @@ local function attack_detach(inst, target)
 		target.totem_trail_task = nil
 	end
 end
--------------------------------------------------------------------------
------------------------ Prefab building functions -----------------------
--------------------------------------------------------------------------
 
 local function OnTimerDone(inst, data)
 	if data.name == "buffover" then
@@ -59,7 +52,7 @@ end
 local function MakeBuff(name, onattachedfn, ondetachedfn)
 	local function OnAttached(inst, target)
 		inst.entity:SetParent(target.entity)
-		inst.Transform:SetPosition(0, 0, 0) --in case of loading
+		inst.Transform:SetPosition(0, 0, 0)
 		inst:ListenForEvent("death", function()
 			inst.components.debuff:Stop()
 		end, target)
@@ -86,15 +79,12 @@ local function MakeBuff(name, onattachedfn, ondetachedfn)
 		local inst = CreateEntity()
 
 		if not TheWorld.ismastersim then
-			-- Not meant for client!
 			inst:DoTaskInTime(0, inst.Remove)
 			return inst
 		end
 
 		inst.entity:AddTransform()
 
-		--[[Non-networked entity]]
-		--inst.entity:SetCanSleep(false)
 		inst.entity:Hide()
 		inst.persists = false
 

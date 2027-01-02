@@ -52,7 +52,6 @@ local function InitializeClassified(inst)
 	if not TheWorld.ismastersim then
 		inst:DoStaticTaskInTime(0, RegisterListener)
 	end
-	-- The host plays pulses in Push, so it does not listen.
 end
 
 return { Push = Push, InitializeClassified = InitializeClassified }

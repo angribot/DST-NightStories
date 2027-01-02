@@ -7,7 +7,6 @@ local function zheng(zh, en)
 end
 
 version = "2.1.4"
--- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
@@ -76,7 +75,7 @@ icon = "modicon.tex"
 
 mod_dependencies = {
 	{
-		workshop = "workshop-2521851770", -- Glassic API
+		workshop = "workshop-2521851770",
 		["GlassicAPI"] = false,
 		["Glassic API - DEV"] = true,
 	},

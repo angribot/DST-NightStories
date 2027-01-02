@@ -161,7 +161,6 @@ local common_postinit = function(inst)
 	inst:AddTag("nightstorychar")
 	inst:AddTag("nightmare_twins")
 	inst:AddTag("player_shadow_aligned")
-	-- Minimap icon
 	inst.MiniMapEntity:SetIcon("dummy.tex")
 
 	inst._resource_rate = net_float(inst.GUID, "dummy.resource_rate")
@@ -172,7 +171,6 @@ local common_postinit = function(inst)
 	end
 end
 
--- This initializes for the host only
 local master_postinit = function(inst)
 	inst.starting_inventory = start_inv[TheNet:GetServerGameMode()] or start_inv.default
 
@@ -208,7 +206,7 @@ local master_postinit = function(inst)
 	inst.components.combat.damagemultiplier = TUNING.DUMMY_DAMAGE_MULT
 
 	if inst.components.eater then
-		inst.components.eater:SetAbsorptionModifiers(0.5, 1, 0) -- Health, Hunger, Sanity
+		inst.components.eater:SetAbsorptionModifiers(0.5, 1, 0)
 	end
 	inst.components.foodaffinity:AddPrefabAffinity("nightmarepie", TUNING.AFFINITY_15_CALORIES_MED)
 

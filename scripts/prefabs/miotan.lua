@@ -83,7 +83,7 @@ end
 local function set_sanity_dapperness(inst)
 	local daydrain = TheWorld.state.isday and not TheWorld:HasTag("cave")
 	local sanity = inst.components.sanity
-	if sanity.mode == 1 and not daydrain then -- LUNACY BUT NOT IN DAYTIME
+	if sanity.mode == 1 and not daydrain then
 		sanity.dapperness = 0
 	else
 		sanity.dapperness = TUNING.MIOTAN_SANITY_DAPPERNESS
@@ -259,7 +259,6 @@ local common_postinit = function(inst)
 	inst:AddTag("nightmare_twins")
 	inst:AddTag("player_shadow_aligned")
 	inst:AddTag("nightfueleater")
-	-- Minimap icon
 	inst.MiniMapEntity:SetIcon("miotan.tex")
 
 	inst.IsUnderQueenTorch = is_under_queen_torch
@@ -270,7 +269,6 @@ local common_postinit = function(inst)
 	inst.GetExtraBlinkUses = MioRefuel.GetExtraBlinkUses
 end
 
--- This initializes for the host only
 local master_postinit = function(inst)
 	inst.starting_inventory = start_inv[TheNet:GetServerGameMode()] or start_inv.default
 

@@ -211,8 +211,6 @@ local function MakeBook(def)
 			return inst
 		end
 
-		-----------------------------------
-
 		inst.def = def
 		inst.swap_build = "swap_dummy_books"
 		inst.swap_prefix = def.name
@@ -244,9 +242,6 @@ local function MakeBook(def)
 
 		MakeHauntableLaunch(inst)
 
-		-- inst:DoTaskInTime(0, function(inst)
-		--	 inst.drawnameoverride = rawget(_G, "EncodeStrCode") and EncodeStrCode({content = "NAMES." .. string.upper(inst.prefab)})
-		-- end)
 		if rawget(_G, "EncodeDrawNameCode") then
 			EncodeDrawNameCode(inst)
 		end

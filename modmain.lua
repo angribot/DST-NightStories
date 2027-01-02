@@ -11,19 +11,16 @@ function devassert(value, message)
 end
 
 local main = {
-	-- high priority
 	"glassicapi",
 	"assets",
 	"tuning",
 	"strings",
-	-- medium priority
 	"actions",
 	"crystals",
 	"containerwidgets",
 	"prefabskin",
 	"recipes",
 	"spices",
-	-- low priority
 }
 
 for i = 1, #main do
@@ -31,7 +28,6 @@ for i = 1, #main do
 end
 
 local postinit = {
-	-- components
 	"components/aoeweapon_leap",
 	"components/aoeweapon_lunge",
 	"components/armor",
@@ -60,7 +56,6 @@ local postinit = {
 	"components/skilltreeupdater",
 	"components/tackler",
 	"components/wagpunk_arena_manager",
-	-- prefabs
 	"prefabs/alterguardian_laser",
 	"prefabs/alterguardianhat",
 	"prefabs/antlion",
@@ -107,14 +102,12 @@ local postinit = {
 	"stategraphs/SGwilson",
 	"stategraphs/SGwilson_client",
 	"stategraphs/SGwx78_possessedbody",
-	-- widgets
 	"widgets/invslot",
 	"widgets/itemtile",
 	"widgets/controls",
 	"widgets/redux/craftingmenu_hud",
 	"widgets/statusdisplays",
 	"widgets/templates",
-	-- root
 	"aoeutil",
 	"componentactions",
 	"componentutil",

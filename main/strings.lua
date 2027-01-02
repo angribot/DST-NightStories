@@ -44,8 +44,6 @@ local strings = {
 		NIGHTPACK_ORANGE = "Orange Night Pack",
 		NIGHTPACK_GREEN = "Green Night Pack",
 		NIGHTPACK_OPAL = "Opal Night Pack",
-		-- NIGHTPACK_DARK = "Dark Night Pack",
-		-- NIGHTPACK_LIGHT = "Light Night Pack",
 		NIGHTPACK_FUEL = "Night Pack",
 		DARKCRYSTAL = "Dark Crystal",
 		LIGHTCRYSTAL = "Light Crystal",
@@ -82,13 +80,11 @@ local strings = {
 
 		BOOK_WETNESS = "The Wetness",
 		SKILLTREE_RESPEC_TOOL = STRINGS.SKILLTREE.RESPEC,
-		-- Glassic items
 
 		MOONGLASSHAMMER = "Moon Glass Hammer",
 		MOONGLASSPICKAXE = "Moon Glass Pickaxe",
 		LUNARSHADOW = "Lunar Shadow",
 
-		-- Voidcloth items
 		HORRORCHAIN = "Horror Chain",
 
 		COOKPACKAGEWRAP = "Cooker's Bundling Wrap",
@@ -155,7 +151,6 @@ local strings = {
 		krampus_sack_invisible = "Pantomimed Krampus Sack",
 		dreadstonehat_scrap = "Scrappy Hatm",
 		dreadstonehat_trans = "Phantomstone Helm",
-		-- Glassic items
 		cane_glass = "Gane",
 		cane_mossling = "Mosling Cane",
 		goldenaxe_victorian = "Fanciful Luxury Axe",
@@ -165,12 +160,10 @@ local strings = {
 		moonglasspickaxe_northern = "Moon Nordic Pickaxe",
 		orangestaff_glass = "Rod Of Glass",
 		orangestaff_mossling = "Mossia Staff",
-		-- lunar items
 		lunarplanthat_trans = "Phantomshade Helm",
 		lunarshadow_yoru = "Night Heron",
 	},
 	SKIN_DESCRIPTIONS = {
-		-- characters
 		civi_none = "Civi wields magic, turning light into dark and dark into light.",
 		miotan_none = "Mio came from another world, where nightmares are everywhere.",
 		miotan_classic = "Mio's V1 skin!",
@@ -178,7 +171,6 @@ local strings = {
 
 		wx78_potato = "A reworked machine becomes a potato!",
 
-		-- items
 		armorskeleton_none = "Only clever people can see it.",
 		skeletonhat_glass = "Indiana Jones and the Kingdom of the Crystal Skull XD.",
 		nightsword_lotus = "She's back.",
@@ -199,7 +191,6 @@ local strings = {
 
 		dreadstonehat_scrap = STRINGS.CHARACTERS.WANDA.DESCRIBE.SCRAPHAT,
 		dreadstonehat_trans = "Transparent!",
-		-- Glassic items
 		cane_glass = "It's a glassic joke, I assume.",
 		cane_mossling = "Mossia!",
 		goldenaxe_victorian = "An elegantly engraved golden axe.",
@@ -209,7 +200,6 @@ local strings = {
 		moonglasspickaxe_northern = "A resplendent moon pickaxe, its design reminiscent of days of yore.",
 		orangestaff_glass = "It's a glassic joke, I assume.",
 		orangestaff_mossling = "Mossia!",
-		-- lunar items
 		lunarplanthat_trans = "Transparent!",
 		lunarshadow_yoru = "It keeps one eye shut under the moon, and opens it in the dark.",
 	},
@@ -303,7 +293,6 @@ local strings = {
 			},
 		},
 	},
-	-- character
 	CHARACTER_NAMES = {
 		civi = "Civi",
 		miotan = "Mio",
@@ -363,7 +352,6 @@ if GLOBAL.IsInFrontEnd() then
 	GA.Strings.Merge(ACTION_LABELS, STRINGS.ACTIONS)
 end
 
--- Wait for DST Fixed
 GLOBAL.scheduler:ExecuteInTime(0, function()
 	local STRCODE_TALKER = GLOBAL.rawget(GLOBAL, "STRCODE_TALKER")
 	if STRCODE_TALKER then

@@ -16,9 +16,6 @@ local function MakeCrystal(colour)
 		inst.AnimState:SetBuild("civi_crystal")
 		inst.AnimState:PlayAnimation(colour)
 
-		-- inst:AddTag("molebait")
-		-- inst:AddTag("quakedebris")
-
 		MakeInventoryFloatable(inst, "small", 0.05)
 
 		inst.entity:SetPristine()
@@ -36,9 +33,6 @@ local function MakeCrystal(colour)
 
 		inst:AddComponent("nightcrystal")
 
-		-- inst:DoTaskInTime(0, function(inst)
-		--	 inst.drawnameoverride = rawget(_G, "EncodeStrCode") and EncodeStrCode({content = "NAMES." .. string.upper(inst.prefab)})
-		-- end)
 		if rawget(_G, "EncodeDrawNameCode") then
 			EncodeDrawNameCode(inst)
 		end

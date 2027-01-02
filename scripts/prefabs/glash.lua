@@ -126,7 +126,6 @@ local function fn_shadow()
 	return inst
 end
 
-------------------------- Glash Builder -------------------------
 local function builder_onbuilt(inst, builder)
 	if builder then
 		local component = builder.components.builder
@@ -142,10 +141,8 @@ local function fn_builder()
 
 	inst:AddTag("CLASSIFIED")
 
-	--[[Non-networked entity]]
 	inst.persists = false
 
-	--Auto-remove if not spawned by builder
 	inst:DoTaskInTime(0, inst.Remove)
 
 	if not TheWorld.ismastersim then
@@ -157,8 +154,6 @@ local function fn_builder()
 
 	return inst
 end
-
-------------------------- Glash FX -------------------------
 
 local function play_sound(inst, sound)
 	inst.SoundEmitter:PlaySound(sound)
@@ -173,7 +168,6 @@ local function MakeFx(t)
 
 		inst:AddTag("FX")
 
-		--[[Non-networked entity]]
 		inst.entity:SetCanSleep(false)
 		inst.persists = false
 
@@ -187,7 +181,7 @@ local function MakeFx(t)
 		local anim_state = inst.AnimState
 		anim_state:SetBank(t.bank)
 		anim_state:SetBuild(t.build)
-		anim_state:PlayAnimation(FunctionOrValue(t.anim)) -- THIS IS A CLIENT SIDE FUNCTION
+		anim_state:PlayAnimation(FunctionOrValue(t.anim))
 		anim_state:SetMultColour(0.85, 0.85, 0.85, 0.85)
 		anim_state:SetBloomEffectHandle("shaders/anim.ksh")
 		anim_state:SetSortOrder(3)
@@ -247,7 +241,6 @@ local glash_big_fx = {
 		return "idle_big_" .. math.random(3)
 	end,
 	sound = "wanda2/characters/wanda/watch/weapon/shadow_hit_old",
-	-- sound = "dontstarve/common/gem_shatter",
 	fn = function(inst)
 		inst.AnimState:SetFinalOffset(1)
 	end,

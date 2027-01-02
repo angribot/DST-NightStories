@@ -1,6 +1,5 @@
 local Sanity = require("components/sanity")
 
--- Dummy's sanity mirrors her health.
 local transfer_component = Sanity.TransferComponent
 function Sanity:TransferComponent(newinst, ...)
 	if newinst.prefab == "dummy" then
@@ -9,7 +8,6 @@ function Sanity:TransferComponent(newinst, ...)
 	return transfer_component(self, newinst, ...)
 end
 
--- Dummy restores sanity from others --
 local function sanity_aura_post_init(inst)
 	if not GLOBAL.TheWorld.ismastersim then
 		return

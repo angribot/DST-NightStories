@@ -109,13 +109,10 @@ end
 local hitsparks_fx_colouroverride = { 1, 0, 0 }
 local function onattack(inst, attacker, target)
 	if target and target:IsValid() then
-		-- Hit Sound
 		if target.SoundEmitter then
 			target.SoundEmitter:PlaySound(inst.skin_atk_sound or "wanda2/characters/wanda/watch/weapon/shadow_hit_old")
 		end
-		-- chain_target
 		HorrorChainUtil.AddMember(target, TUNING.HORRORCHAIN_DURATION * get_bonus_mult(inst))
-		-- target hit fx
 		local spark = SpawnPrefab("hitsparks_fx")
 		spark:Setup(attacker, target, nil, hitsparks_fx_colouroverride)
 		spark.black:set(true)
@@ -144,7 +141,6 @@ local function on_broken(inst)
 	if inst.components.equippable then
 		disable_components(inst)
 		inst.AnimState:PlayAnimation("broken")
-		-- SetIsBroken(inst, true)
 		inst:AddTag("broken")
 		inst.components.inspectable.nameoverride = "BROKEN_FORGEDITEM"
 	end
@@ -154,7 +150,6 @@ local function on_repaired(inst)
 	if inst.components.equippable == nil then
 		setup_components(inst)
 		inst.AnimState:PlayAnimation("idle", true)
-		-- SetIsBroken(inst, false)
 		inst:RemoveTag("broken")
 		inst.components.inspectable.nameoverride = nil
 	end
@@ -173,7 +168,6 @@ local function fn()
 
 	inst.entity:AddTransform()
 	inst.entity:AddAnimState()
-	-- inst.entity:AddSoundEmitter()
 	inst.entity:AddNetwork()
 
 	MakeInventoryPhysics(inst)
@@ -182,15 +176,12 @@ local function fn()
 	inst.AnimState:SetBuild("horrorchain")
 	inst.AnimState:PlayAnimation("idle", true)
 
-	-- inst:AddTag("chain_horror") -- ?
 	inst:AddTag("shadow_item")
 	inst:AddTag("show_broken_ui")
 
 	inst:AddTag("whip") -- ATK SG
-	--weapon (from weapon component) added to pristine state for optimization
 	inst:AddTag("weapon")
 
-	--shadowlevel (from shadowlevel component) added to pristine state for optimization
 	inst:AddTag("shadowlevel")
 
 	MakeInventoryFloatable(inst, "med", nil, 0.9)
@@ -225,7 +216,6 @@ local function fn()
 	inst.components.shadowlevel:SetDefaultLevel(TUNING.HORRORCHAIN_SHADOW_LEVEL)
 
 	MakeForgeRepairable(inst, FORGEMATERIALS.VOIDCLOTH, on_broken, on_repaired)
-	-- inst.components.finiteuses:SetOnFinished(on_broken)
 
 	MakeHauntableLaunch(inst)
 

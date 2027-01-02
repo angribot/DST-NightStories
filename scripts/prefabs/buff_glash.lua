@@ -3,10 +3,6 @@ local Impact = require("nightstories/chainimpact")
 local SpDamageUtil = require("components/spdamageutil")
 local Utils = require("nightstories/utils")
 
--------------------------------------------------------------------------
--------------------------- moonlight functions --------------------------
--------------------------------------------------------------------------
-
 local TARGET_NOT_TAGS = { "balloon", "smashable", "deck_of_cards" }
 
 local function owner_testfn(owner)
@@ -170,10 +166,6 @@ local function attack_detach_shadow(inst, target)
 	inst:RemoveEventCallback("onhitother", onhitother_shadow, target)
 end
 
--------------------------------------------------------------------------
------------------------ Prefab building functions -----------------------
--------------------------------------------------------------------------
-
 local function OnTimerDone(inst, data)
 	if data.name == "buffover" then
 		inst.components.debuff:Stop()
@@ -183,7 +175,7 @@ end
 local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration, priority, prefabs, oninitfn)
 	local function OnAttached(inst, target, followsymbol, followoffset, data)
 		inst.entity:SetParent(target.entity)
-		inst.Transform:SetPosition(0, 0, 0) --in case of loading
+		inst.Transform:SetPosition(0, 0, 0)
 		inst:ListenForEvent("death", function()
 			inst.components.debuff:Stop()
 		end, target)
@@ -217,15 +209,12 @@ local function MakeBuff(name, onattachedfn, onextendedfn, ondetachedfn, duration
 		local inst = CreateEntity()
 
 		if not TheWorld.ismastersim then
-			-- Not meant for client!
 			inst:DoTaskInTime(0, inst.Remove)
 			return inst
 		end
 
 		inst.entity:AddTransform()
 
-		--[[Non-networked entity]]
-		--inst.entity:SetCanSleep(false)
 		inst.entity:Hide()
 		inst.persists = false
 

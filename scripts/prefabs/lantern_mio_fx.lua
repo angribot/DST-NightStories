@@ -35,7 +35,6 @@ local function CreateFirefly(fireflyemitter, variation, step)
 	local inst = CreateEntity()
 
 	inst:AddTag("FX")
-	--[[Non-networked entity]]
 	inst.entity:SetCanSleep(false)
 	inst.persists = false
 
@@ -44,7 +43,6 @@ local function CreateFirefly(fireflyemitter, variation, step)
 
 	inst.AnimState:SetBank("lantern_mio_fx")
 	inst.AnimState:SetBuild("lantern")
-	-- inst.AnimState:OverrideItemSkinSymbol("firefly", "lantern_mio", "firefly", 0, "lantern")
 	inst.AnimState:OverrideSymbol("firefly", "lantern_mio", "firefly")
 	inst.AnimState:SetFinalOffset(1)
 
@@ -76,7 +74,6 @@ local function heldfn()
 
 	inst:AddTag("FX")
 
-	--Dedicated server does not need to spawn the local fx
 	if not TheNet:IsDedicated() then
 		for i = 0, 5 do
 			local delay = i * 86 / 6 * FRAMES

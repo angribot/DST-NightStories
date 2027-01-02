@@ -32,7 +32,6 @@ local function pre_digits(inst, number)
 	end
 end
 
---------------------------------------------------------------------------------
 local function new_health_delta(inst, data)
 	if data.amount <= 0 then
 		pre_digits(inst, math.floor(math.abs(data.amount)))

@@ -7,7 +7,7 @@ local prefabs = {
 	"book_fx",
 }
 
-local BOOK_WETNESS_RANGE = 64 * 1.2 -- this is our "outer" sleep radius
+local BOOK_WETNESS_RANGE = 64 * 1.2
 local MAX_WETNESS = 100 -- same as MAX_WETNESS in weather.lua :angri: :ducky_smile_dyn:
 
 local function IsWaterproof(ent)
@@ -22,7 +22,6 @@ local book_defs = {
 		read_sanity = -TUNING.SANITY_HUGE,
 		peruse_sanity = TUNING.SANITY_LARGE,
 		deps = { "fx_book_temperature", "fx_book_temperature_mount", "fx_book_rain", "fx_book_rain_mount" },
-		-- fx = "fx_book_rain",
 		fn = function(inst, reader)
 			local should_dry
 			if TheWorld.state.iswet then
@@ -122,8 +121,6 @@ local function MakeBook(def)
 			return inst
 		end
 
-		-----------------------------------
-
 		inst.def = def
 		inst.swap_build = "book_wetness"
 		inst.swap_prefix = def.name
@@ -155,9 +152,6 @@ local function MakeBook(def)
 
 		MakeHauntableLaunch(inst)
 
-		-- inst:DoTaskInTime(0, function(inst)
-		--	 inst.drawnameoverride = rawget(_G, "EncodeStrCode") and EncodeStrCode({content = "NAMES." .. string.upper(inst.prefab)})
-		-- end)
 		if rawget(_G, "EncodeDrawNameCode") then
 			EncodeDrawNameCode(inst)
 		end
