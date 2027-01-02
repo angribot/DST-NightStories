@@ -144,9 +144,7 @@ local function set_nightmare(inst, value, covered, heart, feedback)
 	if tier_changed then
 		classified.nightmareheart:set(heart)
 	end
-	local alive = not IsEntityDeadOrGhost(inst)
-	value = alive and math.clamp(value, 0, inst:GetNightmareCapacity()) or 0
-	covered = alive and covered
+	value = math.clamp(value, 0, inst:GetNightmareCapacity())
 	local boosted = value > 0 or covered
 	if old == value and inst:IsUnderQueenTorch() == covered and not tier_changed then
 		return boosted
@@ -165,6 +163,9 @@ local function set_nightmare(inst, value, covered, heart, feedback)
 end
 
 local function update_nightmare(inst, value, heart, feedback)
+	if IsEntityDeadOrGhost(inst) then
+		return set_nightmare(inst, 0, false, heart, feedback)
+	end
 	return set_nightmare(inst, value, FindClosestQueenTorch(inst) ~= nil, heart, feedback)
 end
 
@@ -189,6 +190,9 @@ local function reset_coverage(inst)
 end
 
 local function drain_nightmare(inst, amount)
+	if IsEntityDeadOrGhost(inst) then
+		return set_nightmare(inst, 0, false)
+	end
 	local covered = FindClosestQueenTorch(inst) ~= nil
 	return set_nightmare(inst, inst:GetNightmare() - (covered and 0 or amount), covered)
 end
