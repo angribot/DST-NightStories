@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+    cat <<'EOF'
+Usage:
+  .lint/check-deprecations [--all]
+
+Rejects Lua annotations of the form "---@deprecated Remove in X.Y.Z: reason"
+when modinfo.lua reaches or passes the removal version. Checks the entire
+index, including unchanged files. Use --all for tracked working tree files.
+EOF
+}
+
+cd "$(git rev-parse --show-toplevel)"
+case "$*" in
+    '')
+        scope=(--full-name --cached)
+        modinfo="$(git show :modinfo.lua)"
+        ;;
+    --all)
+        scope=(--full-name)
+        modinfo="$(<modinfo.lua)"
+        ;;
+    -h | --help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+version="$(awk -F '"' '/^[[:space:]]*version[[:space:]]*=[[:space:]]*"/ { print $2 }' <<<"$modinfo")"
+if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo 'modinfo.lua: expected version = "X.Y.Z"' >&2
+    exit 1
+fi
+
+pattern='^[[:space:]]*---@deprecated[[:space:]]+Remove[[:space:]]+in([[:space:]]|$)'
+{
+    git grep -n -E "${scope[@]}" -e "$pattern" -- '*.lua' || [[ $? == 1 ]]
+} | awk -v version="$version" '
+    BEGIN { split(version, current, /\./) }
+    {
+        deadline = $0
+        sub(/^.*---@deprecated[[:space:]]+Remove[[:space:]]+in[[:space:]]*/, "", deadline)
+        sub(/[:[:space:]].*$/, "", deadline)
+        if (deadline !~ /^[0-9]+\.[0-9]+\.[0-9]+$/) {
+            print $0 " (expected removal version X.Y.Z)"
+            failed = 1
+            next
+        }
+        split(deadline, due, /\./)
+        for (i = 1; i <= 3; i++) {
+            if (due[i] + 0 > current[i] + 0) next
+            if (due[i] + 0 < current[i] + 0) break
+        }
+        print $0 " (current version: " version ")"
+        failed = 1
+    }
+    END { exit failed }
+' >&2
