@@ -6,15 +6,19 @@ local function zheng(zh, en)
 	return LOC[locale] or en
 end
 
-version = "2.1.1"
+version = "2.1.2"
 -- basic info --
 name = zheng("暗夜故事集", "Night Stories")
 author = zheng("鸭子乐园", "Ducklantis")
 changelog = zheng(
 	[[
-- THE 潮涌不再打湿完全防水或免疫潮湿的角色及其随身物品
+- 优化影背包的形态切换
+- 达米的疯狂与启蒙状态判定与原版一致
+- 达米的专属配方统一显示理智消耗
+- 需要 Glassic API 4.99.5 或更高版本
 
 最近更新：
+- THE 潮涌不再打湿完全防水或免疫潮湿的角色及其随身物品
 - 澪吃下噩梦燃料或纯粹恐惧后免疫潮湿
 - 澪加速时身上干得更快
 - 澪潮湿时梦魇值消耗加倍
@@ -26,9 +30,13 @@ changelog = zheng(
 - 修复部分旧存档中黑洞法杖仍显示为已学会的问题
 ]],
 	[[
-- The Wetness no longer soaks fully waterproof or moisture-immune characters or their belongings
+- Improve Night Pack form switching
+- Dummy follows vanilla insanity and enlightenment rules
+- Dummy's character-specific recipes consistently display sanity costs
+- Require Glassic API 4.99.5 or later
 
 Recent Changes:
+- The Wetness no longer soaks fully waterproof or moisture-immune characters or their belongings
 - Mio becomes immune to wetness after eating Nightmare Fuel or Pure Horror
 - Mio dries off faster while boosted
 - Mio's Nightmare drains twice as fast while she is wet
