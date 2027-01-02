@@ -7,7 +7,6 @@ local STRINGS = GLOBAL.STRINGS
 local Action = GLOBAL.Action
 local ActionHandler = GLOBAL.ActionHandler
 
-local UpvalueUtil = require("glassicapi/upvalue")
 local cooking = require("cooking")
 local Utils = require("nightstories/utils")
 local NightPack = require("nightstories/nightpack")
@@ -475,51 +474,6 @@ GA.Actions.Register("TOGGLETOTEM", {
 AddComponentAction("EQUIPPED", "spellcaster", function(inst, doer, target, actions, right)
 	if right and inst.prefab == "blackholestaff" and Utils.CanCastBlackholeStaff(doer, target) then
 		table.insert(actions, ACTIONS.CASTSPELL)
-	end
-end)
-
-local DUMMY_NOT_HAUNTABLE_TAGS = { "playerghost", "reviving", "haunted", "catchable" }
-local COMPONENT_ACTIONS = devassert(UpvalueUtil.GetUpvalue(GLOBAL.EntityScript.CollectActions, "COMPONENT_ACTIONS"), "Could not find COMPONENT_ACTIONS")
-if COMPONENT_ACTIONS then
-	local SCENE = COMPONENT_ACTIONS.SCENE
-	local scene_hauntable = SCENE.hauntable
-	function SCENE.hauntable(inst, doer, actions, ...)
-		if inst:HasTag("nightmare_twins") then
-			if doer.prefab == "dummy" and not inst:HasAnyTag(DUMMY_NOT_HAUNTABLE_TAGS) then
-				table.insert(actions, ACTIONS.HAUNT)
-			end
-		else
-			scene_hauntable(inst, doer, actions, ...)
-		end
-	end
-end
-
--- Delay this so other mods can still use upvalue to hook GetPickupAction
-GLOBAL.scheduler:ExecuteInTime(0, function()
-	local PlayerController = require("components/playercontroller")
-
-	local get_action_button_action = PlayerController.GetActionButtonAction
-	function PlayerController:GetActionButtonAction(force_target, ...)
-		local is_dummy = self.inst.prefab == "dummy"
-		local HAUNT_TARGET_EXCLUDE_TAGS, fn_i, scope_fn = UpvalueUtil.GetUpvalue(get_action_button_action, "HAUNT_TARGET_EXCLUDE_TAGS")
-		if HAUNT_TARGET_EXCLUDE_TAGS then
-			local haunt_exclude_tags = GLOBAL.shallowcopy(HAUNT_TARGET_EXCLUDE_TAGS)
-			if is_dummy then
-				table.insert(haunt_exclude_tags, "playerghost")
-				table.insert(haunt_exclude_tags, "reviving")
-			else
-				table.insert(haunt_exclude_tags, "nightmare_twins")
-			end
-			GLOBAL.debug.setupvalue(scope_fn, fn_i, haunt_exclude_tags)
-		end
-		local bufferedaction = get_action_button_action(self, force_target, ...)
-		if HAUNT_TARGET_EXCLUDE_TAGS then
-			GLOBAL.debug.setupvalue(scope_fn, fn_i, HAUNT_TARGET_EXCLUDE_TAGS)
-		end
-		if bufferedaction and bufferedaction.action == ACTIONS.HAUNT and bufferedaction.target:HasTag("nightmare_twins") and bufferedaction.doer.prefab ~= "dummy" then
-			return
-		end
-		return bufferedaction
 	end
 end)
 

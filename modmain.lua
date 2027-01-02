@@ -91,6 +91,7 @@ local postinit = {
 	"widgets/statusdisplays",
 	"widgets/templates",
 	-- root
+	"componentactions",
 	"componentutil",
 	"horrorchain",
 	"only_dazui",
