@@ -25,4 +25,22 @@ stafffns.orange = function(inst, ...)
 		end
 		return onblink(staff, pos, caster)
 	end
+
+	local spawn_effect = blinkstaff.SpawnEffect
+	local shadowpoof
+	function blinkstaff:SpawnEffect(caster)
+		-- Vanilla components/blinkstaff.lua:BlinkStaff:Blink (770015): spawns the first effect after cancelling the old task and before scheduling OnBlinked
+		-- Vanilla scheduler.lua:Scheduler:OnTick (770015): clears the task time only after the callback returns
+		if GLOBAL.GetTaskTime(self.blinktask) == -1 then
+			shadowpoof = self.frontfx == "sand_puff_large_front" and self.backfx == "sand_puff_large_back" and caster.CanShadowpoof ~= nil and caster:CanShadowpoof(inst)
+		end
+		if not shadowpoof then
+			return spawn_effect(self, caster)
+		end
+
+		local front, back = self.frontfx, self.backfx
+		self:SetFX("shadow_puff_large_front", "shadow_puff_large_back")
+		spawn_effect(self, caster)
+		self:SetFX(front, back)
+	end
 end

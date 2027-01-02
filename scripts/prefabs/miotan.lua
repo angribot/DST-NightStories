@@ -14,6 +14,8 @@ local prefabs = {
 	"nightmarefuel",
 	"shadowheart",
 	"pandorachest_reset",
+	"shadow_puff_large_front",
+	"shadow_puff_large_back",
 	"statue_transition",
 }
 
