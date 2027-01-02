@@ -1,10 +1,3 @@
-local FUELMULT = {
-	nightmarefuel = 1,
-	horrorfuel = 2,
-}
-local FUELS_BY_STRENGTH = { "nightmarefuel", "horrorfuel" }
-
--- Island Adventures scripts/components/sailor.lua:Sailor:GetBoat (1.0.84): returns the boat the player sails
 local function get_boat_container(inst)
 	local boat = inst.components.sailor and inst.components.sailor:GetBoat()
 	return boat and boat.components.container
@@ -77,7 +70,7 @@ local function get_extra_blink_uses(inst, staff)
 	if not can_shadowpoof(inst, staff) or staff.prefab ~= "orangestaff" then
 		return 0
 	end
-	return count_blink_fuel(inst, "nightmarefuel") * FUELMULT.nightmarefuel + count_blink_fuel(inst, "horrorfuel") * FUELMULT.horrorfuel
+	return count_blink_fuel(inst, "nightmarefuel") + count_blink_fuel(inst, "horrorfuel") * TUNING.MIOTAN_HORRORFUEL_MULT
 end
 
 local function pay_shadowpoof(inst, staff)
@@ -85,7 +78,7 @@ local function pay_shadowpoof(inst, staff)
 		consume_fuel(inst, "nightmarefuel", 1)
 		return true
 	end
-	local spare = FUELMULT.horrorfuel - 1
+	local spare = TUNING.MIOTAN_HORRORFUEL_MULT - 1
 	local finiteuses = staff.components.finiteuses
 	if finiteuses:GetUses() + spare <= finiteuses.total and count_fuel(inst, "horrorfuel") > 0 then
 		consume_fuel(inst, "horrorfuel", 1)
@@ -95,19 +88,15 @@ local function pay_shadowpoof(inst, staff)
 	return false
 end
 
-local function select_fuel(inst, cost, current, base_restored, capacity)
-	for _, fuel in ipairs(FUELS_BY_STRENGTH) do
-		local restored = base_restored * FUELMULT[fuel]
-		if current + restored > capacity then
-			return
-		end
-		if count_fuel(inst, fuel) >= cost then
-			return fuel, restored
-		end
+local function select_fuel(inst, cost, current, restored, capacity)
+	if current + restored <= capacity and count_fuel(inst, "nightmarefuel") >= cost then
+		return "nightmarefuel", restored
+	end
+	restored = restored * TUNING.MIOTAN_HORRORFUEL_MULT
+	if current + restored <= capacity and count_fuel(inst, "horrorfuel") >= cost then
+		return "horrorfuel", restored
 	end
 end
-
-local KING_CANE_SECONDS_PER_FUEL = 10
 
 local function recharge_king_cane(inst, staff)
 	if not staff or staff.prefab ~= "king_cane" or not staff.components.corruption or not staff.components.corruption:IsCorrupted() then
@@ -130,20 +119,22 @@ local function recharge_king_cane(inst, staff)
 		return true
 	end
 
-	local units_needed = math.ceil(remaining / KING_CANE_SECONDS_PER_FUEL)
+	local units_needed = math.ceil(remaining / TUNING.MIOTAN_KING_CANE_SECONDS_PER_FUEL)
 	local nightmare_owned = count_fuel(inst, "nightmarefuel")
 	local horror_spent = 0
 	if nightmare_owned < units_needed then
-		horror_spent = math.min(count_fuel(inst, "horrorfuel"), math.ceil((units_needed - nightmare_owned) / FUELMULT.horrorfuel))
+		horror_spent = math.min(count_fuel(inst, "horrorfuel"), math.ceil((units_needed - nightmare_owned) / TUNING.MIOTAN_HORRORFUEL_MULT))
 	end
-	local nightmare_spent = math.max(0, math.min(nightmare_owned, units_needed - horror_spent * FUELMULT.horrorfuel))
+	local nightmare_spent = math.max(0, math.min(nightmare_owned, units_needed - horror_spent * TUNING.MIOTAN_HORRORFUEL_MULT))
 	if horror_spent + nightmare_spent <= 0 then
 		return false
 	end
 
 	consume_fuel(inst, "horrorfuel", horror_spent)
 	consume_fuel(inst, "nightmarefuel", nightmare_spent)
-	rechargeable:SetPercent(rechargeable:GetPercent() + (nightmare_spent + horror_spent * FUELMULT.horrorfuel) * KING_CANE_SECONDS_PER_FUEL / rechargeable:GetRechargeTime())
+	rechargeable:SetPercent(
+		rechargeable:GetPercent() + (nightmare_spent + horror_spent * TUNING.MIOTAN_HORRORFUEL_MULT) * TUNING.MIOTAN_KING_CANE_SECONDS_PER_FUEL / rechargeable:GetRechargeTime()
+	)
 	return true
 end
 
@@ -163,36 +154,6 @@ local function try_recharge_king_cane(staff, inst)
 		play_refuel_fx(inst)
 	end
 end
-
-local AUTO_REFUEL_TABLE = {
-	FUELED = {
-		player = {
-			armorskeleton = { cost = 1 },
-			lantern = { cost = 1 },
-			lighter = { cost = 1 },
-			minerhat = { cost = 1 },
-			molehat = { cost = 2 },
-			nightstick = { cost = 1 },
-			thurible = { cost = 1 },
-			yellowamulet = { cost = 1 },
-			purpleamulet = { cost = 1 },
-			blueamulet = { cost = 1 },
-			tophat = { cost = 1 },
-			nightpack = { cost = 1 },
-			bottlelantern = { cost = 1 },
-		},
-		boat = {
-			boat_lantern = { cost = 1 },
-			ironwind = { cost = 2 },
-		},
-	},
-	FINITEUSES = {
-		player = {
-			orangestaff = { uses = 1 },
-			orangeamulet = { uses = 50 },
-		},
-	},
-}
 
 local function refill_fueled(inst, target, cost)
 	local fueled = target.components.fueled
@@ -228,30 +189,29 @@ end
 local function auto_refuel(inst)
 	local inventory = inst.components.inventory
 	local staff = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
-	local is_fx_true = recharge_king_cane(inst, staff)
+	local did_refuel = recharge_king_cane(inst, staff)
 	local active_item = inventory and inventory:GetActiveItem()
 	if active_item ~= staff then
-		is_fx_true = recharge_king_cane(inst, active_item) or is_fx_true
+		did_refuel = recharge_king_cane(inst, active_item) or did_refuel
 	end
 
 	local player_eslots = inst.components.inventory and inst.components.inventory.equipslots
 	local boat_container = get_boat_container(inst)
 	local boatequipslots = boat_container and boat_container.boatequipslots
 
-	local fueled_table = AUTO_REFUEL_TABLE.FUELED
-	local finiteuses_table = AUTO_REFUEL_TABLE.FINITEUSES
-
 	for source, eslots in pairs({ player = player_eslots, boat = boatequipslots }) do
+		local costs = TUNING.MIOTAN_REFUEL_COSTS[source]
+		local uses = TUNING.MIOTAN_REFUEL_USES[source]
 		for _, target in pairs(eslots) do
-			if fueled_table[source] and fueled_table[source][target.prefab] then
-				is_fx_true = refill_fueled(inst, target, fueled_table[source][target.prefab].cost) or is_fx_true
-			elseif finiteuses_table[source] and finiteuses_table[source][target.prefab] then
-				is_fx_true = refill_finiteuses(inst, target, finiteuses_table[source][target.prefab].uses) or is_fx_true
+			if costs[target.prefab] then
+				did_refuel = refill_fueled(inst, target, costs[target.prefab]) or did_refuel
+			elseif uses[target.prefab] then
+				did_refuel = refill_finiteuses(inst, target, uses[target.prefab]) or did_refuel
 			end
 		end
 	end
 
-	if is_fx_true then
+	if did_refuel then
 		play_refuel_fx(inst)
 	end
 end

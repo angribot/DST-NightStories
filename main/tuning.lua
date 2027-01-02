@@ -62,6 +62,37 @@ TUNING.MIOTAN_BOOST_DRYING_RATE = 1
 TUNING.MIOTAN_WET_NIGHTMARE_DRAIN = 2
 TUNING.MIOTAN_RUN_SPEED = TUNING.WILSON_RUN_SPEED * 1.25
 
+TUNING.MIOTAN_HORRORFUEL_MULT = 2
+TUNING.MIOTAN_KING_CANE_SECONDS_PER_FUEL = 10
+TUNING.MIOTAN_REFUEL_COSTS = {
+	player = {
+		armorskeleton = 1,
+		lantern = 1,
+		lighter = 1,
+		minerhat = 1,
+		molehat = 2,
+		nightstick = 1,
+		thurible = 1,
+		yellowamulet = 1,
+		purpleamulet = 1,
+		blueamulet = 1,
+		tophat = 1,
+		nightpack = 1,
+		bottlelantern = 1,
+	},
+	boat = {
+		boat_lantern = 1,
+		ironwind = 2,
+	},
+}
+TUNING.MIOTAN_REFUEL_USES = {
+	player = {
+		orangestaff = 1,
+		orangeamulet = 50,
+	},
+	boat = {},
+}
+
 -- Dummy --
 TUNING.GAMEMODE_STARTING_ITEMS.DEFAULT.DUMMY = {}
 TUNING.DUMMY_HEALTH = 200
