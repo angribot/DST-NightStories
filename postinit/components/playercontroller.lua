@@ -1,6 +1,7 @@
 local ACTIONS = GLOBAL.ACTIONS
 
 local UpvalueUtil = require("glassicapi/upvalue")
+local Utils = require("nightstories/utils")
 
 local function heldByPanel(pc, control)
 	local hud = pc.inst.HUD
@@ -46,16 +47,14 @@ GLOBAL.scheduler:ExecuteInTime(0, function()
 			-- Vanilla components/playercontroller.lua:PlayerController:GetActionButtonAction (770015): passes no doer when validating a forced target
 			if doer == nil then
 				return true
-			elseif doer.prefab == "dummy" then
-				return not target:HasAnyTag(DUMMY_HAUNT_EXCLUDE_TAGS)
 			end
-			return not target:HasTag("nightmare_twins")
+			return Utils.CanHaunt(doer, target) and not (doer.prefab == "dummy" and target:HasAnyTag(DUMMY_HAUNT_EXCLUDE_TAGS))
 		end)
 	end
 
 	function PlayerController:GetActionButtonAction(...)
 		local bufferedaction = get_action_button_action(self, ...)
-		if bufferedaction and bufferedaction.action == ACTIONS.HAUNT and bufferedaction.target:HasTag("nightmare_twins") and bufferedaction.doer.prefab ~= "dummy" then
+		if bufferedaction and bufferedaction.action == ACTIONS.HAUNT and not Utils.CanHaunt(bufferedaction.doer, bufferedaction.target) then
 			return
 		end
 		return bufferedaction

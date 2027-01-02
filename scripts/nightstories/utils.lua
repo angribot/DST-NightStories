@@ -16,6 +16,10 @@ local function CanCastBlackholeStaff(doer, target)
 	return target == nil or target == doer or (target:HasTag("_inventoryitem") and not target:HasAnyTag(BLACKHOLE_EXCLUDE_TAGS))
 end
 
+local function CanHaunt(doer, target)
+	return not target:HasTag("nightmare_twins") or (doer.prefab == "dummy" and doer:HasTag("playerghost") and not IsEntityDeadOrGhost(target) and not target:HasTag("reviving"))
+end
+
 local attack_source
 
 local function restore_attack_source(previous, ...)
@@ -36,6 +40,7 @@ end
 return {
 	TargetTestFn = target_testfn,
 	CanCastBlackholeStaff = CanCastBlackholeStaff,
+	CanHaunt = CanHaunt,
 	WithAttackSource = with_attack_source,
 	IsAttackSource = is_attack_source,
 }
