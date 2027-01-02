@@ -33,7 +33,14 @@ end)
 
 local DUMMY_HAUNT_EXCLUDE_TAGS = { "playerghost", "reviving" }
 
--- Vanilla components/playercontroller.lua:PlayerController:GetActionButtonAction (770015): other mods reach GetPickupAction through its upvalues while loading
+local function filter_haunt(bufferedaction, ...)
+	if bufferedaction and bufferedaction.action == ACTIONS.HAUNT and Utils.IsTwinHauntBlocked(bufferedaction.doer, bufferedaction.target) then
+		return
+	end
+	return bufferedaction, ...
+end
+
+-- Vanilla components/playercontroller.lua:GetPickupAction (770015): is local, reachable only as an upvalue of PlayerController:GetActionButtonAction
 GLOBAL.scheduler:ExecuteInTime(0, function()
 	local PlayerController = require("components/playercontroller")
 
@@ -48,15 +55,11 @@ GLOBAL.scheduler:ExecuteInTime(0, function()
 			if doer == nil then
 				return true
 			end
-			return Utils.CanHaunt(doer, target) and not (doer.prefab == "dummy" and target:HasAnyTag(DUMMY_HAUNT_EXCLUDE_TAGS))
+			return not (Utils.IsTwinHauntBlocked(doer, target) or (doer.prefab == "dummy" and target:HasAnyTag(DUMMY_HAUNT_EXCLUDE_TAGS)))
 		end)
 	end
 
 	function PlayerController:GetActionButtonAction(...)
-		local bufferedaction = get_action_button_action(self, ...)
-		if bufferedaction and bufferedaction.action == ACTIONS.HAUNT and not Utils.CanHaunt(bufferedaction.doer, bufferedaction.target) then
-			return
-		end
-		return bufferedaction
+		return filter_haunt(get_action_button_action(self, ...))
 	end
 end)

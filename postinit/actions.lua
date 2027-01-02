@@ -53,7 +53,7 @@ end
 
 local haunt_fn = ACTIONS.HAUNT.fn
 ACTIONS.HAUNT.fn = function(act, ...)
-	if act.target ~= nil and not Utils.CanHaunt(act.doer, act.target) then
+	if act.target ~= nil and Utils.IsTwinHauntBlocked(act.doer, act.target) then
 		return
 	end
 	return haunt_fn(act, ...)
