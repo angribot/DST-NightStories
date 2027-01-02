@@ -1,3 +1,4 @@
+local Attack = require("nightstories/attackcontext")
 local assets = {
 	Asset("ANIM", "anim/ns_queen_torch_projectile.zip"),
 	Asset("ANIM", "anim/ns_queen_torch_burst.zip"),
@@ -100,7 +101,7 @@ local function ProjectileFn()
 	projectile:SetOnThrownFn(OnThrown)
 	projectile:SetOnMissFn(inst.Remove)
 
-	projectile.Hit = Hit
+	projectile.Hit = Attack.Batch(Hit)
 
 	return inst
 end

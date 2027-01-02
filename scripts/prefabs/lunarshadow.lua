@@ -370,8 +370,7 @@ local function do_consume(inst, attacker)
 	end
 end
 
-local function onattack(inst, attacker, target)
-	do_consume(inst, attacker)
+local function onchainhit(inst, attacker, target)
 	if target and target:IsValid() then
 		local spark = SpawnPrefab("hitsparks_fx")
 		if inst.state:value() then
@@ -382,6 +381,11 @@ local function onattack(inst, attacker, target)
 			spark.black:set(true)
 		end
 	end
+end
+
+local function onattack(inst, attacker, target)
+	do_consume(inst, attacker)
+	onchainhit(inst, attacker, target)
 end
 
 local function cancel_charge_task(inst)
@@ -509,6 +513,7 @@ local function fn()
 	inst:AddComponent("weapon")
 	inst.components.weapon:SetDamage(inst._bonusenabled and inst.base_damage * TUNING.LUNARSHADOW.SETBONUS_DAMAGE_MULT or inst.base_damage)
 	inst.components.weapon:SetOnAttack(onattack)
+	inst.onchainhit = onchainhit
 
 	setup_equippable(inst)
 	inst.slotempty:set(true)
