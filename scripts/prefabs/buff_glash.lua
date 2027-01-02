@@ -1,3 +1,5 @@
+local Attack = require("nightstories/attackcontext")
+local Impact = require("nightstories/chainimpact")
 local SpDamageUtil = require("components/spdamageutil")
 local Utils = require("nightstories/utils")
 
@@ -61,12 +63,8 @@ local function hit_with_glash(attacker, target, glash)
 	local combat = attacker.components.combat
 	glash.components.planardamage:AddBonus(glash, get_lunarseed_bonus(attacker), "lunarseeds")
 	combat.damagemultiplier = get_damagemultiplier(attacker)
-	-- Vanilla components/combat.lua:Combat:DoAttack (770015): electric damage scales with wetness before CalcDamage.
 	local stimuli = attacker.components.electricattacks ~= nil and "electric" or nil
-	local mult = 1
-	if stimuli ~= nil and not IsEntityElectricImmune(target) then
-		mult = TUNING.ELECTRIC_DAMAGE_MULT + TUNING.ELECTRIC_WET_DAMAGE_MULT * target:GetWetMultiplier()
-	end
+	local mult = Impact.ElectricMultiplier(target, glash.components.weapon, stimuli)
 	local damage, spdamage = combat:CalcDamage(target, glash, mult)
 	target.components.combat:GetAttacked_Internal(attacker, damage, glash, stimuli, spdamage, true)
 	glash.components.weapon:OnAttack(attacker, target, glash)
@@ -114,7 +112,7 @@ end
 
 local function base_onhitother(owner, data, glash_prefab, enhanced)
 	-- Vanilla components/combat.lua:Combat:DoAttack (762172): sends reflected damage as a from_doattack hit by the defender
-	if not (data and data.from_doattack) or data.redirected or not Utils.IsAttackSource(owner) then
+	if not (data and data.from_doattack) or data.redirected or not Attack.IsPrimary(owner, data.target) then
 		return
 	end
 	local target = data.target

@@ -1,0 +1,5 @@
+local SwingChain = require("nightstories/swingchain")
+AddStategraphPostInit("wilson_client", function(sg)
+	SwingChain(sg.states.attack, "horrorchain")
+	SwingChain(sg.states.dojostleaction, "horrorchain_lag")
+end)

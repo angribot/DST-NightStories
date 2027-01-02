@@ -1,3 +1,4 @@
+local Chain = require("nightstories/horrorchainutil")
 local CHAIN_TAG = "horrorchain"
 
 local function spawn_fx(inst)
@@ -26,11 +27,17 @@ local HorrorChain = Class(function(self, inst)
 	self.task = nil
 	self.fx = spawn_fx(inst)
 
+	Chain.Register(inst)
 	inst:AddTag(CHAIN_TAG)
 	inst:ListenForEvent("death", on_death)
 end)
 
+function HorrorChain:OnRemoveEntity()
+	Chain.Unregister(self.inst)
+end
+
 function HorrorChain:OnRemoveFromEntity()
+	Chain.Unregister(self.inst)
 	self.inst:RemoveTag(CHAIN_TAG)
 	self.inst:RemoveEventCallback("death", on_death)
 	if self.fx ~= nil then
