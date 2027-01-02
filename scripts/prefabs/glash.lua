@@ -75,7 +75,6 @@ local function common_fn()
 	end
 
 	inst:AddComponent("weapon")
-	inst.components.weapon:SetRange(TUNING.GLASH_HIT_RANGE)
 
 	return inst
 end
