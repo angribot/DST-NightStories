@@ -17,9 +17,28 @@ local function run(frame, fn, ...)
 	return finish(previous, pcall(fn, ...))
 end
 
-local function batch(fn, raw_effect, shared)
+local function new_batch(hits)
+	return { batch = true, hits = hits or {} }
+end
+
+local function batch(fn, raw_effect)
 	return function(...)
-		return run({ batch = true, hits = shared or {}, raw_effect = raw_effect }, fn, ...)
+		local frame = new_batch()
+		frame.raw_effect = raw_effect
+		return run(frame, fn, ...)
+	end
+end
+
+local function bind_effect(inst, raw_effect)
+	if TheWorld.ismastersim then
+		local looper = inst.components.updatelooper
+		local frame = new_batch()
+		frame.source = inst
+		frame.raw_effect = raw_effect
+		local update = looper.OnUpdate
+		function looper:OnUpdate(...)
+			return run(frame, update, self, ...)
+		end
 	end
 end
 
@@ -33,7 +52,7 @@ local function run_shared(key, fn, ...)
 			shared_hits[key] = hits
 		end
 	end
-	return run({ batch = true, hits = hits }, fn, ...)
+	return run(new_batch(hits), fn, ...)
 end
 
 local function is_primary(attacker, target)
@@ -107,7 +126,7 @@ local function receive(original, victim, attacker, damage, weapon, stimuli, spda
 		local hits = attacker ~= nil and attacker.components.combat == nil and sweep_hits(attacker) or {}
 		frame = { attacker = attacker, hits = hits }
 	elseif frame.batch then
-		frame = { attacker = attacker, hits = frame.hits, soul = frame.soul, source = frame.source, raw_effect = frame.raw_effect }
+		frame = { attacker = attacker, hits = frame.hits, get_soul_damage = frame.get_soul_damage, source = frame.source, raw_effect = frame.raw_effect }
 	else
 		return original(victim, attacker, damage, weapon, stimuli, spdamage, from_doattack, ...)
 	end
@@ -216,12 +235,17 @@ local function run_aura(fn, ...)
 end
 
 local function run_moose(fn, inst, ...)
-	return run({ batch = true, hits = {}, moose = inst }, fn, inst, ...)
+	local frame = new_batch()
+	frame.moose = inst
+	return run(frame, fn, inst, ...)
 end
 
 local function soul_batch(fn, get_damage)
 	return function(inst, ...)
-		return run({ batch = true, hits = {}, soul = get_damage, source = inst }, fn, inst, ...)
+		local frame = new_batch()
+		frame.get_soul_damage = get_damage
+		frame.source = inst
+		return run(frame, fn, inst, ...)
 	end
 end
 
@@ -231,6 +255,7 @@ end
 
 return {
 	Batch = batch,
+	BindEffect = bind_effect,
 	RunShared = run_shared,
 	RunAura = run_aura,
 	RunMoose = run_moose,

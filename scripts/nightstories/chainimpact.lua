@@ -159,7 +159,7 @@ end
 
 local function raw_hit(frame, member)
 	local damage = frame.damage
-	if frame.soul then
+	if frame.get_soul_damage then
 		damage = apply_resistance(member, damage, frame.attacker)
 	end
 	member.components.combat:GetAttacked(frame.attacker, damage, frame.weapon, frame.stimuli, shallowcopy(frame.spdamage))
@@ -174,7 +174,7 @@ local function capture_raw(frame, attacker, damage, stimuli, spdamage)
 	else
 		frame.deliver = raw_hit
 		frame.stimuli = stimuli
-		frame.damage = frame.soul and frame.soul(frame.source, attacker) or damage
+		frame.damage = frame.get_soul_damage and frame.get_soul_damage(frame.source, attacker) or damage
 		frame.spdamage = shallowcopy(spdamage)
 	end
 end

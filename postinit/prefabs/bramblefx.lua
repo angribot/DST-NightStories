@@ -9,10 +9,7 @@ local function thorn_hit(frame, member)
 end
 
 local function on_spikes(inst)
-	if GLOBAL.TheWorld.ismastersim then
-		local looper = inst.components.updatelooper
-		looper.OnUpdate = Attack.Batch(looper.OnUpdate, thorn_hit, {})
-	end
+	Attack.BindEffect(inst, thorn_hit)
 end
 
 AddPrefabPostInit("bramblefx_armor", on_spikes)
