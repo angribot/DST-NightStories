@@ -16,10 +16,20 @@ local SPICES = devassert(UpvalueUtil.GetUpvalue(GenerateSpicedFoods, "SPICES"), 
 if not SPICES then
 	return
 end
-GLOBAL.shallowcopy(NS_SPICES, SPICES)
 
-GenerateSpicedFoods(require("preparedfoods"))
-GenerateSpicedFoods(require("preparedfoods_warly"))
+local foods = require("preparedfoods")
+local warlyfoods = require("preparedfoods_warly")
+-- Vanilla spicedfoods.lua:GenerateSpicedFoods (770015): replaces the recipe for every spice, including ones already registered with the cooker
+UpvalueUtil.SetUpvalue(GenerateSpicedFoods, "SPICES", NS_SPICES)
+local ok, err = GLOBAL.pcall(function()
+	GenerateSpicedFoods(foods)
+	GenerateSpicedFoods(warlyfoods)
+end)
+UpvalueUtil.SetUpvalue(GenerateSpicedFoods, "SPICES", SPICES)
+if not ok then
+	GLOBAL.error(err, 0)
+end
+GLOBAL.shallowcopy(NS_SPICES, SPICES)
 
 for _, recipe in pairs(spicedfoods) do
 	if NS_SPICES[recipe.spice] ~= nil then
