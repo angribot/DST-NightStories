@@ -91,7 +91,7 @@ local function get_attack(attacker, weapon)
 	weapon = weapon or NO_WEAPON
 	local attack = by_weapon[weapon]
 	if attack == nil then
-		attack = { hits = weak_table(), spread = weak_table() }
+		attack = { hits = weak_table() }
 		by_weapon[weapon] = attack
 	end
 	return attack
@@ -386,19 +386,20 @@ end
 -- Anchors from a call spread once the call has resolved its own hits, so a
 -- weapon cannot break between dealing damage and its OnAttack.
 local function finish_call(frame, ...)
-	spread(frame.anchors)
+	if frame.anchors ~= nil then
+		spread(frame.anchors)
+	end
 	return ...
 end
 
 local function run_call(frame, fn, ...)
-	frame.anchors = {}
 	push_frame(frame)
 	return finish_call(frame, pop_frame(fn(...)))
 end
 
 local function was_spread_to(attack, target)
 	local spreading = state.spreading
-	return attack.spread[target] and not (spreading ~= nil and spreading.target == target)
+	return attack.spread ~= nil and attack.spread[target] and not (spreading ~= nil and spreading.target == target)
 end
 
 local function do_attack(combat, target, weapon, projectile, instancemult, fn, ...)
@@ -444,6 +445,7 @@ local function finish_hit(frame, anchor, ...)
 		if anchor.projectile ~= nil then
 			spread_members(anchor)
 		else
+			frame.anchors = frame.anchors or {}
 			frame.anchors[#frame.anchors + 1] = anchor
 		end
 	end
@@ -470,6 +472,7 @@ local function get_attacked_internal(combat, attacker, damage, weapon, stimuli, 
 			if target ~= spreading.target and attack.hits[target] then
 				return false
 			end
+			attack.spread = attack.spread or weak_table()
 			attack.spread[target] = true
 		end
 		attack.hits[target] = true
