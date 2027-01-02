@@ -20,13 +20,6 @@ end
 
 local Builder = require("components/builder")
 
-local on_load = Builder.OnLoad
----@deprecated Remove in 2.2.0: saves from April 2022 can hold the Blackhole Staff as learned, which crafts it without its station
-function Builder:OnLoad(...)
-	on_load(self, ...)
-	self:RemoveRecipe("blackholestaff")
-end
-
 local has_character_ingredient = Builder.HasCharacterIngredient
 function Builder:HasCharacterIngredient(ingredient, ...)
 	return has_character_ingredient(self, resolve_character_ingredient(ingredient, self.inst), ...)
