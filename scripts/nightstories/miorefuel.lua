@@ -2,6 +2,7 @@ local FUELMULT = {
 	nightmarefuel = 1,
 	horrorfuel = 2,
 }
+local FUELS_BY_STRENGTH = { "nightmarefuel", "horrorfuel" }
 
 -- Island Adventures scripts/components/sailor.lua:Sailor:GetBoat (1.0.84): returns the boat the player sails
 local function get_boat_container(inst)
@@ -35,7 +36,9 @@ end
 
 -- Island Adventures postinit/components/inventory.lua:Inventory:ConsumeByName (1.0.84): skips the boat's cargo until its container is open
 local function consume_fuel(inst, item, amount)
-	amount = amount or 1
+	if amount <= 0 then
+		return
+	end
 	local boat_container = get_boat_container(inst)
 	if boat_container then
 		local _, found = boat_container:Has(item, 1)
@@ -84,7 +87,7 @@ local function pay_shadowpoof(inst, staff)
 	end
 	local spare = FUELMULT.horrorfuel - 1
 	local finiteuses = staff.components.finiteuses
-	if count_fuel(inst, "horrorfuel") > 0 and finiteuses:GetUses() + spare <= finiteuses.total then
+	if finiteuses:GetUses() + spare <= finiteuses.total and count_fuel(inst, "horrorfuel") > 0 then
 		consume_fuel(inst, "horrorfuel", 1)
 		finiteuses:Use(-spare)
 		return true
@@ -92,11 +95,15 @@ local function pay_shadowpoof(inst, staff)
 	return false
 end
 
-local function check_fuel(inst, num)
-	if count_fuel(inst, "nightmarefuel") >= num then
-		return "nightmarefuel", FUELMULT["nightmarefuel"]
-	elseif count_fuel(inst, "horrorfuel") >= num then
-		return "horrorfuel", FUELMULT["horrorfuel"]
+local function select_fuel(inst, cost, current, base_restored, capacity)
+	for _, fuel in ipairs(FUELS_BY_STRENGTH) do
+		local restored = base_restored * FUELMULT[fuel]
+		if current + restored > capacity then
+			return
+		end
+		if count_fuel(inst, fuel) >= cost then
+			return fuel, restored
+		end
 	end
 end
 
@@ -125,7 +132,10 @@ local function recharge_king_cane(inst, staff)
 
 	local units_needed = math.ceil(remaining / KING_CANE_SECONDS_PER_FUEL)
 	local nightmare_owned = count_fuel(inst, "nightmarefuel")
-	local horror_spent = math.max(0, math.min(count_fuel(inst, "horrorfuel"), math.ceil((units_needed - nightmare_owned) / FUELMULT.horrorfuel)))
+	local horror_spent = 0
+	if nightmare_owned < units_needed then
+		horror_spent = math.min(count_fuel(inst, "horrorfuel"), math.ceil((units_needed - nightmare_owned) / FUELMULT.horrorfuel))
+	end
 	local nightmare_spent = math.max(0, math.min(nightmare_owned, units_needed - horror_spent * FUELMULT.horrorfuel))
 	if horror_spent + nightmare_spent <= 0 then
 		return false
@@ -184,6 +194,37 @@ local AUTO_REFUEL_TABLE = {
 	},
 }
 
+local function refill_fueled(inst, target, cost)
+	local fueled = target.components.fueled
+	if not fueled then
+		return false
+	end
+	local fuel, restored = select_fuel(inst, cost, fueled.currentfuel, TUNING.LARGE_FUEL * cost * fueled.bonusmult, fueled.maxfuel)
+	if not fuel then
+		return false
+	end
+	fueled:DoDelta(restored)
+	consume_fuel(inst, fuel, cost)
+	if fueled.ontakefuelfn then
+		fueled.ontakefuelfn(target)
+	end
+	return true
+end
+
+local function refill_finiteuses(inst, target, uses)
+	local finiteuses = target.components.finiteuses
+	if not finiteuses then
+		return false
+	end
+	local fuel, restored = select_fuel(inst, 1, finiteuses:GetUses(), uses, finiteuses.total)
+	if not fuel then
+		return false
+	end
+	finiteuses:Use(-restored)
+	consume_fuel(inst, fuel, 1)
+	return true
+end
+
 local function auto_refuel(inst)
 	local inventory = inst.components.inventory
 	local staff = inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
@@ -203,31 +244,9 @@ local function auto_refuel(inst)
 	for source, eslots in pairs({ player = player_eslots, boat = boatequipslots }) do
 		for _, target in pairs(eslots) do
 			if fueled_table[source] and fueled_table[source][target.prefab] then
-				local cost = fueled_table[source][target.prefab].cost
-				local fueled = target.components.fueled
-				local fuel, fuelmult = check_fuel(inst, cost)
-				if fuel and fueled then
-					local restored = TUNING.LARGE_FUEL * cost * fuelmult * fueled.bonusmult
-					if fueled.currentfuel + restored <= fueled.maxfuel then
-						is_fx_true = true
-						fueled:DoDelta(restored)
-						consume_fuel(inst, fuel, cost)
-						if fueled.ontakefuelfn then
-							fueled.ontakefuelfn(target)
-						end
-					end
-				end
+				is_fx_true = refill_fueled(inst, target, fueled_table[source][target.prefab].cost) or is_fx_true
 			elseif finiteuses_table[source] and finiteuses_table[source][target.prefab] then
-				local finiteuses = target.components.finiteuses
-				local fuel, fuelmult = check_fuel(inst, 1)
-				if fuel and finiteuses then
-					local restored = finiteuses_table[source][target.prefab].uses * fuelmult
-					if finiteuses:GetUses() + restored <= finiteuses.total then
-						is_fx_true = true
-						finiteuses:Use(-restored)
-						consume_fuel(inst, fuel, 1)
-					end
-				end
+				is_fx_true = refill_finiteuses(inst, target, finiteuses_table[source][target.prefab].uses) or is_fx_true
 			end
 		end
 	end
