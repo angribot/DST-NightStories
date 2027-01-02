@@ -2,6 +2,8 @@ local ACTIONS = GLOBAL.ACTIONS
 local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
 local STRINGS = GLOBAL.STRINGS
 
+local Utils = require("nightstories/utils")
+
 local function is_shadowpoof(act)
 	local doer = act.doer
 	return doer ~= nil and doer.CanShadowpoof ~= nil and doer:CanShadowpoof(act.invobject)
@@ -47,4 +49,12 @@ ACTIONS.CHANGEIN.fn = function(act, ...)
 		act.target = act.invobject
 	end
 	return changein_fn(act, ...)
+end
+
+local haunt_fn = ACTIONS.HAUNT.fn
+ACTIONS.HAUNT.fn = function(act, ...)
+	if act.target ~= nil and Utils.IsTwinHauntBlocked(act.doer, act.target) then
+		return
+	end
+	return haunt_fn(act, ...)
 end
