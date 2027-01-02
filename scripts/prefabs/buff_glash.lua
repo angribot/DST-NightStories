@@ -61,14 +61,19 @@ local function hit_with_glash(attacker, target, glash)
 	local combat = attacker.components.combat
 	glash.components.planardamage:AddBonus(glash, get_lunarseed_bonus(attacker), "lunarseeds")
 	combat.damagemultiplier = get_damagemultiplier(attacker)
-	combat:DoAttack(target, glash, glash)
+	-- Vanilla components/combat.lua:Combat:DoAttack (770015): electric damage scales with wetness before CalcDamage.
+	local stimuli = attacker.components.electricattacks ~= nil and "electric" or nil
+	local mult = 1
+	if stimuli ~= nil and not IsEntityElectricImmune(target) then
+		mult = TUNING.ELECTRIC_DAMAGE_MULT + TUNING.ELECTRIC_WET_DAMAGE_MULT * target:GetWetMultiplier()
+	end
+	local damage, spdamage = combat:CalcDamage(target, glash, mult)
+	target.components.combat:GetAttacked_Internal(attacker, damage, glash, stimuli, spdamage, true)
+	glash.components.weapon:OnAttack(attacker, target, glash)
 end
 
 local function hit_with_shadowglash(attacker, target, glash)
 	local combat = attacker.components.combat
-	if not combat:CanHitTarget(target, glash) then
-		return
-	end
 	local weapon = glash.components.weapon
 	local damage, spdamage = weapon:GetDamage(attacker, target)
 	target.components.combat:GetAttacked(
@@ -118,7 +123,15 @@ local function base_onhitother(owner, data, glash_prefab, enhanced)
 		return
 	end
 	-- Vanilla prefabs/archive_centipede.lua:OnHealthDelta (768999): removes the combat component when a hit leaves only a husk
-	if owner_testfn(owner) and target and target ~= owner and target_testfn(target) and target.components.combat ~= nil then
+	if
+		owner_testfn(owner)
+		and target
+		and target ~= owner
+		and target_testfn(target)
+		and not target:IsInLimbo()
+		and target.components.combat ~= nil
+		and target.components.combat:CanBeAttacked(owner)
+	then
 		do_glash_attack(owner, target, glash_prefab, enhanced)
 	end
 end
