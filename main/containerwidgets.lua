@@ -15,7 +15,7 @@ params.moonlight_shadow = GLOBAL.deepcopy(params.lunarshadow)
 
 params.cookpackage_container = GLOBAL.deepcopy(params.cookpot)
 function params.cookpackage_container.itemtestfn(container, item, slot)
-	return cooking.IsCookingIngredient(item.prefab) or container.finishing_bundling
+	return cooking.IsCookingIngredient(item.prefab)
 end
 function params.cookpackage_container.widget.buttoninfo.validfn(inst)
 	return inst.replica.container and inst.replica.container:IsFull()

@@ -35,7 +35,6 @@ local postinit = {
 	"components/armor",
 	"components/brightmarespawner",
 	"components/builder",
-	"components/bundler",
 	"components/combat",
 	"components/corruption",
 	"components/dryingrack",
